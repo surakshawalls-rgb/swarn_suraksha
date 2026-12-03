@@ -425,6 +425,12 @@ entrypoint = "./functions/nebula-rate-sync/index.ts"
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/nebula-rate-sync/*.html" ]
 
+[functions.send-rate-alert]
+enabled = true
+verify_jwt = false
+import_map = "./functions/send-rate-alert/deno.json"
+entrypoint = "./functions/send-rate-alert/index.ts"
+
 [functions.market-rates]
 enabled = true
 verify_jwt = false

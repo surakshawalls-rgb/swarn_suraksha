@@ -1,0 +1,14 @@
+﻿{
+  "appId": "in.surakshasoftware.swarnasuraksha",
+  "appName": "SwarnaSuraksha",
+  "webDir": "dist/swarn-suraksha/browser",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_rate",
+      "iconColor": "#C9A227"
+    }
+  }
+}

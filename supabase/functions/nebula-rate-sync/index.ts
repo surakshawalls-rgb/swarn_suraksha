@@ -8,8 +8,52 @@ import {
   secretsMatch,
   type MetalCode,
 } from '../_shared/market-rates.ts';
+import { parseServiceAccount } from '../_shared/fcm.ts';
+import {
+  notifyRatesUpdated,
+  SupabaseRateAlertStore,
+  type DbClient,
+} from '../_shared/rate-push.ts';
 
 type SyncMode = 'test' | 'scheduled';
+
+// Customer push notification ("gold & silver rates updated").
+// Runs in the background after the rates are committed and can never fail the sync:
+// missing configuration or an FCM outage only produce a log line.
+function startRateAlert(
+  db: unknown,
+  rates: Parameters<typeof notifyRatesUpdated>[1]['rows'],
+  runId: number,
+): 'queued' | 'not_configured' {
+  const raw = Deno.env.get('FIREBASE_SERVICE_ACCOUNT');
+
+  if (!raw) {
+    console.warn('Rate alert skipped: FIREBASE_SERVICE_ACCOUNT is not set');
+    return 'not_configured';
+  }
+
+  const task = (async () => {
+    const outcome = await notifyRatesUpdated(
+      {
+        store: new SupabaseRateAlertStore(db as DbClient),
+        serviceAccount: parseServiceAccount(raw),
+      },
+      { rows: rates, syncRunId: runId, trigger: 'scheduled_sync' },
+    );
+    console.log('Rate alert', outcome);
+  })().catch((error) => {
+    console.error('Rate alert failed', error instanceof Error ? error.message : 'UNKNOWN');
+  });
+
+  const runtime = (globalThis as {
+    EdgeRuntime?: { waitUntil(promise: Promise<unknown>): void };
+  }).EdgeRuntime;
+
+  // Keeps the function instance alive until the pushes are sent, without delaying the sync response.
+  runtime?.waitUntil(task);
+
+  return 'queued';
+}
 
 Deno.serve(async (req: Request) => {
 
@@ -430,6 +474,11 @@ Deno.serve(async (req: Request) => {
     // The database trigger automatically completes
     // the scheduled slot when the run succeeds.
 
+    // Notify customers only for real scheduled updates, never for the controlled test.
+    const rateAlert = mode === 'scheduled'
+      ? startRateAlert(db, rates, runId)
+      : 'not_applicable';
+
     return jsonResponse({
       outcome: 'success',
       mode,
@@ -437,6 +486,7 @@ Deno.serve(async (req: Request) => {
       slot_id: slotId,
       saved_rate_count: rates.length,
       request_count: count,
+      rate_alert: rateAlert,
     });
 
   } catch (error) {
