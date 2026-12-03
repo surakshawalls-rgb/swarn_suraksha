@@ -9,6 +9,7 @@ export function copyText(table: CopyTable, language: AppLanguage, key: string): 
 
 export const LOGIN_COPY: CopyTable = {
   en: {
+    guestRates: "View today's gold & silver rates and get rate alerts (no account needed)",
     language: 'Language',
     tagline: 'Jewellery Business Management',
     titleLogin: 'Sign in to SwarnaSuraksha',
@@ -34,6 +35,7 @@ export const LOGIN_COPY: CopyTable = {
     devBy: 'Developed and maintained by'
   },
   hinglish: {
+    guestRates: 'Aaj ka sone-chandi ka bhav dekhein aur rate alert paayein (account ki zaroorat nahi)',
     language: 'Bhasha',
     tagline: 'Jewellery Business Management',
     titleLogin: 'SwarnaSuraksha mein Login karein',
@@ -59,6 +61,7 @@ export const LOGIN_COPY: CopyTable = {
     devBy: 'Developed and maintained by'
   },
   hi: {
+    guestRates: 'आज का सोने-चांदी का भाव देखें और रेट अलर्ट पाएं (अकाउंट ज़रूरी नहीं)',
     language: 'भाषा',
     tagline: 'ज्वेलरी बिज़नेस मैनेजमेंट',
     titleLogin: 'स्वर्णसुरक्षा में लॉगिन करें',

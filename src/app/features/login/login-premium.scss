@@ -426,3 +426,11 @@
   outline: 3px solid rgba(136, 101, 30, 0.35);
   outline-offset: 2px;
 }
+
+/* Public rates + rate alerts entry point (no account needed) */
+.ss-guest-rates {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  text-decoration: none;
+}

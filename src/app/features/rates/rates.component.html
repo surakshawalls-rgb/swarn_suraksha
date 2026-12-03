@@ -183,6 +183,29 @@
     </div>
   </section>
 
+  <!-- Rate alerts (Android app): sound + vibration whenever gold & silver rates are updated -->
+  <section class="alerts-card" aria-label="Rate alerts" *ngIf="push.status$ | async as alerts">
+    <div class="alerts-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+    <div class="alerts-copy">
+      <strong>{{ alerts.state === 'on' ? 'Rate alerts are on' : 'Get gold & silver rate alerts' }}</strong>
+      <p *ngIf="alerts.state === 'unsupported'">Install the SwarnaSuraksha Android app to get a sound and vibration alert every time rates are updated.</p>
+      <p *ngIf="alerts.state === 'off' || alerts.state === 'busy'">Your phone will ring and vibrate whenever gold and silver rates are updated, with the new rates in the alert.</p>
+      <p *ngIf="alerts.state === 'on'">You will be alerted with the new rates each time they are updated.</p>
+      <p class="alerts-problem" *ngIf="alerts.state === 'denied' || alerts.state === 'error'" role="alert">{{ alerts.message }}</p>
+    </div>
+    <div class="alerts-actions" *ngIf="alerts.state !== 'unsupported'">
+      <button type="button" class="refresh-button" *ngIf="alerts.state !== 'on'" (click)="push.enable()" [disabled]="alerts.state === 'busy'">
+        {{ alerts.state === 'busy' ? 'Please wait…' : (alerts.state === 'error' || alerts.state === 'denied' ? 'Try again' : 'Turn on alerts') }}
+      </button>
+      <ng-container *ngIf="alerts.state === 'on'">
+        <button type="button" class="refresh-button" (click)="push.sendLocalTest(snapshot)">Send test alert</button>
+        <button type="button" class="text-btn" (click)="push.disable()">Turn off</button>
+      </ng-container>
+    </div>
+  </section>
+
   <!-- Empty state -->
   <section class="empty-panel" *ngIf="!fetching && rates.length === 0 && !errorMessage">
     <div class="empty-icon">&#8377;</div>

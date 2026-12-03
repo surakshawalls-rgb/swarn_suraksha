@@ -405,3 +405,18 @@
     height: auto;
   }
 }
+
+/* ---------- Rate alerts card ---------- */
+.alerts-card {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 18px 0;
+  padding: 16px 18px; border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf6 0%, #f6edd3 100%);
+  border: 1px solid #e6d29a;
+}
+.alerts-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: var(--gold-700); background: var(--gold-200); flex: none; }
+.alerts-icon svg { width: 24px; height: 24px; }
+.alerts-copy { flex: 1 1 240px; min-width: 0; }
+.alerts-copy strong { display: block; color: var(--ink); font-size: 15px; }
+.alerts-copy p { margin: 4px 0 0; font-size: 13px; color: var(--soft); }
+.alerts-copy .alerts-problem { color: #9b2c2c; }
+.alerts-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

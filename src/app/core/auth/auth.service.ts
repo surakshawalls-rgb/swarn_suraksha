@@ -1,9 +1,13 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { App } from '@capacitor/app';
+import { Browser } from '@capacitor/browser';
+import { Capacitor } from '@capacitor/core';
 import { BehaviorSubject } from 'rxjs';
 import { Session, User } from '@supabase/supabase-js';
 import { SupabaseService } from '../supabase/supabase.service';
 import { environment } from '../../../environments/environment';
+import { NATIVE_OAUTH_REDIRECT, parseNativeAuthUrl } from './native-auth-url';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService implements OnDestroy {
@@ -12,6 +16,9 @@ export class AuthService implements OnDestroy {
   private authUnsubscribe: (() => void) | null = null;
   private initializeTask: Promise<void> | null = null;
   private oauthInProgress = false;
+  // Android app only: Google sign-in runs in the phone's browser and returns through a deep link.
+  private nativeSignIn: { resolve: () => void; reject: (error: Error) => void } | null = null;
+  private nativeCallbackReceived = false;
   readonly session$ = this.sessionState.asObservable();
   readonly ready$ = this.readyState.asObservable();
 
@@ -22,6 +29,7 @@ export class AuthService implements OnDestroy {
       });
       this.authUnsubscribe = () => data.subscription.unsubscribe();
     }
+    if (Capacitor.isNativePlatform()) void this.listenForNativeSignIn();
   }
 
   get user(): User | null { return this.sessionState.value?.user ?? null; }
@@ -80,6 +88,7 @@ export class AuthService implements OnDestroy {
     const client = this.requireClient();
     if (this.oauthInProgress) return;
     this.oauthInProgress = true;
+    if (Capacitor.isNativePlatform()) { await this.signInWithGoogleNative(client); return; }
     const redirectTo = environment.oauthRedirectTo || new URL('/auth/callback', window.location.origin).toString();
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',
@@ -89,6 +98,94 @@ export class AuthService implements OnDestroy {
       this.oauthInProgress = false;
       throw error;
     }
+  }
+
+  /** Opens Google sign-in in the phone's browser and waits until the deep link brings the user back (or they cancel). */
+  private async signInWithGoogleNative(client: NonNullable<SupabaseService['client']>): Promise<void> {
+    const { data, error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: NATIVE_OAUTH_REDIRECT, skipBrowserRedirect: true }
+    });
+    if (error || !data.url) {
+      this.oauthInProgress = false;
+      throw error ?? new Error('Could not start Google sign-in. Please try again.');
+    }
+
+    this.nativeCallbackReceived = false;
+    const finished = new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.nativeSignIn = null;
+        this.oauthInProgress = false;
+        reject(new Error('Google sign-in took too long. Please try again.'));
+      }, 180000);
+      this.nativeSignIn = {
+        resolve: () => { clearTimeout(timer); resolve(); },
+        reject: (e: Error) => { clearTimeout(timer); reject(e); }
+      };
+    });
+
+    try {
+      await Browser.open({ url: data.url });
+    } catch (openError) {
+      const pending = this.nativeSignIn as { resolve: () => void } | null;
+      this.nativeSignIn = null;
+      this.oauthInProgress = false;
+      pending?.resolve(); // stops the timeout
+      throw openError;
+    }
+    return finished;
+  }
+
+  private async listenForNativeSignIn(): Promise<void> {
+    try {
+      await App.addListener('appUrlOpen', ({ url }) => void this.completeNativeSignIn(url));
+      await Browser.addListener('browserFinished', () => this.onNativeBrowserClosed());
+      const launch = await App.getLaunchUrl(); // app was closed while signing in and is being reopened by the link
+      if (launch?.url) void this.completeNativeSignIn(launch.url);
+    } catch {
+      // Deep links unavailable: email/password sign-in and the website still work.
+    }
+  }
+
+  private async completeNativeSignIn(url: string): Promise<void> {
+    const result = parseNativeAuthUrl(url);
+    if (!result) return;
+    this.nativeCallbackReceived = true;
+    const pending = this.nativeSignIn;
+    this.nativeSignIn = null;
+
+    try {
+      if (result.error) {
+        throw new Error(result.error === 'access_denied'
+          ? 'Google sign-in was canceled. You can try again.'
+          : `Authentication did not complete: ${result.error}`);
+      }
+      const client = this.supabase.client;
+      if (!client || !result.code) throw new Error('Google sign-in did not return a valid response. Please try again.');
+      const { data, error } = await client.auth.exchangeCodeForSession(result.code);
+      if (error) throw error;
+      this.sessionState.next(data.session);
+      pending?.resolve();
+      try { await Browser.close(); } catch { /* the browser tab cannot always be closed from here; it is harmless */ }
+      await this.router.navigateByUrl('/auth/callback', { replaceUrl: true });
+    } catch (error) {
+      this.oauthInProgress = false;
+      const failure = error instanceof Error ? error : new Error('Google sign-in could not be completed.');
+      if (pending) pending.reject(failure);
+      else await this.router.navigate(['/login'], { queryParams: { error_description: failure.message }, replaceUrl: true });
+    }
+  }
+
+  /** The browser tab was closed. If no sign-in link arrived shortly after, the user backed out. */
+  private onNativeBrowserClosed(): void {
+    if (!this.nativeSignIn) return;
+    setTimeout(() => {
+      const pending = this.nativeSignIn;
+      if (!pending || this.nativeCallbackReceived) return;
+      this.nativeSignIn = null;
+      this.oauthInProgress = false;
+      pending.reject(new Error('Google sign-in was canceled. You can try again.'));
+    }, 2000);
   }
 
   async signInWithPassword(email: string, password: string): Promise<void> {

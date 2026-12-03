@@ -4,13 +4,14 @@ import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { WorkspaceService } from '../dashboard/workspace.service';
 import { MarketRateService, MarketSnapshot, stale } from '../../core/market/market-rate.service';
+import { RatePushService } from '../../core/notifications/rate-push.service';
 @Component({selector:'app-rates',standalone:true,imports:[CommonModule,RouterLink],templateUrl:'./rates.component.html',styleUrl:'./rates.component.scss'})
 export class RatesComponent implements OnInit,OnDestroy {
  @Input() embedded=false; @Input() personal=false;
  workspace:{id:string}|null=null; fetching=false; errorMessage=''; showOtherGoldRates=false;
  snapshot:MarketSnapshot|null=null; private sub?:Subscription; private request=0;
  readonly silverBharGrams=11.6638;
- constructor(private workspaceService:WorkspaceService,private cdr:ChangeDetectorRef,private market:MarketRateService){}
+ constructor(private workspaceService:WorkspaceService,private cdr:ChangeDetectorRef,private market:MarketRateService,public push:RatePushService){}
  get rates(){return this.snapshot?(this.showOtherGoldRates?['24K','22K','20K','18K','14K']:['24K']).map(purity=>({purity,rate:(this.snapshot!.gold[purity].displayPricePerGram ?? this.snapshot!.gold[purity].finalPricePerGram ?? Math.round(this.snapshot!.gold[purity].basePricePerGram * 103) / 100)})):[];}
  get latestQuoteTime(){return this.snapshot?.lastUpdatedAt??null;} get silverRate(){return this.snapshot ? (this.snapshot.silver.displayPricePerGram ?? this.snapshot.silver.finalPricePerGram ?? Math.round(this.snapshot.silver.basePricePerGram * 103) / 100) : null;}
  get silverFetchedAt(){return this.latestQuoteTime;} get silverFetching(){return this.fetching;} get silverErrorMessage(){return this.errorMessage;}

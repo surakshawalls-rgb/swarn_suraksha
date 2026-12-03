@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { LOGIN_COPY, copyText } from '../../core/ui/auth-copy';
 import { AppLanguage, UiPrefsService } from '../../core/ui/ui-prefs.service';
 
-@Component({standalone:true, imports:[CommonModule,FormsModule], styleUrls:['./login-premium.scss'], template:`
+@Component({standalone:true, imports:[CommonModule,FormsModule,RouterLink], styleUrls:['./login-premium.scss'], template:`
 <main class="ss-login-page" data-no-translate>
   <div class="ss-login-container">
 
@@ -70,6 +70,8 @@ import { AppLanguage, UiPrefsService } from '../../core/ui/ui-prefs.service';
           {{register ? t('toLogin') : t('toRegister')}}
         </button>
       </div>
+
+      <a class="ss-link strong ss-guest-rates" routerLink="/personal">{{t('guestRates')}}</a>
 
     </section>
 
