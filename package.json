@@ -7,7 +7,7 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "npm run test:unit",
-    "test:unit": "tsc -p tsconfig.domain-tests.json && node --test tests/domain/financial.test.cjs"
+    "test:unit": "tsc -p tsconfig.domain-tests.json && node --test tests/domain/financial.test.cjs && tsc -p tsconfig.push-tests.json && node --test tests/domain/rate-push.test.cjs"
   },
   "dependencies": {
     "@angular/animations": "^21.0.0",
@@ -18,7 +18,13 @@
     "@angular/platform-browser": "^21.0.0",
     "@angular/router": "^21.0.0",
     "@capacitor/android": "^8.5.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
     "@capacitor/core": "^8.5.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/push-notifications": "^8.0.0",
+    "@capacitor/share": "^8.0.3",
     "@ionic/angular": "^8.7.0",
     "@supabase/supabase-js": "^2.57.0",
     "ionicons": "^7.4.0",
@@ -31,6 +37,7 @@
     "@angular-devkit/build-angular": "^21.0.0",
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
+    "@capacitor/cli": "^8.6.3",
     "supabase": "^2.122.0",
     "typescript": "~5.9.0"
   }
