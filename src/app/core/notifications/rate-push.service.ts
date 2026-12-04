@@ -6,8 +6,7 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { BehaviorSubject } from 'rxjs';
 import { SupabaseService } from '../supabase/supabase.service';
-import { MarketSnapshot } from '../market/market-rate.service';
-import { RateCardStyle, RateNotifier } from './rate-notifier';
+import { RateNotifier } from './rate-notifier';
 
 export type RatePushState = 'unsupported' | 'off' | 'on' | 'denied' | 'busy' | 'error';
 export interface RatePushStatus { state: RatePushState; message: string; }
@@ -123,37 +122,6 @@ export class RatePushService {
     this.save(KEY_ENABLED, null);
     this.save(KEY_TOKEN, null);
     this.set('off');
-  }
-
-  /** "Send test alert": the real premium notification (default look) built from the stored rates, no server needed. */
-  async sendLocalTest(snapshot: MarketSnapshot | null): Promise<void> {
-    await this.sendStyleTest('premium', snapshot, 'up');
-  }
-
-  /**
-   * Raises the real premium rate notification on this phone right now, in the chosen look, using the stored rates.
-   * `trend` pretends the prices moved so the green / red arrows can be judged. Uses the same native code as real alerts.
-   */
-  async sendStyleTest(style: RateCardStyle, snapshot: MarketSnapshot | null, trend: 'up' | 'down' | 'none' = 'up'): Promise<void> {
-    if (!this.supported) return;
-    const fmt = (v: number) => '\u20B9' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
-    const price = (x: { basePricePerGram: number; finalPricePerGram?: number; displayPricePerGram?: number }) =>
-      x.displayPricePerGram ?? x.finalPricePerGram ?? Math.round(x.basePricePerGram * 103) / 100;
-    const g24 = snapshot ? price(snapshot.gold['24K']) : 7210;
-    const g22 = snapshot ? price(snapshot.gold['22K']) : 6609.51;
-    const silver = snapshot ? price(snapshot.silver) : 103;
-    const sign = trend === 'up' ? 1 : trend === 'down' ? -1 : 0;
-    const d24 = sign * 45;
-    const d22 = sign * 41.25;
-    const dsi = sign * 0.5;
-    const arrow = (d: number) => (d === 0 ? '' : d > 0 ? ` \u25B2${fmt(d)}` : ` \u25BC${fmt(Math.abs(d))}`);
-    const title = `TEST \u00B7 24K Gold ${fmt(g24)}/g${arrow(d24)}`;
-    const body = `22K ${fmt(g22)}/g${arrow(d22)} \u00B7 Silver ${fmt(silver)}/g${arrow(dsi)}\nTap to see all of today\u2019s rates`;
-    try {
-      const result = await RateNotifier.show({ style, title, body, gold24k: g24, gold22k: g22, silver, d24, d22, dsi, updatedAtMs: Date.now(), url: '/personal', test: true });
-      if (result.shown) return;
-    } catch { /* older native build: fall back to the basic notification below */ }
-    await this.showLocal('TEST \u00B7 \u2728 Gold & Silver rates updated', body.split('\n')[0], { url: '/personal' });
   }
 
   private get blockedMessage(): string {
