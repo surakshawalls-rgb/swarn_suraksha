@@ -3,6 +3,7 @@ import { authGuard, businessGuard, startGuard } from './core/auth/auth.guard';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { LoginComponent } from './features/login/login.component';
 import { AuthCallbackComponent } from './features/login/auth-callback.component';
+import { CreateAccountComponent } from './features/login/create-account.component';
 import { WorkspaceShellComponent } from './features/dashboard/workspace-shell.component';
 import { CustomersComponent } from './features/customers/customers.component';
 import { SalesComponent } from './features/sales/sales.component';
@@ -11,9 +12,15 @@ import { StockWorkspaceComponent } from './features/stock/stock-workspace.compon
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', canActivate: [startGuard], children: [] },
-  { path: 'account', canActivate: [authGuard], loadComponent: () => import('./features/login/account.component').then(m => m.AccountComponent) },
+  { path: 'account', pathMatch: 'full', canActivate: [authGuard], loadComponent: () => import('./features/login/account.component').then(m => m.AccountComponent) },
+  { path: 'account/security', canActivate: [authGuard], loadComponent: () => import('./features/login/password-recovery.component').then(m => m.PasswordRecoveryComponent), data: { mode: 'change' } },
   { path: 'personal', loadComponent: () => import('./features/login/personal.component').then(m => m.PersonalComponent) },
   { path: 'login', component: LoginComponent },
+  { path: 'admin/login', pathMatch: 'full', redirectTo: 'login' },
+  { path: 'create-account', pathMatch: 'full', component: CreateAccountComponent, data: { mode: 'choice' } },
+  { path: 'create-account/custom', pathMatch: 'full', redirectTo: 'create-account' },
+  { path: 'forgot-password', loadComponent: () => import('./features/login/password-recovery.component').then(m => m.PasswordRecoveryComponent), data: { mode: 'request' } },
+  { path: 'reset-password', loadComponent: () => import('./features/login/password-recovery.component').then(m => m.PasswordRecoveryComponent), data: { mode: 'update' } },
   { path: 'auth/callback', component: AuthCallbackComponent },
   {
     path: 'dashboard',

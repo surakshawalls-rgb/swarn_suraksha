@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { AccountAccessService } from '../../core/auth/account-access.service';
 import { SupabaseService } from '../../core/supabase/supabase.service';
 import { LOGIN_COPY, copyText } from '../../core/ui/auth-copy';
 import { AppLanguage, UiPrefsService } from '../../core/ui/ui-prefs.service';
@@ -25,8 +26,8 @@ import { AppLanguage, UiPrefsService } from '../../core/ui/ui-prefs.service';
 
     <section class="ss-card" aria-labelledby="ss-login-title">
 
-      <h1 id="ss-login-title">{{register ? t('titleRegister') : t('titleLogin')}}</h1>
-      <p class="ss-subtitle">{{register ? t('subRegister') : t('subLogin')}}</p>
+      <h1 id="ss-login-title">{{t('titleLogin')}}</h1>
+      <p class="ss-subtitle">{{t('subLogin')}}</p>
 
       <div class="ss-alert error" role="alert" *ngIf="error">{{error}}</div>
       <div class="ss-alert success" role="status" *ngIf="notice">{{notice}}</div>
@@ -52,25 +53,22 @@ import { AppLanguage, UiPrefsService } from '../../core/ui/ui-prefs.service';
         <label for="ss-password">{{t('passLabel')}}</label>
         <input id="ss-password" type="password" name="password" [(ngModel)]="password"
                [placeholder]="t('passPh')" required
-               [attr.autocomplete]="register ? 'new-password' : 'current-password'">
-
-        <p class="ss-hint" *ngIf="register">{{t('hint')}}</p>
+               autocomplete="current-password">
 
         <button type="submit" class="ss-primary" [disabled]="busy || !email || !password">
-          {{busy ? t('wait') : register ? t('btnRegister') : t('btnLogin')}}
+          {{busy ? t('wait') : t('btnLogin')}}
         </button>
 
       </form>
 
       <div class="ss-links">
-        <button type="button" class="ss-link" *ngIf="!register" (click)="resend()" [disabled]="busy || !email">
+        <button type="button" class="ss-link" (click)="resend()" [disabled]="busy || !email">
           {{t('resend')}}
         </button>
-        <button type="button" class="ss-link strong" (click)="register=!register" [disabled]="busy">
-          {{register ? t('toLogin') : t('toRegister')}}
-        </button>
+        <a class="ss-link strong" routerLink="/create-account">{{t('toRegister')}}</a>
       </div>
 
+      <a class="ss-link ss-forgot-link" routerLink="/forgot-password" [queryParams]="{email: email}">Forgot password?</a>
       <a class="ss-link strong ss-guest-rates" routerLink="/personal">{{t('guestRates')}}</a>
 
     </section>
@@ -93,13 +91,13 @@ import { AppLanguage, UiPrefsService } from '../../core/ui/ui-prefs.service';
 </main>
 `})
 export class LoginComponent implements OnInit {
- email=''; password=''; register=false; busy=false; error=''; notice='';
+ email=''; password=''; busy=false; error=''; notice='';
  readonly langs:{code:AppLanguage;label:string}[]=[{code:'en',label:'English'},{code:'hinglish',label:'Hinglish'},{code:'hi',label:'हिन्दी'}];
- constructor(private auth:AuthService,private supabase:SupabaseService,private router:Router,private route:ActivatedRoute,public ui:UiPrefsService){}
+ constructor(private auth:AuthService,private supabase:SupabaseService,private router:Router,private route:ActivatedRoute,private access:AccountAccessService,public ui:UiPrefsService){}
  t(key:string){return copyText(LOGIN_COPY,this.ui.language,key);}
- async ngOnInit(){try{this.error=this.route.snapshot.queryParamMap.get('error_description')||''; await this.auth.initialize();if(this.auth.user) await this.router.navigateByUrl('/dashboard',{replaceUrl:true});}catch(e){this.error=this.message(e);}}
- message(e:unknown){return (e as {message?:string})?.message||'Request failed';}
+ async ngOnInit(){try{this.email=this.route.snapshot.queryParamMap.get('email')||'';this.error=this.route.snapshot.queryParamMap.get('error_description')||''; await this.auth.initialize();const user=this.auth.user;if(user)await this.router.navigateByUrl(await this.access.landingPath(user.id),{replaceUrl:true});}catch(e){this.error=this.message(e);}}
+ message(e:unknown){const authError=e as {code?:string;status?:number;message?:string};if(authError?.code==='over_email_send_rate_limit'||(authError?.status===429&&authError?.message?.toLowerCase().includes('email rate limit')))return 'Supabase temporarily blocked verification emails because its email send limit was reached. Wait for the cooldown before retrying, or configure a custom SMTP provider in Supabase.';return authError?.message||'Request failed';}
  async google(){this.busy=true;this.error='';try{await this.auth.signInWithGoogle();}catch(e){this.error=this.message(e);this.busy=false;}}
- async submit(){if(this.busy)return;this.busy=true;this.error='';this.notice='';try{if(this.register){const client=this.supabase.client;if(!client)throw new Error('Supabase is not configured');const {data,error}=await client.auth.signUp({email:this.email.trim(),password:this.password,options:{emailRedirectTo:new URL('/auth/callback',location.origin).toString()}});if(error)throw error;if(!data.session){this.notice='Account registration submitted. Check your inbox and spam folder for the verification link, then sign in. If no email arrives, use Resend verification email.';this.register=false;return;}}else await this.auth.signInWithPassword(this.email.trim(),this.password);await this.router.navigateByUrl('/account',{replaceUrl:true});}catch(e){this.error=(e as {code?:string})?.code==='email_not_confirmed'?'Verify your email before signing in. Use Resend verification email if needed.':this.message(e);}finally{this.password='';this.busy=false;}}
+ async submit(){if(this.busy)return;this.busy=true;this.error='';this.notice='';try{await this.auth.signInWithPassword(this.email.trim(),this.password);const user=this.auth.user;if(!user)throw new Error('Sign-in completed without an active user session.');await this.router.navigateByUrl(await this.access.landingPath(user.id),{replaceUrl:true});}catch(e){this.error=(e as {code?:string})?.code==='email_not_confirmed'?'Verify your email before signing in. Use Resend verification email if needed.':this.message(e);}finally{this.password='';this.busy=false;}}
  async resend(){if(this.busy||!this.email.trim())return;this.busy=true;this.error='';this.notice='';try{const client=this.supabase.client;if(!client)throw new Error('Supabase is not configured');const {error}=await client.auth.resend({type:'signup',email:this.email.trim(),options:{emailRedirectTo:new URL('/auth/callback',location.origin).toString()}});if(error)throw error;this.notice='Verification request submitted. Check your inbox and spam folder.';}catch(e){this.error=this.message(e);}finally{this.busy=false;}}
 }

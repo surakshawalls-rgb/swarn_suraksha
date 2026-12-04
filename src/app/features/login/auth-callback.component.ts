@@ -3,6 +3,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { AuthService } from '../../core/auth/auth.service';
+import { AccountAccessService } from '../../core/auth/account-access.service';
 import { WorkspaceService } from '../dashboard/workspace.service';
 
 @Component({
@@ -19,6 +20,7 @@ export class AuthCallbackComponent implements OnInit {
 
   constructor(
     private readonly auth: AuthService,
+    private readonly access: AccountAccessService,
     private readonly workspace: WorkspaceService,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
@@ -40,12 +42,16 @@ export class AuthCallbackComponent implements OnInit {
       await this.router.navigate(['/login'], { queryParams: { error_description: this.errorMessage }, replaceUrl: true });
       return;
     }
+    const isPasswordRecovery = this.route.snapshot.queryParamMap.get('flow') === 'recovery'
+      || this.route.snapshot.queryParamMap.get('type') === 'recovery';
     try {
       await this.auth.initialize();
-      if (this.auth.user) {
+      if (isPasswordRecovery) {
+        await this.router.navigateByUrl('/reset-password', { replaceUrl: true });
+      } else if (this.auth.user) {
         try {
           await this.workspace.ensureProfile();
-          await this.router.navigateByUrl('/account', { replaceUrl: true });
+          await this.router.navigateByUrl(await this.access.landingPath(this.auth.user.id), { replaceUrl: true });
         } catch (error) {
           this.busy = false;
           this.profileSetupFailed = true;
@@ -74,7 +80,9 @@ export class AuthCallbackComponent implements OnInit {
     try {
       await this.workspace.ensureProfile();
       this.profileSetupFailed = false;
-      await this.router.navigateByUrl('/account', { replaceUrl: true });
+      const user = this.auth.user;
+      if (!user) throw new Error('Your sign-in session is missing or expired. Sign in again.');
+      await this.router.navigateByUrl(await this.access.landingPath(user.id), { replaceUrl: true });
     } catch (error) {
       this.errorMessage = error instanceof Error ? error.message : 'Could not save your user profile.';
     } finally {

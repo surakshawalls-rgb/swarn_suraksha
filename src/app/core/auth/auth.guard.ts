@@ -19,8 +19,12 @@ export const authGuard: CanActivateFn = async (_route, state) => {
 export const startGuard: CanActivateFn = async () => {
   const auth = inject(AuthService);
   const router = inject(Router);
+  const access = inject(AccountAccessService);
   try { await auth.initialize(); } catch { return router.createUrlTree(['/login']); }
-  return router.createUrlTree([auth.user ? '/dashboard' : '/login']);
+  const user = auth.user;
+  if (!user) return router.createUrlTree(['/login']);
+  try { return router.parseUrl(await access.landingPath(user.id)); }
+  catch { return router.createUrlTree(['/account']); }
 };
 
 export const businessGuard: CanActivateFn = async () => {

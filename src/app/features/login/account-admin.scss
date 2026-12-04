@@ -21,7 +21,10 @@
   align-items: flex-start;
   justify-content: center;
   padding: 28px 20px;
-  background: #f6f3ec;
+  background:
+    radial-gradient(ellipse at 12% 0%, #e8eee8 0%, transparent 36%),
+    radial-gradient(ellipse at 100% 100%, #e9e4d7 0%, transparent 34%),
+    #f4f6f7;
 }
 
 .admin-access-page * {
@@ -36,12 +39,55 @@
 
 .admin-access-page .admin-card {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1260px;
   padding: 30px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid #e5dccb;
-  box-shadow: 0 12px 40px #4938110a;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid #dfe6e2;
+  box-shadow: 0 24px 70px rgba(27, 49, 39, .1), 0 2px 8px rgba(27, 49, 39, .04);
+}
+
+.admin-card > .acc-head {
+  min-height: 126px;
+  margin: -30px -30px 24px;
+  padding: 24px 30px;
+  border-radius: 21px 21px 0 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(216, 184, 104, .28), transparent 34%),
+    linear-gradient(118deg, #14271f, #244b3b);
+}
+
+.admin-card .acc-logo {
+  color: #38290a;
+  background: linear-gradient(145deg, #f8e6ab, #c99e45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.admin-card .acc-head .eyebrow {
+  color: #e8c976;
+}
+
+.admin-card .acc-head h1,
+.admin-card .acc-head .acc-email {
+  color: #fff;
+}
+
+.admin-card .acc-head .acc-email {
+  opacity: .76;
+}
+
+.admin-card .acc-head-actions button.secondary,
+.admin-card .acc-head-actions a.acc-ghost {
+  border-color: rgba(255, 255, 255, .22);
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+}
+
+.admin-card .acc-head-actions button.secondary:hover:not(:disabled),
+.admin-card .acc-head-actions a.acc-ghost:hover {
+  border-color: rgba(232, 201, 118, .75);
+  background: rgba(255, 255, 255, .14);
 }
 
 .admin-card > h1 {
@@ -51,7 +97,7 @@
 }
 
 .admin-dashboard {
-  margin-top: 28px;
+  margin-top: 0;
   color: #29251f;
 }
 
@@ -62,22 +108,23 @@
   flex-wrap: wrap;
   gap: 16px;
   padding: 22px;
-  background: #f8f4e9;
-  border: 1px solid #e9dfc9;
-  border-radius: 14px;
-  margin-bottom: 22px;
+  background: linear-gradient(135deg, #f6f8f5, #eef3ef);
+  border: 1px solid #dfe7df;
+  border-radius: 16px;
+  margin-bottom: 20px;
 }
 
 .admin-eyebrow {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
-  color: #88651e;
+  color: #567047;
 }
 
 .admin-intro h2 {
-  font-size: 24px;
+  font-size: 25px;
   margin: 8px 0;
+  letter-spacing: -.025em;
 }
 
 .admin-intro p {
@@ -93,24 +140,32 @@
 }
 
 .admin-stat {
+  position: relative;
   min-width: 0;
-  padding: 22px;
-  border: 1px solid #e5dccb;
-  border-radius: 14px;
-  background: #fffdf8;
+  padding: 20px 22px;
+  border: 1px solid #e3e8e4;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #fff, #fbfcfa);
+  box-shadow: 0 8px 24px rgba(34, 56, 44, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.admin-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(34, 56, 44, .09);
 }
 
 .admin-stat span {
   display: block;
   font-size: 13px;
-  color: #746b5c;
+  color: #68766d;
   margin-bottom: 12px;
 }
 
 .admin-stat strong {
   display: block;
-  font-size: 34px;
-  color: #88651e;
+  font-size: 32px;
+  color: #315d49;
   line-height: 1.2;
 }
 
@@ -119,11 +174,12 @@
 }
 
 .admin-panel {
-  border: 1px solid #e5dccb;
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 22px;
+  border: 1px solid #e1e7e2;
+  border-radius: 17px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
   background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 56, 44, .04);
 }
 
 .admin-panel-header {
@@ -133,7 +189,7 @@
   gap: 12px;
   flex-wrap: wrap;
   padding-bottom: 16px;
-  border-bottom: 1px solid #eee8dc;
+  border-bottom: 1px solid #e8ede8;
 }
 
 .admin-panel-header h2 {
@@ -142,15 +198,19 @@
 }
 
 .admin-panel-header span {
-  color: #746b5c;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #496556;
+  background: #edf3ee;
   font-size: 13px;
+  font-weight: 700;
 }
 
 .admin-business {
   margin: 0;
   padding: 20px 0;
   border: 0;
-  border-bottom: 1px solid #eee8dc;
+  border-bottom: 1px solid #e8ede8;
   border-radius: 0;
 }
 
@@ -174,8 +234,8 @@
   height: 44px;
   display: grid;
   place-items: center;
-  background: #f6efdf;
-  color: #88651e;
+  background: #edf3ee;
+  color: #315d49;
   font-weight: 700;
   border-radius: 10px;
 }
@@ -193,17 +253,23 @@
 }
 
 .admin-status {
+  padding: 5px 10px;
+  border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
   color: #746b5c;
+  background: #f1f3f2;
+  text-transform: capitalize;
 }
 
 .admin-status-active {
   color: #28784b;
+  background: #e9f5ed;
 }
 
 .admin-status-suspended {
   color: #a33c30;
+  background: #fff0ed;
 }
 
 .admin-business-actions,
@@ -228,8 +294,8 @@
   min-height: 44px;
   margin: 7px 0 0;
   padding: 10px 12px;
-  border: 1px solid #dcd4c6;
-  border-radius: 9px;
+  border: 1px solid #d7e0d9;
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   color: #29251f;
@@ -240,18 +306,31 @@
   padding: 10px 16px;
   margin: 0;
   border-radius: 9px;
-  border: 1px solid #88651e;
-  background: #88651e;
+  border: 1px solid #315d49;
+  background: linear-gradient(145deg, #3e7057, #244b3b);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.admin-dashboard button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(27, 73, 52, .16);
+}
+
+.admin-dashboard button:focus-visible,
+.admin-dashboard input:focus-visible {
+  outline: 3px solid rgba(81, 133, 103, .3);
+  outline-offset: 2px;
 }
 
 .admin-dashboard button.admin-danger {
   color: #a33c30;
   background: #fff;
-  border-color: #d9a39b;
+  border-color: #e4b7b0;
+  background: #fff;
 }
 
 .admin-dashboard button:disabled {
@@ -270,7 +349,7 @@
   padding: 24px 0 10px;
   margin-top: 20px;
   text-align: center;
-  border-top: 1px solid #e5dccb;
+  border-top: 1px solid #e3e8e4;
 }
 
 @media (max-width: 900px) {
@@ -286,6 +365,12 @@
 
   .admin-access-page .admin-card {
     padding: 16px;
+  }
+
+  .admin-card > .acc-head {
+    margin: -16px -16px 18px;
+    padding: 20px 16px;
+    border-radius: 21px 21px 0 0;
   }
 
   .admin-card > h1 {
@@ -307,6 +392,10 @@
   .admin-panel,
   .admin-intro {
     padding: 16px;
+  }
+
+  .admin-stat {
+    padding: 14px;
   }
 
   .admin-business-actions,

@@ -166,6 +166,26 @@
   flex: none;
 }
 
+.ss-google-letter {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  color: #4285f4;
+  font: 700 18px/1 Arial, sans-serif;
+}
+
+.ss-email-choice {
+  text-decoration: none;
+}
+
+.ss-optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .ss-primary {
   margin-top: 6px;
   border: 0;
@@ -433,4 +453,17 @@
   margin-top: 14px;
   text-align: center;
   text-decoration: none;
+}
+
+.ss-forgot-link {
+  display: block;
+  margin-top: 14px;
+  color: var(--gold-dark);
+  text-align: center;
+  text-decoration: none;
+}
+
+.ss-forgot-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

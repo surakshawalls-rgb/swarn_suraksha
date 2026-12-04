@@ -194,6 +194,21 @@ export class AuthService implements OnDestroy {
     this.sessionState.next(data.session);
   }
 
+  async signUpWithPassword(email: string, password: string, fullName: string): Promise<{ user: User; session: Session | null }> {
+    const { data, error } = await this.requireClient().auth.signUp({
+      email,
+      password,
+      options: {
+        data: fullName ? { full_name: fullName } : {},
+        emailRedirectTo: new URL('/auth/callback', window.location.origin).toString()
+      }
+    });
+    if (error) throw error;
+    if (!data.user) throw new Error('Account creation did not return a user.');
+    this.sessionState.next(data.session);
+    return { user: data.user, session: data.session };
+  }
+
   async signOut(): Promise<void> {
     const { error } = await this.requireClient().auth.signOut();
     if (error) throw error;
