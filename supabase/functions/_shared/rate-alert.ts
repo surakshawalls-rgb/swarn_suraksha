@@ -23,6 +23,21 @@ export interface RateAlert {
   data: Record<string, string>;
 }
 
+/**
+ * Look of the rate card drawn on the phone (see RateNotificationRenderer.java):
+ *  - premium: black & gold
+ *  - royal:   deep maroon & gold (festive)
+ *  - ivory:   cream & gold (light)
+ */
+export const ALERT_STYLES = ['premium', 'royal', 'ivory'] as const;
+export type AlertStyle = (typeof ALERT_STYLES)[number];
+/** Style used for every real alert unless the caller passes another one. */
+export const DEFAULT_ALERT_STYLE: AlertStyle = 'premium';
+
+export function parseAlertStyle(value: unknown): AlertStyle {
+  return (ALERT_STYLES as readonly string[]).includes(value as string) ? (value as AlertStyle) : DEFAULT_ALERT_STYLE;
+}
+
 /** Where tapping the notification opens inside the app (public rates page, no sign-in needed). */
 export const ALERT_URL = '/personal';
 
@@ -71,35 +86,40 @@ export function formatInr(value: number): string {
   return '\u20B9' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 }
 
-function delta(label: string, now: number, before: number): string | null {
+/** Signed paise difference as a rupee string, e.g. "45.00" or "-0.50". Empty when nothing changed. */
+function signedDelta(now: number, before: number | undefined): string {
+  if (before === undefined) return '';
   const diff = Math.round(now * 100) - Math.round(before * 100);
-  if (diff === 0) return null;
-  return `${label} ${diff > 0 ? '\u25B2' : '\u25BC'}${formatInr(Math.abs(diff) / 100)}`;
+  return diff === 0 ? '' : (diff / 100).toFixed(2);
+}
+
+function arrow(diffRupees: string): string {
+  if (diffRupees === '') return '';
+  return diffRupees.startsWith('-') ? ` \u25BC${formatInr(Math.abs(Number(diffRupees)))}` : ` \u25B2${formatInr(Number(diffRupees))}`;
 }
 
 export function buildRateAlert(
   rates: AlertRates,
   previous: AlertRates | null,
   updatedAt: Date,
-  options: { titlePrefix?: string } = {},
+  options: { titlePrefix?: string; style?: AlertStyle } = {},
 ): RateAlert {
-  const lines = [
-    `24K ${formatInr(rates.gold24k)}/g \u00B7 22K ${formatInr(rates.gold22k)}/g \u00B7 Silver ${formatInr(rates.silver)}/g`,
-  ];
+  const d24 = signedDelta(rates.gold24k, previous?.gold24k);
+  const d22 = signedDelta(rates.gold22k, previous?.gold22k);
+  const dsi = signedDelta(rates.silver, previous?.silver);
 
-  if (previous && !ratesEqual(rates, previous)) {
-    const changes = [
-      delta('24K', rates.gold24k, previous.gold24k),
-      delta('22K', rates.gold22k, previous.gold22k),
-      delta('Silver', rates.silver, previous.silver),
-    ].filter((c): c is string => c !== null);
-    if (changes.length > 0) lines.push(`Change: ${changes.join(' \u00B7 ')}`);
-  }
+  // Collapsed notification (what customers see first): the headline price + how it moved.
+  const title = `${options.titlePrefix ?? ''}24K Gold ${formatInr(rates.gold24k)}/g${arrow(d24)}`;
+  // Second line / expanded text.
+  const body = [
+    `22K ${formatInr(rates.gold22k)}/g${arrow(d22)} \u00B7 Silver ${formatInr(rates.silver)}/g${arrow(dsi)}`,
+    'Tap to see all of today\u2019s rates',
+  ].join('\n');
 
   return {
     rates,
-    title: `${options.titlePrefix ?? ''}\u2728 Gold & Silver rates updated`,
-    body: lines.join('\n'),
+    title,
+    body,
     data: {
       type: 'rate_update',
       url: ALERT_URL,
@@ -107,6 +127,16 @@ export function buildRateAlert(
       gold22k: rates.gold22k.toFixed(2),
       silver: rates.silver.toFixed(2),
       updated_at: updatedAt.toISOString(),
+      // Used by the Android app to draw the rich rate card (ignored by older app versions).
+      v: '2',
+      style: options.style ?? DEFAULT_ALERT_STYLE,
+      updated_ms: String(updatedAt.getTime()),
+      d24,
+      d22,
+      dsi,
+      title,
+      body,
+      test: options.titlePrefix ? '1' : '0',
     },
   };
 }

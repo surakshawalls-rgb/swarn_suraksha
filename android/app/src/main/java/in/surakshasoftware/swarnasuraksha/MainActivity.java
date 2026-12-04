@@ -4,6 +4,8 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.ContentResolver;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.media.AudioAttributes;
 import android.net.Uri;
@@ -22,24 +24,33 @@ public class MainActivity extends BridgeActivity {
     public static final String RATE_CHANNEL_ID = "rate_alerts_v1";
 
     /** wait, buzz, pause, buzz, pause, long buzz (ms). Same pattern as VIBRATE_TIMINGS in fcm.ts. */
-    private static final long[] RATE_VIBRATION = {0, 350, 150, 350, 150, 600};
+    static final long[] RATE_VIBRATION = {0, 350, 150, 350, 150, 600};
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(RateNotifierPlugin.class); // must happen before super.onCreate
         super.onCreate(savedInstanceState);
-        createRateAlertChannel();
+        ensureRateChannel(this);
+        RateNotifierPlugin.handleIntent(getIntent()); // app opened by tapping a rate notification
     }
 
-    private void createRateAlertChannel() {
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        RateNotifierPlugin.handleIntent(intent); // notification tapped while the app was already running
+    }
+
+    /** Creates the chime + vibration channel. Safe to call repeatedly and from a service (no Activity needed). */
+    static void ensureRateChannel(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return; // Android 7: sound and vibration come from each notification instead (see fcm.ts).
         }
-        NotificationManager manager = getSystemService(NotificationManager.class);
+        NotificationManager manager = context.getSystemService(NotificationManager.class);
         if (manager == null) {
             return;
         }
 
-        Uri chime = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + getPackageName() + "/" + R.raw.rate_chime);
+        Uri chime = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + context.getPackageName() + "/" + R.raw.rate_chime);
         AudioAttributes audio = new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)

@@ -6,10 +6,17 @@ import {
   extractAlertRates,
   ratesEqual,
   type AlertRates,
+  type AlertStyle,
   type RateAlert,
   type RateRow,
 } from './rate-alert.ts';
-import { fetchAccessToken, sendToDevices, type SendResult, type ServiceAccount } from './fcm.ts';
+import { fetchAccessToken, isRichClient, sendToDevices, type SendResult, type ServiceAccount } from './fcm.ts';
+
+export interface ActiveDevice {
+  token: string;
+  /** App versionName reported at registration (null for very old installs). */
+  appVersion: string | null;
+}
 
 export type RunStatus = 'sending' | 'sent' | 'partial' | 'failed' | 'skipped_unchanged' | 'no_devices';
 export type Trigger = 'scheduled_sync' | 'manual';
@@ -18,7 +25,7 @@ export interface RateAlertStore {
   /** Inserts the log row. Returns 'duplicate' when this sync run was already handled (unique sync_run_id). */
   claimRun(input: { syncRunId: number | null; trigger: Trigger; status: RunStatus; alert: RateAlert }): Promise<{ id: number } | 'duplicate'>;
   lastSentRates(): Promise<AlertRates | null>;
-  listActiveTokens(): Promise<string[]>;
+  listActiveDevices(): Promise<ActiveDevice[]>;
   recordResults(results: { ok: string[]; failed: string[]; gone: string[] }): Promise<void>;
   finishRun(id: number, summary: { status: RunStatus; recipients: number; delivered: number; failed: number; pruned: number }): Promise<void>;
 }
@@ -36,6 +43,8 @@ export interface NotifyDeps {
   store: RateAlertStore;
   serviceAccount: ServiceAccount;
   fetchFn?: typeof fetch;
+  /** Look of the rich notification card. Defaults to DEFAULT_ALERT_STYLE. */
+  style?: AlertStyle;
   /** Wall-clock budget for sending (ms). Edge functions are time limited. */
   budgetMs?: number;
   sleep?: (ms: number) => Promise<void>;
@@ -53,7 +62,7 @@ export async function notifyRatesUpdated(deps: NotifyDeps, input: NotifyInput): 
   const previous = await store.lastSentRates();
   const unchanged = previous !== null && ratesEqual(rates, previous);
   const skip = unchanged && input.force !== true;
-  const alert = buildRateAlert(rates, previous, input.updatedAt ?? new Date());
+  const alert = buildRateAlert(rates, previous, input.updatedAt ?? new Date(), { style: deps.style });
 
   const claim = await store.claimRun({
     syncRunId: input.syncRunId,
@@ -69,7 +78,9 @@ export async function notifyRatesUpdated(deps: NotifyDeps, input: NotifyInput): 
   };
 
   try {
-    const tokens = await store.listActiveTokens();
+    const devices = await store.listActiveDevices();
+    const tokens = devices.map((d) => d.token);
+    const richTokens = new Set(devices.filter((d) => isRichClient(d.appVersion)).map((d) => d.token));
     if (tokens.length === 0) {
       await store.finishRun(claim.id, { status: 'no_devices', recipients: 0, delivered: 0, failed: 0, pruned: 0 });
       return { outcome: 'no_devices' };
@@ -79,6 +90,7 @@ export async function notifyRatesUpdated(deps: NotifyDeps, input: NotifyInput): 
     const result = await sendToDevices(tokens, alert, {
       projectId: serviceAccount.project_id,
       accessToken,
+      richTokens,
       fetchFn: deps.fetchFn,
       sleep: deps.sleep,
       deadlineAt: Date.now() + (deps.budgetMs ?? 100_000),
@@ -152,19 +164,21 @@ export class SupabaseRateAlertStore implements RateAlertStore {
     return Object.values(rates).every((v) => Number.isFinite(v) && v > 0) ? rates : null;
   }
 
-  async listActiveTokens(): Promise<string[]> {
-    const tokens: string[] = [];
+  async listActiveDevices(): Promise<ActiveDevice[]> {
+    const devices: ActiveDevice[] = [];
     const pageSize = 1000;
     for (let from = 0; ; from += pageSize) {
       const { data, error } = await this.db
         .from('ss_push_devices')
-        .select('fcm_token')
+        .select('fcm_token,app_version')
         .eq('is_active', true)
         .order('id', { ascending: true })
         .range(from, from + pageSize - 1);
       if (error) throw new Error('DEVICE_READ_FAILED');
-      for (const row of data ?? []) tokens.push(String(row.fcm_token));
-      if (!data || data.length < pageSize) return tokens;
+      for (const row of data ?? []) {
+        devices.push({ token: String(row.fcm_token), appVersion: row.app_version == null ? null : String(row.app_version) });
+      }
+      if (!data || data.length < pageSize) return devices;
     }
   }
 

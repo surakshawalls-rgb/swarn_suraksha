@@ -49,21 +49,40 @@ test('formatInr uses Indian digit grouping', () => {
   assert.equal(alertLib.formatInr(7210.5), '\u20B97,210.50');
 });
 
-test('first alert has a single price line and string-only data', () => {
+test('first alert leads with the 24K price and has string-only data', () => {
   const alert = alertLib.buildRateAlert({ gold24k: 7210, gold22k: 6609.51, silver: 103 }, null, new Date('2026-12-01T03:30:00Z'));
-  assert.equal(alert.title, '\u2728 Gold & Silver rates updated');
-  assert.equal(alert.body, '24K \u20B97,210.00/g \u00B7 22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g');
+  assert.equal(alert.title, '24K Gold \u20B97,210.00/g');
+  assert.equal(alert.body, '22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g\nTap to see all of today\u2019s rates');
   for (const [k, v] of Object.entries(alert.data)) assert.equal(typeof v, 'string', k);
   assert.equal(alert.data.type, 'rate_update');
   assert.equal(alert.data.url, '/personal');
   assert.equal(alert.data.gold22k, '6609.51');
+  assert.equal(alert.data.v, '2');
+  assert.equal(alert.data.style, 'premium');
+  assert.equal(alert.data.test, '0');
+  assert.equal(alert.data.updated_ms, String(Date.parse('2026-12-01T03:30:00Z')));
+  assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi], ['', '', '']);
 });
 
-test('later alerts list only what changed, with direction', () => {
+test('later alerts show direction and amount next to each price', () => {
   const before = { gold24k: 7165, gold22k: 6609.51, silver: 103.5 };
   const now = { gold24k: 7210, gold22k: 6609.51, silver: 103 };
   const alert = alertLib.buildRateAlert(now, before, new Date());
-  assert.equal(alert.body.split('\n')[1], 'Change: 24K \u25B2\u20B945.00 \u00B7 Silver \u25BC\u20B90.50');
+  assert.equal(alert.title, '24K Gold \u20B97,210.00/g \u25B2\u20B945.00');
+  assert.equal(alert.body.split('\n')[0], '22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g \u25BC\u20B90.50');
+  assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi], ['45.00', '', '-0.50']);
+});
+
+test('test alerts are marked, carry their style, and unknown styles fall back to premium', () => {
+  const rates = { gold24k: 7210, gold22k: 6609.51, silver: 103 };
+  const alert = alertLib.buildRateAlert(rates, null, new Date(), { titlePrefix: 'TEST \u00B7 ', style: 'royal' });
+  assert.equal(alert.title, 'TEST \u00B7 24K Gold \u20B97,210.00/g');
+  assert.equal(alert.data.test, '1');
+  assert.equal(alert.data.style, 'royal');
+  assert.equal(alertLib.parseAlertStyle('ivory'), 'ivory');
+  assert.equal(alertLib.parseAlertStyle('neon'), 'premium');
+  assert.equal(alertLib.parseAlertStyle(undefined), 'premium');
+  assert.deepEqual([...alertLib.ALERT_STYLES], ['premium', 'royal', 'ivory']);
 });
 
 // ---------------------------------------------------------------- fcm
@@ -89,7 +108,7 @@ test('JWT assertion is a valid RS256 signature over the right claims', async () 
   assert.equal(crypto.verify('RSA-SHA256', Buffer.from(`${h}.${c}`), publicKey, Buffer.from(s, 'base64url')), true);
 });
 
-test('Android payload carries channel, chime, vibration and high priority', () => {
+test('legacy payload is the classic system notification with channel, chime, vibration and high priority', () => {
   const alert = alertLib.buildRateAlert({ gold24k: 1, gold22k: 1, silver: 1 }, null, new Date());
   const { message } = fcm.buildFcmMessage('tok', alert);
   assert.equal(message.token, 'tok');
@@ -101,6 +120,33 @@ test('Android payload carries channel, chime, vibration and high priority', () =
   assert.deepEqual(message.android.notification.vibrate_timings, ['0s', '0.35s', '0.15s', '0.35s', '0.15s', '0.6s']);
   assert.equal(message.android.notification.notification_priority, 'PRIORITY_HIGH');
   assert.equal(message.notification.title, alert.title);
+});
+
+test('rich payload is data-only (the app draws the card) and still high priority', () => {
+  const alert = alertLib.buildRateAlert({ gold24k: 7210, gold22k: 6609.51, silver: 103 }, null, new Date(), { style: 'ivory' });
+  const { message } = fcm.buildFcmMessage('tok', alert, 'rich');
+  assert.equal(message.notification, undefined);
+  assert.equal(message.android.priority, 'HIGH');
+  assert.equal(message.android.notification, undefined);
+  assert.equal(message.data.type, 'rate_update');
+  assert.equal(message.data.style, 'ivory');
+  assert.equal(message.data.title, alert.title);
+  assert.equal(message.data.gold24k, '7210.00');
+  for (const [k, v] of Object.entries(message.data)) assert.equal(typeof v, 'string', k);
+});
+
+test('only app versions 1.1.0 and newer get the rich card', () => {
+  for (const v of ['1.1', '1.1.0', '1.1.3', '1.2', '2.0', '10.0.1']) assert.equal(fcm.isRichClient(v), true, v);
+  for (const v of ['1.0', '1.0.9', '0.9', '', null, undefined, 'abc']) assert.equal(fcm.isRichClient(v), false, String(v));
+});
+
+test('each device gets the payload its app version can display', async () => {
+  const alert = alertLib.buildRateAlert({ gold24k: 1, gold22k: 1, silver: 1 }, null, new Date());
+  const seen = {};
+  const fetchFn = async (_u, init) => { const m = JSON.parse(init.body).message; seen[m.token] = m; return json(200, {}); };
+  await fcm.sendToDevices(['new', 'old'], alert, { projectId: 'p', accessToken: 'a', fetchFn, richTokens: new Set(['new']) });
+  assert.equal(seen.new.notification, undefined);
+  assert.equal(seen.old.notification.title, alert.title);
 });
 
 test('sendToDevices classifies every FCM response correctly', async () => {
@@ -149,13 +195,13 @@ test('sending respects the concurrency limit and the deadline', async () => {
 
 // ---------------------------------------------------------------- orchestration
 
-function fakeStore({ tokens = ['a', 'b', 'c'], last = null, duplicate = false } = {}) {
+function fakeStore({ tokens = ['a', 'b', 'c'], versions = {}, last = null, duplicate = false } = {}) {
   const log = { claims: [], recorded: null, finished: null };
   return {
     log,
     async claimRun(i) { log.claims.push(i); return duplicate ? 'duplicate' : { id: 1 }; },
     async lastSentRates() { return last; },
-    async listActiveTokens() { return tokens; },
+    async listActiveDevices() { return tokens.map((token) => ({ token, appVersion: versions[token] ?? null })); },
     async recordResults(r) { log.recorded = r; },
     async finishRun(_id, s) { log.finished = s; },
   };
@@ -174,8 +220,8 @@ function fcmFetch(perToken = () => json(200, {})) {
   return { fetchFn, sent };
 }
 
-const run = (store, fetchFn, extra = {}) =>
-  push.notifyRatesUpdated({ store, serviceAccount, fetchFn, sleep: noSleep }, { rows: rows(), syncRunId: 42, trigger: 'scheduled_sync', ...extra });
+const run = (store, fetchFn, extra = {}, deps = {}) =>
+  push.notifyRatesUpdated({ store, serviceAccount, fetchFn, sleep: noSleep, ...deps }, { rows: rows(), syncRunId: 42, trigger: 'scheduled_sync', ...extra });
 
 test('a changed rate is sent to every active device and logged', async () => {
   const store = fakeStore();
@@ -241,4 +287,21 @@ test('a genuinely bad token is penalised when other devices succeed', async () =
   const out = await run(store, fetchFn);
   assert.equal(out.outcome, 'partial');
   assert.deepEqual(store.log.recorded.failed, ['c']);
+});
+
+test('updated apps get the rich card in the chosen style, older apps the classic notification', async () => {
+  const store = fakeStore({ tokens: ['new', 'old', 'unknown'], versions: { new: '1.1', old: '1.0' } });
+  const bodies = {};
+  const fetchFn = async (url, init) => {
+    if (String(url).includes('oauth2.googleapis.com')) return json(200, { access_token: 'ya29.test' });
+    const m = JSON.parse(init.body).message;
+    bodies[m.token] = m;
+    return json(200, {});
+  };
+  const out = await run(store, fetchFn, {}, { style: 'royal' });
+  assert.equal(out.outcome, 'sent');
+  assert.equal(bodies.new.notification, undefined);
+  assert.equal(bodies.new.data.style, 'royal');
+  assert.ok(bodies.old.notification);
+  assert.ok(bodies.unknown.notification);
 });
