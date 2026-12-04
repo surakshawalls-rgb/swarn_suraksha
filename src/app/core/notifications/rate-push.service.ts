@@ -7,6 +7,7 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { BehaviorSubject } from 'rxjs';
 import { SupabaseService } from '../supabase/supabase.service';
 import { MarketSnapshot } from '../market/market-rate.service';
+import { RateCardStyle, RateNotifier } from './rate-notifier';
 
 export type RatePushState = 'unsupported' | 'off' | 'on' | 'denied' | 'busy' | 'error';
 export interface RatePushStatus { state: RatePushState; message: string; }
@@ -17,6 +18,8 @@ const CHANNEL_ID = 'rate_alerts_v1';
 const LOCAL_ID = 7001;
 const KEY_ENABLED = 'ss_rate_alerts_enabled';
 const KEY_TOKEN = 'ss_rate_alerts_token';
+/** Set once the Android permission dialog has been shown after sign-in, so customers are never nagged. */
+const KEY_ASKED = 'ss_rate_alerts_asked';
 const REGISTRATION_TIMEOUT_MS = 20000;
 
 @Injectable({ providedIn: 'root' })
@@ -29,6 +32,7 @@ export class RatePushService {
   readonly status$ = new BehaviorSubject<RatePushStatus>({ state: this.supported ? 'off' : 'unsupported', message: '' });
 
   private started = false;
+  private promptRunning = false;
   private pending: { resolve: (token: string) => void; reject: (e: Error) => void } | null = null;
 
   private set(state: RatePushState, message = ''): void { this.status$.next({ state, message }); }
@@ -50,6 +54,13 @@ export class RatePushService {
       await LocalNotifications.addListener('localNotificationActionPerformed', (a) => this.open(a.notification.extra));
     } catch { return; }
 
+    // Tapping the premium rate notification opens the rates page (older native builds have no such plugin: ignore).
+    try {
+      await RateNotifier.addListener('rateNotificationOpened', (e) => this.open({ url: e.url }));
+      const pending = await RateNotifier.consumePendingOpen();
+      if (pending?.url) setTimeout(() => this.open({ url: pending.url }), 300);
+    } catch { /* no native card renderer in this build */ }
+
     if (this.store(KEY_ENABLED) !== '1') return;
     try {
       const permission = await PushNotifications.checkPermissions();
@@ -57,6 +68,28 @@ export class RatePushService {
       this.set('on');
       await PushNotifications.register(); // tokens rotate: re-send the current one
     } catch { /* stay silent: the next app start retries */ }
+  }
+
+  /**
+   * Called once the user is signed in. Asks for notification permission (Android shows its own dialog) and registers
+   * this phone for rate alerts, without the user having to find a button. Asks at most once; the "Turn on alerts"
+   * button on the rates card stays available for anyone who said no.
+   */
+  async promptAfterLogin(): Promise<void> {
+    if (!this.supported || this.promptRunning) return;
+    this.promptRunning = true;
+    try {
+      await this.start();
+      if (this.store(KEY_ENABLED) === '1') return; // already on: start() refreshed the token
+      const permission = await PushNotifications.checkPermissions();
+      if (permission.receive === 'granted') { await this.enable(); return; } // no dialog needed, just register this phone
+      if (permission.receive === 'denied') { this.set('denied', this.blockedMessage); return; }
+      if (this.store(KEY_ASKED) === '1') return; // already asked once
+      this.save(KEY_ASKED, '1');
+      await this.enable(); // shows the Android permission dialog
+    } catch { /* silent: the next sign-in or app start tries again */ } finally {
+      this.promptRunning = false;
+    }
   }
 
   async enable(): Promise<void> {
@@ -92,16 +125,35 @@ export class RatePushService {
     this.set('off');
   }
 
-  /** Raises the real alert on this phone right now using the stored rates: tests channel, chime and vibration without the server. */
+  /** "Send test alert": the real premium notification (default look) built from the stored rates, no server needed. */
   async sendLocalTest(snapshot: MarketSnapshot | null): Promise<void> {
+    await this.sendStyleTest('premium', snapshot, 'up');
+  }
+
+  /**
+   * Raises the real premium rate notification on this phone right now, in the chosen look, using the stored rates.
+   * `trend` pretends the prices moved so the green / red arrows can be judged. Uses the same native code as real alerts.
+   */
+  async sendStyleTest(style: RateCardStyle, snapshot: MarketSnapshot | null, trend: 'up' | 'down' | 'none' = 'up'): Promise<void> {
     if (!this.supported) return;
     const fmt = (v: number) => '\u20B9' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
     const price = (x: { basePricePerGram: number; finalPricePerGram?: number; displayPricePerGram?: number }) =>
       x.displayPricePerGram ?? x.finalPricePerGram ?? Math.round(x.basePricePerGram * 103) / 100;
-    const body = snapshot
-      ? `24K ${fmt(price(snapshot.gold['24K']))}/g \u00B7 22K ${fmt(price(snapshot.gold['22K']))}/g \u00B7 Silver ${fmt(price(snapshot.silver))}/g`
-      : 'Rate alerts are working on this phone.';
-    await this.showLocal('TEST \u00B7 \u2728 Gold & Silver rates updated', body, { url: '/personal' });
+    const g24 = snapshot ? price(snapshot.gold['24K']) : 7210;
+    const g22 = snapshot ? price(snapshot.gold['22K']) : 6609.51;
+    const silver = snapshot ? price(snapshot.silver) : 103;
+    const sign = trend === 'up' ? 1 : trend === 'down' ? -1 : 0;
+    const d24 = sign * 45;
+    const d22 = sign * 41.25;
+    const dsi = sign * 0.5;
+    const arrow = (d: number) => (d === 0 ? '' : d > 0 ? ` \u25B2${fmt(d)}` : ` \u25BC${fmt(Math.abs(d))}`);
+    const title = `TEST \u00B7 24K Gold ${fmt(g24)}/g${arrow(d24)}`;
+    const body = `22K ${fmt(g22)}/g${arrow(d22)} \u00B7 Silver ${fmt(silver)}/g${arrow(dsi)}\nTap to see all of today\u2019s rates`;
+    try {
+      const result = await RateNotifier.show({ style, title, body, gold24k: g24, gold22k: g22, silver, d24, d22, dsi, updatedAtMs: Date.now(), url: '/personal', test: true });
+      if (result.shown) return;
+    } catch { /* older native build: fall back to the basic notification below */ }
+    await this.showLocal('TEST \u00B7 \u2728 Gold & Silver rates updated', body.split('\n')[0], { url: '/personal' });
   }
 
   private get blockedMessage(): string {

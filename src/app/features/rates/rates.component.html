@@ -201,6 +201,12 @@
       </button>
       <ng-container *ngIf="alerts.state === 'on'">
         <button type="button" class="refresh-button" (click)="push.sendLocalTest(snapshot)">Send test alert</button>
+        <!-- Look preview for shop owners (hidden on the public customer page): each shows the real notification in one style. -->
+        <ng-container *ngIf="!personal">
+          <button type="button" class="refresh-button" (click)="push.sendStyleTest('premium', snapshot)">Test: Black &amp; Gold</button>
+          <button type="button" class="refresh-button" (click)="push.sendStyleTest('royal', snapshot)">Test: Royal Maroon</button>
+          <button type="button" class="refresh-button" (click)="push.sendStyleTest('ivory', snapshot)">Test: Ivory Gold</button>
+        </ng-container>
         <button type="button" class="text-btn" (click)="push.disable()">Turn off</button>
       </ng-container>
     </div>
