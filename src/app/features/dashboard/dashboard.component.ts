@@ -11,11 +11,6 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
   standalone: true,
   imports: [CommonModule, IonicModule, RouterLink, RatesComponent, InvoiceNumberPipe],
   template: `
-    <header class="topbar home-topbar">
-      <div class="crumb"><b>Home</b><span>/</span>{{ workspace?.name || 'Your jewellery business' }}</div>
-      <div class="home-date">{{ today | date:'EEEE, d MMMM y':'Asia/Kolkata' }}</div>
-    </header>
-
     <section class="content home-content">
       <div class="home-hero">
         <span class="hero-eyebrow">Welcome back</span>
@@ -103,11 +98,6 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
         </div>
         <p class="activity-loading" *ngIf="activityLoading">Loading recent activity…</p>
       </section>
-
-      <footer class="home-footer">
-        <span>Market rates are reference quotes. Confirm your shop’s buying and selling rates separately.</span>
-        <span>Currency: INR</span>
-      </footer>
     </section>
   `,
   styles: [`
@@ -120,7 +110,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     .hero-ornament i { display: block; width: min(130px, 18vw); height: 1px; background: linear-gradient(90deg, transparent, #d9b25a); }
     .hero-ornament i:last-child { background: linear-gradient(270deg, transparent, #d9b25a); }
     .hero-ornament em { display: block; width: 9px; height: 9px; transform: rotate(45deg); background: linear-gradient(145deg, #f6e7b4, #c29a3e); box-shadow: 0 0 0 4px rgba(217, 178, 90, .2); }
-    .home-hero .subtitle { margin: 0; font-size: 15px; letter-spacing: .01em; color: #5b6a61; }
+    .home-hero .subtitle { margin: 0 auto !important; max-width: 34em; text-align: center !important; text-wrap: balance; font-size: 15px; letter-spacing: .01em; color: #5b6a61; }
     :host-context(html[data-ss-theme='dark']) .hero-eyebrow { color: #e8c670; }
     :host-context(html[data-ss-theme='dark']) .home-hero h1 { text-shadow: none; }
     :host-context(html[data-ss-theme='dark']) .hero-ornament em { box-shadow: 0 0 0 4px rgba(232, 198, 112, .18), 0 0 18px rgba(232, 198, 112, .5); }

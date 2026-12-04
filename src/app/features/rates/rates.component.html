@@ -11,7 +11,7 @@
   <section class="page-heading">
     <div class="heading-copy">
       <h2>Gold and silver market rates</h2>
-      <p class="subtitle">Nebula Metals · indicative Indian reference rates, excluding GST. Gold: Varanasi; silver: India.</p>
+      <p class="subtitle" *ngIf="!embedded">Nebula Metals · indicative Indian reference rates, excluding GST. Gold: Varanasi; silver: India.</p>
     </div>
 
     <div class="heading-actions">
@@ -19,7 +19,7 @@
       <div class="status-chip" role="status">
         <span class="status-indicator" [class.is-busy]="fetching" [class.is-stale]="isStale || !snapshot || !!errorMessage"></span>
         <span>
-          {{ fetching ? 'Updating rates…' : (latestQuoteTime ? 'Updated ' + (latestQuoteTime | date:'h:mm a':'+0530') : 'Nebula Metals') }}
+          {{ fetching ? 'Updating rates…' : (latestQuoteTime ? 'Updated ' + (latestQuoteTime | date:'h:mm a':'+0530') : (embedded ? 'Market rates' : 'Nebula Metals')) }}
         </span>
       </div>
 
@@ -153,7 +153,7 @@
   </button>
 
   
-  <section class="market-update-bar" *ngIf="snapshot">
+  <section class="market-update-bar" *ngIf="snapshot && !embedded">
     <div class="market-update-item">
       <span class="update-label">Last updated (IST)</span>
       <strong>{{ latestQuoteTime | date:'dd MMM yyyy, h:mm a':'+0530' }}</strong>
@@ -184,7 +184,7 @@
   </section>
 
   <!-- Rate alerts (Android app): sound + vibration whenever gold & silver rates are updated -->
-  <section class="alerts-card" aria-label="Rate alerts" *ngIf="push.status$ | async as alerts">
+  <section class="alerts-card" aria-label="Rate alerts" *ngIf="!embedded && (push.status$ | async) as alerts">
     <div class="alerts-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </div>
@@ -216,7 +216,7 @@
   </section>
 
   <!-- Reference note -->
-  <section class="quote-info" *ngIf="rates.length > 0">
+  <section class="quote-info" *ngIf="!embedded && rates.length > 0">
     <div class="quote-info-icon">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
