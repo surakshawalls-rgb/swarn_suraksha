@@ -1,26 +1,32 @@
-Copy each file to the SAME path inside your swarn_suraksha project (replace if it exists).
+package in.surakshasoftware.swarnasuraksha;
 
-NEW files
-  src/app/core/notifications/rate-notifier.ts
-  android/app/src/main/java/in/surakshasoftware/swarnasuraksha/RateNotificationRenderer.java
-  android/app/src/main/java/in/surakshasoftware/swarnasuraksha/RateMessagingService.java
-  android/app/src/main/java/in/surakshasoftware/swarnasuraksha/RateNotifierPlugin.java
-  tsconfig.push-tests.json      (npm test refers to it, but it was not in your zip; skip if you already have it)
+import androidx.annotation.NonNull;
 
-CHANGED files
-  src/app/app.component.ts
-  src/app/core/notifications/rate-push.service.ts
-  src/app/features/rates/rates.component.html
-  android/app/src/main/java/in/surakshasoftware/swarnasuraksha/MainActivity.java
-  android/app/src/main/AndroidManifest.xml
-  android/app/build.gradle      (versionCode 2 / versionName 1.1 + firebase-messaging line)
-  supabase/functions/_shared/rate-alert.ts
-  supabase/functions/_shared/fcm.ts
-  supabase/functions/_shared/rate-push.ts
-  supabase/functions/send-rate-alert/index.ts
-  tests/domain/rate-push.test.cjs
+import com.capacitorjs.plugins.pushnotifications.MessagingService;
+import com.google.firebase.messaging.RemoteMessage;
 
-After copying:
-  1) supabase functions deploy send-rate-alert nebula-rate-sync
-  2) npx ng build && npx cap sync android
-  3) Build + install the Android app (Android Studio > Run), sign in, allow notifications.
+import java.util.Map;
+
+/**
+ * Receives Firebase Cloud Messaging pushes.
+ *
+ * Rate-alert pushes (data type "rate_update", sent by supabase/functions/_shared/rate-alert.ts) are drawn here as the
+ * premium rate-card notification, even when the app is closed. Everything else, including token refreshes, goes to
+ * Capacitor's own MessagingService (this class extends it), so other push behaviour is unchanged.
+ */
+public class RateMessagingService extends MessagingService {
+
+    @Override
+    public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
+        Map<String, String> data = remoteMessage.getData();
+
+        if (data != null && "rate_update".equals(data.get("type"))) {
+            RateNotificationRenderer.Alert alert = RateNotificationRenderer.Alert.fromData(data);
+            if (alert != null && RateNotificationRenderer.show(getApplicationContext(), alert)) {
+                return; // shown as the premium notification: do not also hand it to Capacitor (would double up)
+            }
+        }
+
+        super.onMessageReceived(remoteMessage); // any other message, or a rate alert we could not draw
+    }
+}
