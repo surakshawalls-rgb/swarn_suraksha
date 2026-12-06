@@ -147,10 +147,10 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       .app-shell { display: block; }
       .app-main { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
       .mobile-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 40; min-height: 52px; padding: 8px 14px; background: #17251f; color: #f7f4ec; border-bottom: 1px solid rgba(236,209,131,.2); }
-      .mobile-top-brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; min-width: 0; }
+      .mobile-top-brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; flex: 0 1 auto; min-width: 0; }
       .mobile-top-brand .brand-mark { width: 30px; height: 30px; font-size: 17px; }
-      .mobile-top-brand b { font: 700 16px 'Playfair Display', serif; white-space: nowrap; }
-      .mobile-top-biz { color: #ecd183; font-size: 12px; font-weight: 700; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mobile-top-brand b { font: 700 clamp(14px, 4.2vw, 16px) 'Playfair Display', serif; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .mobile-top-biz { color: #ecd183; font-size: 12px; font-weight: 700; flex: 1 1 0; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .bottom-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; justify-content: space-around; align-items: stretch; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: #17251f; border-top: 1px solid rgba(236,209,131,.25); box-shadow: 0 -8px 24px -12px rgba(0,0,0,.5); }
       .bottom-nav a, .bottom-nav .more-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 2px; margin: 0; border: 0; background: none; color: #aab8ae; font: 600 11px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
       .bottom-nav a.selected, .bottom-nav .more-tab.selected { color: #ecd183; }
@@ -158,12 +158,13 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       .more-avatar { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(180deg, #fbe9ae, #d9b25a); color: #2a1d06; font: 700 12px 'DM Sans', sans-serif; }
       .more-tab.selected .more-avatar { box-shadow: 0 0 0 2px #17251f, 0 0 0 4px #ecd183; }
       .more-backdrop { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.45); }
-      .more-sheet { display: grid; gap: 6px; position: fixed; left: 8px; right: 8px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 80; max-height: 75vh; overflow-y: auto; padding: 10px 12px 12px; border: 1px solid rgba(236,209,131,.35); border-radius: 20px; background: #1b2c23; color: #f4efe0; box-shadow: 0 -16px 40px -12px rgba(0,0,0,.7); animation: more-up .18s ease-out; }
+      .more-sheet { display: grid; grid-template-columns: minmax(0, 1fr); box-sizing: border-box; gap: 6px; position: fixed; left: 8px; right: 8px; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); z-index: 80; max-height: 75vh; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 12px; border: 1px solid rgba(236,209,131,.35); border-radius: 20px; background: #1b2c23; color: #f4efe0; box-shadow: 0 -16px 40px -12px rgba(0,0,0,.7); animation: more-up .18s ease-out; }
       @keyframes more-up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+      .more-sheet > * { min-width: 0; }
       .more-grip { width: 38px; height: 4px; margin: 0 auto 4px; border-radius: 4px; background: rgba(255,255,255,.25); }
       .more-user { display: flex; align-items: center; gap: 12px; padding: 6px 4px 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
       .more-user .avatar { width: 40px; height: 40px; font-size: 15px; }
-      .more-user > span:last-child { min-width: 0; }
+      .more-user > span:last-child { flex: 1 1 0; min-width: 0; }
       .more-user b, .more-user small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .more-user b { font-size: 14px; color: #fff; }
       .more-user small { margin-top: 3px; font-size: 12px; color: #9fb0a4; }
@@ -177,8 +178,8 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       .more-signout svg { color: #ffb4a8; }
       .more-group { display: grid; gap: 6px; padding: 6px 4px; }
       .more-group small { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #9fb0a4; }
-      .more-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.07); }
-      .more-seg button { min-height: 38px; margin: 0; border: 0; border-radius: 9px; background: transparent; color: #d7e0d9; font: 600 13px 'DM Sans', 'Noto Sans Devanagari', sans-serif; cursor: pointer; }
+      .more-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,.07); }
+      .more-seg button { min-width: 0; min-height: 38px; padding: 6px 4px; line-height: 1.2; white-space: normal; margin: 0; border: 0; border-radius: 9px; background: transparent; color: #d7e0d9; font: 600 13px 'DM Sans', 'Noto Sans Devanagari', sans-serif; cursor: pointer; }
       .more-seg button.on { color: #2a1d06; background: linear-gradient(180deg, #f6e7b4, #d9b25a); }
     }
     @media (max-width: 900px) {

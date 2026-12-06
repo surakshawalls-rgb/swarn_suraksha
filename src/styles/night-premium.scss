@@ -652,3 +652,48 @@ html[data-ss-theme='dark'] .app-main .girvi-payment input, html[data-ss-theme='d
   }
   .app-main .outstanding-ledger { overflow: visible; }
 }
+
+/* =====================================================================
+   Android / small-screen layout fixes (CSS only, no behaviour changes)
+   ===================================================================== */
+@media (max-width: 900px) {
+
+  /* A. The sticky page bar was see-through, so bill text showed through it. */
+  .app-main .topbar { background: #f7f5ef !important; }
+  html[data-ss-theme='dark'] .app-main .topbar { background: var(--canvas, #0b100d) !important; }
+
+  /* B. Customers: the search card was wider than the screen (field had min-width: 400px). */
+  .app-main .customer-list .customer-toolbar { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .app-main .customer-list .search-field { min-width: 0; width: 100%; max-width: 100%; }
+  .app-main .customer-list .search-field > span { overflow-wrap: anywhere; letter-spacing: .8px; }
+  .app-main .customer-list .search-field input { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .app-main .customer-list .archived-toggle { max-width: 100%; white-space: normal; box-sizing: border-box; border-radius: 22px; }
+
+  /* C. Bill cards: collapsed = invoice no. + customer name. Tap to open the full card. */
+  .app-main .stack-table tr.bill-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 14px; align-items: center; column-gap: 12px; padding: 0 14px; }
+  .app-main .stack-table tr.bill-row > td { display: none !important; grid-column: 1 / -1; }
+  .app-main .stack-table tr.bill-row > td.bill-head { display: block !important; grid-row: 1; padding: 14px 0 !important; border: 0 !important; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .app-main .stack-table tr.bill-row > td.bill-head::before { display: none !important; }
+  .app-main .stack-table tr.bill-row > td.bill-head-inv { grid-column: 1; }
+  .app-main .stack-table tr.bill-row > td.bill-head-cust { grid-column: 2; min-width: 0; }
+  .app-main .stack-table tr.bill-row > td.bill-head-inv b { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; border: 1px solid #d9b25a; background: linear-gradient(180deg, #fcf3d3, #efd58a); color: #5b4208; font: 700 13px 'DM Sans', sans-serif; letter-spacing: .6px; white-space: nowrap; }
+  .app-main .stack-table tr.bill-row > td.bill-head-cust b { display: block; font-size: 15px; line-height: 1.3; }
+  .app-main .stack-table tr.bill-row > td.bill-head-cust small { display: none; }
+  .app-main .stack-table tr.bill-row.bill-open > td.bill-head-cust small { display: block; }
+  .app-main .stack-table tr.bill-row::after { content: ''; grid-column: 3; grid-row: 1; justify-self: center; width: 9px; height: 9px; margin-top: -4px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg); opacity: .65; transition: transform .18s ease; pointer-events: none; }
+  .app-main .stack-table tr.bill-row.bill-open::after { margin-top: 4px; transform: rotate(-135deg); }
+  .app-main .stack-table tr.bill-row.bill-open > td:not(.bill-head) { display: grid !important; }
+  .app-main .stack-table tr.bill-row.bill-open > td.bill-head-cust + td { border-top: 1px dashed rgba(128,128,128,.28); }
+  .app-main .stack-table tr.bill-row:not(.bill-open) + tr.bill-detail-row { display: none !important; }
+
+  /* D. Bill actions: two equal columns, long Hinglish labels wrap instead of squeezing a button. */
+  .app-main .stack-table td.bill-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-main .stack-table td.bill-actions > * { min-width: 0; }
+  .app-main .stack-table td.bill-actions > .text-btn { white-space: normal; overflow-wrap: break-word; word-break: normal; line-height: 1.25; padding-left: 8px; padding-right: 8px; }
+  .app-main .stack-table td.bill-actions > .text-btn:last-child:nth-child(even) { grid-column: auto; }
+  .app-main .stack-table td.bill-actions > .text-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .app-main .stack-table td.bill-actions > ss-ledger-payment { display: block; grid-column: 1 / -1; min-width: 0; }
+  .app-main .stack-table td.bill-actions ss-ledger-payment .ledger-payment { display: grid; gap: 8px; min-width: 0; }
+  .app-main .stack-table td.bill-actions ss-ledger-payment .text-btn,
+  .app-main .stack-table td.bill-actions ss-ledger-payment .settled-pill { width: 100%; max-width: 100%; min-height: 42px; justify-content: center; text-align: center; white-space: normal; overflow-wrap: break-word; word-break: normal; }
+}
