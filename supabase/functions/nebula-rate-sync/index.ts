@@ -24,12 +24,12 @@ function startRateAlert(
   db: unknown,
   rates: Parameters<typeof notifyRatesUpdated>[1]['rows'],
   runId: number,
-): 'queued' | 'not_configured' {
+): { state: 'queued' | 'not_configured'; task: Promise<void> | null } {
   const raw = Deno.env.get('FIREBASE_SERVICE_ACCOUNT');
 
   if (!raw) {
     console.warn('Rate alert skipped: FIREBASE_SERVICE_ACCOUNT is not set');
-    return 'not_configured';
+    return { state: 'not_configured', task: null };
   }
 
   const task = (async () => {
@@ -38,7 +38,9 @@ function startRateAlert(
         store: new SupabaseRateAlertStore(db as DbClient),
         serviceAccount: parseServiceAccount(raw),
       },
-      { rows: rates, syncRunId: runId, trigger: 'scheduled_sync' },
+      // force: customers expect the 9 AM and 1 PM alert every time, even when the price did not move.
+      // (The unique sync_run_id still guarantees one alert per sync run.)
+      { rows: rates, syncRunId: runId, trigger: 'scheduled_sync', force: true },
     );
     console.log('Rate alert', outcome);
   })().catch((error) => {
@@ -50,9 +52,14 @@ function startRateAlert(
   }).EdgeRuntime;
 
   // Keeps the function instance alive until the pushes are sent, without delaying the sync response.
-  runtime?.waitUntil(task);
+  // Where the runtime has no waitUntil the caller awaits the task instead, otherwise the instance can be
+  // stopped right after the response and the notification is silently never sent.
+  if (runtime?.waitUntil) {
+    runtime.waitUntil(task);
+    return { state: 'queued', task: null };
+  }
 
-  return 'queued';
+  return { state: 'queued', task };
 }
 
 Deno.serve(async (req: Request) => {
@@ -475,9 +482,12 @@ Deno.serve(async (req: Request) => {
     // the scheduled slot when the run succeeds.
 
     // Notify customers only for real scheduled updates, never for the controlled test.
-    const rateAlert = mode === 'scheduled'
-      ? startRateAlert(db, rates, runId)
-      : 'not_applicable';
+    let rateAlert: string = 'not_applicable';
+    if (mode === 'scheduled') {
+      const alert = startRateAlert(db, rates, runId);
+      rateAlert = alert.state;
+      if (alert.task) await alert.task; // never rejects: errors are logged inside the task
+    }
 
     return jsonResponse({
       outcome: 'success',

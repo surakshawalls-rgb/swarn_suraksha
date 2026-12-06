@@ -1,142 +1,282 @@
-// Builds the customer-facing "rates updated" notification from freshly saved market rates.
-// Pure functions only (no Deno / Supabase APIs) so they can be unit-tested with Node.
+// Firebase Cloud Messaging (HTTP v1) sender for the "gold & silver rates updated" push.
+// No Deno-only APIs are used (WebCrypto + fetch only) so the unit tests can run this file under Node.
+//
+// Must stay in sync with the Android app:
+//   - RATE_CHANNEL_ID  = MainActivity.RATE_CHANNEL_ID
+//   - VIBRATE_TIMINGS  = MainActivity.RATE_VIBRATION
+//   - rich payload     = RateMessagingService / RateNotificationRenderer (data-only message, the app draws the card)
 
-export interface RateRow {
-  metal_code: string;
-  purity_code: string;
-  base_price_per_gram: number;
-  final_price_per_gram: number | null;
+import type { RateAlert } from './rate-alert.ts';
+
+/** Same id as MainActivity.RATE_CHANNEL_ID. Change both together (Android freezes a channel's sound once created). */
+export const RATE_CHANNEL_ID = 'rate_alerts_v1';
+/** res/raw/rate_chime.* (name without extension). Used by the classic notification on older app versions. */
+export const RATE_SOUND = 'rate_chime';
+/** wait, buzz, pause, buzz, pause, long buzz. Same pattern as MainActivity.RATE_VIBRATION (ms). */
+export const VIBRATE_TIMINGS = ['0s', '0.35s', '0.15s', '0.35s', '0.15s', '0.6s'];
+/** A rate alert older than this is worthless (a newer one replaces it), so FCM may drop it instead of delivering it late. */
+const ALERT_TTL = '21600s';
+
+const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const FCM_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
+
+export interface ServiceAccount {
+  project_id: string;
+  client_email: string;
+  private_key: string;
 }
 
-/** The three prices customers care about, in INR per gram, GST included (same as the rates screen). */
-export interface AlertRates {
-  gold24k: number;
-  gold22k: number;
-  silver: number;
-}
+export type FcmClient = 'legacy' | 'rich';
+export type FetchFn = typeof fetch;
 
-export interface RateAlert {
-  rates: AlertRates;
-  title: string;
-  body: string;
-  /** FCM data values must all be strings. */
-  data: Record<string, string>;
-}
-
-/**
- * Look of the rate card drawn on the phone (see RateNotificationRenderer.java):
- *  - premium: black & gold
- *  - royal:   deep maroon & gold (festive)
- *  - ivory:   cream & gold (light)
- */
-export const ALERT_STYLES = ['premium', 'royal', 'ivory'] as const;
-export type AlertStyle = (typeof ALERT_STYLES)[number];
-/** Style used for every real alert unless the caller passes another one. */
-export const DEFAULT_ALERT_STYLE: AlertStyle = 'premium';
-
-export function parseAlertStyle(value: unknown): AlertStyle {
-  return (ALERT_STYLES as readonly string[]).includes(value as string) ? (value as AlertStyle) : DEFAULT_ALERT_STYLE;
-}
-
-/** Where tapping the notification opens inside the app (public rates page, no sign-in needed). */
-export const ALERT_URL = '/personal';
-
-function round2(value: number): number {
-  return Math.round(value * 100) / 100;
-}
-
-/**
- * The price the rates screen shows: provider final price (incl. GST) when present,
- * otherwise base price + 3% GST, rounded exactly like RatesComponent does.
- */
-export function displayPricePerGram(row: RateRow): number {
-  const final = Number(row.final_price_per_gram);
-  if (Number.isFinite(final) && final > 0) return round2(final);
-  return Math.round(Number(row.base_price_per_gram) * 103) / 100;
-}
-
-export function extractAlertRates(rows: RateRow[]): AlertRates {
-  const gold = (purity: string) => rows.find((r) => r.metal_code === 'gold' && r.purity_code === purity);
-  const silver = rows.find((r) => r.metal_code === 'silver');
-  const g24 = gold('24K');
-  const g22 = gold('22K');
-  if (!g24 || !g22 || !silver) throw new Error('RATES_INCOMPLETE');
-
-  const rates: AlertRates = {
-    gold24k: displayPricePerGram(g24),
-    gold22k: displayPricePerGram(g22),
-    silver: displayPricePerGram(silver),
+export interface FcmMessage {
+  message: {
+    token: string;
+    notification?: { title: string; body: string };
+    data: Record<string, string>;
+    android: {
+      priority: 'HIGH';
+      ttl: string;
+      notification?: {
+        channel_id: string;
+        sound: string;
+        default_sound: boolean;
+        default_vibrate_timings: boolean;
+        vibrate_timings: string[];
+        notification_priority: 'PRIORITY_HIGH';
+        visibility: 'PUBLIC';
+      };
+    };
   };
-  for (const value of Object.values(rates)) {
-    if (!Number.isFinite(value) || value <= 0) throw new Error('RATES_INVALID');
+}
+
+export interface SendOptions {
+  projectId: string;
+  accessToken: string;
+  fetchFn?: FetchFn;
+  sleep?: (ms: number) => Promise<void>;
+  /** Tokens whose app version can draw the rich card (data-only message). Everyone else gets the classic notification. */
+  richTokens?: ReadonlySet<string>;
+  /** Parallel requests. Default 20. */
+  concurrency?: number;
+  /** Epoch ms. No new request starts after this moment. */
+  deadlineAt?: number;
+}
+
+export interface SendResult {
+  delivered: string[];
+  /** FCM says the token is dead (app uninstalled / token expired): safe to delete. */
+  gone: string[];
+  /** FCM rejected this token's message (counts as a strike for that device). */
+  failed: string[];
+  /** FCM was unavailable for this token even after retries (not the device's fault: no strike). */
+  transient: string[];
+  /** Tokens that were never classified because the run was aborted. */
+  skipped: number;
+  aborted: 'auth' | 'deadline' | null;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Service account
+// ---------------------------------------------------------------------------------------------
+
+export function parseServiceAccount(raw: string | undefined | null): ServiceAccount {
+  if (!raw || !raw.trim()) throw new Error('FCM_NOT_CONFIGURED');
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error('FCM_CONFIG_INVALID');
   }
-  return rates;
+  const projectId = parsed?.['project_id'];
+  const clientEmail = parsed?.['client_email'];
+  const privateKey = parsed?.['private_key'];
+  if (typeof projectId !== 'string' || typeof clientEmail !== 'string' || typeof privateKey !== 'string') {
+    throw new Error('FCM_CONFIG_INVALID');
+  }
+  // Secrets pasted through a shell often arrive with literal "\n" instead of real newlines.
+  const key = privateKey.includes('\\n') ? privateKey.replace(/\\n/g, '\n') : privateKey;
+  if (!key.includes('BEGIN PRIVATE KEY')) throw new Error('FCM_CONFIG_INVALID');
+  return { project_id: projectId, client_email: clientEmail, private_key: key };
 }
 
-/** Compares at paise precision so floating point noise never counts as a change. */
-export function ratesEqual(a: AlertRates, b: AlertRates): boolean {
-  return (
-    Math.round(a.gold24k * 100) === Math.round(b.gold24k * 100) &&
-    Math.round(a.gold22k * 100) === Math.round(b.gold22k * 100) &&
-    Math.round(a.silver * 100) === Math.round(b.silver * 100)
+function base64Url(bytes: Uint8Array): string {
+  let binary = '';
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function utf8(text: string): Uint8Array {
+  return new TextEncoder().encode(text);
+}
+
+function pemToDer(pem: string): Uint8Array {
+  const body = pem.replace(/-----BEGIN PRIVATE KEY-----/g, '').replace(/-----END PRIVATE KEY-----/g, '').replace(/\s+/g, '');
+  const binary = atob(body);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+/** Signed RS256 JWT that Google exchanges for a short-lived OAuth access token. */
+export async function createJwtAssertion(account: ServiceAccount, nowSeconds: number = Math.floor(Date.now() / 1000)): Promise<string> {
+  const header = base64Url(utf8(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claims = base64Url(
+    utf8(JSON.stringify({ iss: account.client_email, scope: FCM_SCOPE, aud: TOKEN_URL, iat: nowSeconds, exp: nowSeconds + 3600 })),
   );
+  const signingInput = `${header}.${claims}`;
+  const key = await crypto.subtle.importKey(
+    'pkcs8',
+    pemToDer(account.private_key) as unknown as ArrayBuffer,
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const signature = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, utf8(signingInput) as unknown as ArrayBuffer));
+  return `${signingInput}.${base64Url(signature)}`;
 }
 
-export function formatInr(value: number): string {
-  return '\u20B9' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+export async function fetchAccessToken(account: ServiceAccount, fetchFn: FetchFn = fetch): Promise<string> {
+  const assertion = await createJwtAssertion(account);
+  const response = await fetchFn(TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion }).toString(),
+  });
+  if (!response.ok) throw new Error('FCM_AUTH_FAILED');
+  const json = (await response.json().catch(() => null)) as { access_token?: unknown } | null;
+  if (!json || typeof json.access_token !== 'string' || !json.access_token) throw new Error('FCM_AUTH_FAILED');
+  return json.access_token;
 }
 
-/** Signed paise difference as a rupee string, e.g. "45.00" or "-0.50". Empty when nothing changed. */
-function signedDelta(now: number, before: number | undefined): string {
-  if (before === undefined) return '';
-  const diff = Math.round(now * 100) - Math.round(before * 100);
-  return diff === 0 ? '' : (diff / 100).toFixed(2);
+// ---------------------------------------------------------------------------------------------
+// Message
+// ---------------------------------------------------------------------------------------------
+
+/** App versions 1.1.0 and newer contain the native rate-card renderer. Anything older (or unknown) gets the classic notification. */
+export function isRichClient(appVersion: string | null | undefined): boolean {
+  if (typeof appVersion !== 'string') return false;
+  const match = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(appVersion.trim());
+  if (!match) return false;
+  const major = Number(match[1]);
+  const minor = Number(match[2] ?? 0);
+  return major > 1 || (major === 1 && minor >= 1);
 }
 
-function arrow(diffRupees: string): string {
-  if (diffRupees === '') return '';
-  return diffRupees.startsWith('-') ? ` \u25BC${formatInr(Math.abs(Number(diffRupees)))}` : ` \u25B2${formatInr(Number(diffRupees))}`;
-}
-
-export function buildRateAlert(
-  rates: AlertRates,
-  previous: AlertRates | null,
-  updatedAt: Date,
-  options: { titlePrefix?: string; style?: AlertStyle } = {},
-): RateAlert {
-  const d24 = signedDelta(rates.gold24k, previous?.gold24k);
-  const d22 = signedDelta(rates.gold22k, previous?.gold22k);
-  const dsi = signedDelta(rates.silver, previous?.silver);
-
-  // Collapsed notification (what customers see first): the headline price + how it moved.
-  const title = `${options.titlePrefix ?? ''}24K Gold ${formatInr(rates.gold24k)}/g${arrow(d24)}`;
-  // Second line / expanded text.
-  const body = [
-    `22K ${formatInr(rates.gold22k)}/g${arrow(d22)} \u00B7 Silver ${formatInr(rates.silver)}/g${arrow(dsi)}`,
-    'Tap to see all of today\u2019s rates',
-  ].join('\n');
-
+/**
+ * rich:   data-only, HIGH priority. The app's RateMessagingService draws the premium card (works with the app closed).
+ * legacy: classic system notification (title/body + channel + chime + vibration) for app versions without the renderer.
+ * Both are HIGH priority so Android delivers them immediately even in Doze (phone idle / screen off).
+ */
+export function buildFcmMessage(token: string, alert: RateAlert, client: FcmClient = 'legacy'): FcmMessage {
+  if (client === 'rich') {
+    return { message: { token, data: { ...alert.data }, android: { priority: 'HIGH', ttl: ALERT_TTL } } };
+  }
   return {
-    rates,
-    title,
-    body,
-    data: {
-      type: 'rate_update',
-      url: ALERT_URL,
-      gold24k: rates.gold24k.toFixed(2),
-      gold22k: rates.gold22k.toFixed(2),
-      silver: rates.silver.toFixed(2),
-      updated_at: updatedAt.toISOString(),
-      // Used by the Android app to draw the rich rate card (ignored by older app versions).
-      v: '2',
-      style: options.style ?? DEFAULT_ALERT_STYLE,
-      updated_ms: String(updatedAt.getTime()),
-      d24,
-      d22,
-      dsi,
-      title,
-      body,
-      test: options.titlePrefix ? '1' : '0',
+    message: {
+      token,
+      notification: { title: alert.title, body: alert.body },
+      data: { ...alert.data },
+      android: {
+        priority: 'HIGH',
+        ttl: ALERT_TTL,
+        notification: {
+          channel_id: RATE_CHANNEL_ID,
+          sound: RATE_SOUND,
+          default_sound: false,
+          default_vibrate_timings: false,
+          vibrate_timings: [...VIBRATE_TIMINGS],
+          notification_priority: 'PRIORITY_HIGH',
+          visibility: 'PUBLIC',
+        },
+      },
     },
   };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sending
+// ---------------------------------------------------------------------------------------------
+
+type Outcome = 'delivered' | 'gone' | 'failed' | 'transient' | 'auth';
+
+const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const MAX_ATTEMPTS = 3;
+
+function isUnregistered(status: number, body: unknown): boolean {
+  const error = (body as { error?: { status?: string; details?: Array<{ errorCode?: string }> } } | null)?.error;
+  if (error?.details?.some((d) => d?.errorCode === 'UNREGISTERED')) return true;
+  return status === 404 || error?.status === 'NOT_FOUND' || error?.status === 'UNREGISTERED';
+}
+
+async function sendOne(
+  token: string,
+  alert: RateAlert,
+  client: FcmClient,
+  opts: SendOptions,
+  fetchFn: FetchFn,
+  sleep: (ms: number) => Promise<void>,
+): Promise<Outcome> {
+  const url = `https://fcm.googleapis.com/v1/projects/${opts.projectId}/messages:send`;
+  const body = JSON.stringify(buildFcmMessage(token, alert, client));
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    let response: Response | null = null;
+    try {
+      response = await fetchFn(url, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${opts.accessToken}`, 'Content-Type': 'application/json' },
+        body,
+      });
+    } catch {
+      response = null; // network error: retry
+    }
+
+    if (response) {
+      if (response.ok) return 'delivered';
+      const json = await response.json().catch(() => null);
+      if (response.status === 401) return 'auth';
+      if (isUnregistered(response.status, json)) return 'gone';
+      const retryable = response.status === 429 || response.status >= 500;
+      if (!retryable) return 'failed';
+    }
+
+    if (attempt < MAX_ATTEMPTS - 1) await sleep(400 * 2 ** attempt);
+  }
+  return 'transient';
+}
+
+export async function sendToDevices(tokens: string[], alert: RateAlert, opts: SendOptions): Promise<SendResult> {
+  const fetchFn = opts.fetchFn ?? fetch;
+  const sleep = opts.sleep ?? defaultSleep;
+  const result: SendResult = { delivered: [], gone: [], failed: [], transient: [], skipped: 0, aborted: null };
+
+  let next = 0;
+  const worker = async () => {
+    while (result.aborted === null) {
+      if (opts.deadlineAt !== undefined && Date.now() >= opts.deadlineAt) {
+        result.aborted ??= 'deadline';
+        return;
+      }
+      const index = next++;
+      if (index >= tokens.length) return;
+      const token = tokens[index];
+      const client: FcmClient = opts.richTokens?.has(token) ? 'rich' : 'legacy';
+      const outcome = await sendOne(token, alert, client, opts, fetchFn, sleep);
+      if (outcome === 'auth') {
+        result.aborted = 'auth';
+        return;
+      }
+      if (outcome === 'delivered') result.delivered.push(token);
+      else if (outcome === 'gone') result.gone.push(token);
+      else if (outcome === 'failed') result.failed.push(token);
+      else result.transient.push(token);
+    }
+  };
+
+  const workers = Math.max(1, Math.min(opts.concurrency ?? 20, tokens.length || 1));
+  await Promise.all(Array.from({ length: workers }, () => worker()));
+
+  result.skipped = tokens.length - result.delivered.length - result.gone.length - result.failed.length - result.transient.length;
+  return result;
 }
