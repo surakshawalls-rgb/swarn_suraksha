@@ -1,5 +1,6 @@
 import { MarketRateService } from '../../core/market/market-rate.service';
 import { renderReceiptPdf } from '../../core/financial/receipt-pdf';
+import { savePdf } from '../../core/files/pdf-export';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -1018,8 +1019,10 @@ export class SalesComponent implements OnInit, OnDestroy {
     this.receiptSharing=true;this.receiptShareMessage='';this.cdr.markForCheck();
     try{
       const pdf=await this.createReceiptPdf(sale);
-      pdf.save(this.receiptFileName(sale));
-      this.setReceiptShareMessage(`Invoice #${sale.invoice_number} PDF downloaded.`);
+      const outcome=await savePdf(pdf,this.receiptFileName(sale),`Invoice #${sale.invoice_number}`,`Sales invoice #${sale.invoice_number} from ${this.workspace?.name||'SwarnaSuraksha'}.`);
+      if(outcome==='cancelled')this.setReceiptShareMessage(`Invoice #${sale.invoice_number} PDF was not saved.`);
+      else if(outcome==='shared')this.setReceiptShareMessage(`Invoice #${sale.invoice_number} PDF is ready. Choose Files, Drive or another app to save it.`);
+      else this.setReceiptShareMessage(`Invoice #${sale.invoice_number} PDF downloaded.`);
     }catch(error){
       this.setReceiptShareMessage(error instanceof Error?error.message:'Could not prepare the invoice PDF.');
     }finally{this.receiptSharing=false;this.cdr.markForCheck();}
