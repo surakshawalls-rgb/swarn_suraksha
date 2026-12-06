@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { NetworkStatusService } from '../../core/network/network-status.service';
+import { RatePushService } from '../../core/notifications/rate-push.service';
 import { AppLanguage, ThemeMode, UiPrefsService } from '../../core/ui/ui-prefs.service';
 import { BusinessWorkspace, WorkspaceService } from './workspace.service';
 
@@ -71,6 +72,9 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
         </label>
         <a class="more-item" routerLink="/dashboard/stock" (click)="moreOpen = false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5ZM4 8.5V17l8 4 8-4V8.5M12 13v8M8 6.2l8 4.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Stock</span></a>
         <a class="more-item" routerLink="/account" (click)="moreOpen = false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Profile &amp; account security</span></a>
+        <button type="button" class="more-item" (click)="runRateTest('server')" [disabled]="testBusy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7ZM10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Test rate notification</span></button>
+        <button type="button" class="more-item" (click)="runRateTest('local')" [disabled]="testBusy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Quick check on this phone</span></button>
+        <p class="more-test-msg" *ngIf="testMessage" role="status">{{testMessage}}</p>
         <div class="more-group"><small>{{ui.text('theme')}}</small>
           <div class="more-seg"><button type="button" *ngFor="let mode of themeModes" [class.on]="ui.theme === mode" (click)="ui.setTheme(mode)">{{ui.text(mode)}}</button></div>
         </div>
@@ -168,6 +172,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       .more-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 0 12px; margin: 0; border: 0; border-radius: 12px; background: transparent; color: #f4efe0; font: 600 15px 'DM Sans', sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
       .more-item:active, .more-item:hover { background: rgba(255,255,255,.08); }
       .more-item svg { color: #ecd183; flex: none; }
+      .more-test-msg { margin: 0 4px 4px; padding: 10px 12px; border-radius: 12px; background: rgba(236,209,131,.12); color: #f4efe0; font-size: 12.5px; line-height: 1.45; }
       .more-signout { color: #ffb4a8; border-top: 1px solid rgba(255,255,255,.1); border-radius: 0 0 12px 12px; margin-top: 4px; }
       .more-signout svg { color: #ffb4a8; }
       .more-group { display: grid; gap: 6px; padding: 6px 4px; }
@@ -195,9 +200,11 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
   state = '';
   private sessionSubscription: Subscription | null = null;
 
-  constructor(private readonly auth: AuthService, private readonly workspace: WorkspaceService, private readonly router: Router, readonly network: NetworkStatusService, private readonly cdr: ChangeDetectorRef, readonly ui: UiPrefsService) {}
+  constructor(private readonly auth: AuthService, private readonly workspace: WorkspaceService, private readonly router: Router, readonly network: NetworkStatusService, private readonly cdr: ChangeDetectorRef, readonly ui: UiPrefsService, private readonly push: RatePushService) {}
 
   moreOpen = false;
+  testBusy = false;
+  testMessage = '';
   openMenu: 'theme' | 'language' | null = null;
   readonly themeModes: ThemeMode[] = ['auto', 'day', 'night'];
   readonly languages: AppLanguage[] = ['en', 'hinglish', 'hi'];
@@ -212,6 +219,22 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('document:keydown.escape') closeMore(): void { this.moreOpen = false; }
+
+  /** More › Test rate notification (server round trip through Firebase) / Quick check on this phone (local only). */
+  async runRateTest(kind: 'server' | 'local'): Promise<void> {
+    if (this.testBusy) return;
+    this.testBusy = true;
+    this.testMessage = kind === 'server' ? 'Sending test notification…' : 'Checking this phone…';
+    this.cdr.markForCheck();
+    try {
+      this.testMessage = kind === 'server' ? await this.push.testFromServer() : await this.push.testOnThisPhone();
+    } catch {
+      this.testMessage = 'Test could not run. Please try again.';
+    } finally {
+      this.testBusy = false;
+      this.cdr.markForCheck();
+    }
+  }
 
   get userName(): string { return this.auth.user?.email ?? this.auth.user?.phone ?? 'Signed in'; }
   get initials(): string { return this.userName.slice(0, 1).toUpperCase(); }

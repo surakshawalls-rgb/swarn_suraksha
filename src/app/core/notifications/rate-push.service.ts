@@ -124,6 +124,80 @@ export class RatePushService {
     this.set('off');
   }
 
+  /**
+   * "Quick check on this phone": draws the premium rate card on this phone with sample prices, without the server.
+   * Shows whether Android permission, the notification channel and the card renderer work.
+   */
+  async testOnThisPhone(): Promise<string> {
+    if (!this.supported) return 'Rate alerts work only in the Android app. Open the Android app to test.';
+    try {
+      let permission = await PushNotifications.checkPermissions();
+      if (permission.receive !== 'granted') permission = await PushNotifications.requestPermissions();
+      if (permission.receive !== 'granted') return this.blockedMessage;
+      const title = 'TEST \u00B7 24K Gold \u20B97,210.00/g \u25B2\u20B945.00';
+      const body = '22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g \u25BC\u20B90.50\nSample prices. Tap to open the rates.';
+      try {
+        const result = await RateNotifier.show({
+          style: 'premium', title, body, gold24k: 7210, gold22k: 6609.51, silver: 103,
+          d24: 45, d22: 0, dsi: -0.5, updatedAtMs: Date.now(), url: '/personal', test: true,
+        });
+        return result.shown
+          ? 'Test notification shown with sample prices. Pull down the notification bar to see it. This checks this phone only, not the server.'
+          : 'Android did not show the notification. Open Android Settings \u203A Apps \u203A SwarnaSuraksha \u203A Notifications and turn on "Gold & Silver rate alerts".';
+      } catch {
+        await this.showLocal(title, body, { url: '/personal' }); // older native build without the card renderer
+        return 'Test notification sent (classic style). Pull down the notification bar to see it.';
+      }
+    } catch (e) {
+      return e instanceof Error ? e.message : 'Test could not run. Please try again.';
+    }
+  }
+
+  /**
+   * "Test rate notification": registers this phone if needed, then asks the server to send a real push through
+   * Firebase to this phone only (using the latest saved gold and silver rates). This is the same path the 9 AM and
+   * 1 PM alert uses, so if it arrives, the pipeline works.
+   */
+  async testFromServer(): Promise<string> {
+    if (!this.supported) return 'Rate alerts work only in the Android app. Open the Android app to test.';
+    try {
+      if (this.store(KEY_ENABLED) !== '1' || !this.store(KEY_TOKEN)) {
+        await this.enable();
+        const state = this.status$.value;
+        if (state.state !== 'on') return state.message || 'Could not turn on rate alerts on this phone.';
+      }
+      const token = this.store(KEY_TOKEN);
+      const client = this.supabase.client as any;
+      if (!token || !client) return 'This phone is not registered yet. Tap the test again.';
+
+      const { data, error } = await client.functions.invoke('send-test-alert', { body: { token } });
+      let code = '';
+      if (error) {
+        try { code = String((await error.context?.json?.())?.error ?? ''); } catch { /* no body */ }
+        if (!code) return 'Could not reach the server. Check your internet connection and try again.';
+      } else if (data?.outcome === 'delivered') {
+        return 'Test sent. A rate notification should appear on this phone within a few seconds. If it does, the 9 AM and 1 PM alerts will work too.';
+      } else if (data?.outcome === 'not_delivered') {
+        return `Firebase did not deliver the test${data?.rejected ? ' (message rejected)' : ''}. Tell your developer.`;
+      }
+
+      switch (code) {
+        case 'TOKEN_NOT_REGISTERED':
+        case 'TOKEN_GONE':
+          this.save(KEY_ENABLED, null); this.save(KEY_TOKEN, null);
+          return 'The server does not know this phone yet. Tap the test again to register it.';
+        case 'RATE_LIMITED': return 'Please wait 30 seconds before testing again.';
+        case 'RATES_UNAVAILABLE': return 'The server has no saved gold and silver rates yet, so there is nothing to send.';
+        case 'FCM_NOT_CONFIGURED':
+        case 'FCM_CONFIG_INVALID':
+        case 'FCM_AUTH_FAILED': return `The server could not sign in to Firebase (${code}). Check the FIREBASE_SERVICE_ACCOUNT secret.`;
+        default: return `Test failed${code ? ` (${code})` : ''}. Tell your developer.`;
+      }
+    } catch (e) {
+      return e instanceof Error ? e.message : 'Test could not run. Please try again.';
+    }
+  }
+
   private get blockedMessage(): string {
     return 'Notifications are blocked. Open Android Settings \u203A Apps \u203A SwarnaSuraksha \u203A Notifications and allow them.';
   }
