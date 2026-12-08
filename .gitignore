@@ -14,3 +14,6 @@ supabase/.temp/
 !.env.example
 
 /backups/
+
+android/app/release/
+android/.idea/
