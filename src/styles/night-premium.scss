@@ -697,3 +697,55 @@ html[data-ss-theme='dark'] .app-main .girvi-payment input, html[data-ss-theme='d
   .app-main .stack-table td.bill-actions ss-ledger-payment .text-btn,
   .app-main .stack-table td.bill-actions ss-ledger-payment .settled-pill { width: 100%; max-width: 100%; min-height: 42px; justify-content: center; text-align: center; white-space: normal; overflow-wrap: break-word; word-break: normal; }
 }
+
+/* =====================================================================
+   Khata (customer statement) page + empty top strip  (CSS only)
+   The phone rules in pro-theme.scss for .statement-* come BEFORE the desktop
+   rules in that file, so on phones the desktop rules were winning.
+   ===================================================================== */
+@media (max-width: 900px) {
+
+  /* E. On phones the page bar only holds the floating button: collapse the empty strip. */
+  .app-main .topbar:not(:has(.top-actions > :not(.fab-action))) { position: static !important; height: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible; }
+
+  /* F1. Header and actions */
+  .app-main .statement-panel { gap: 14px; padding: 16px; }
+  .app-main .statement-heading { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 14px; }
+  .app-main .statement-customer h2 { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+  .app-main .statement-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .app-main .statement-actions .text-btn { flex: none; width: 100%; min-height: 42px; justify-content: center; text-align: center; white-space: normal; }
+  .app-main .statement-actions .text-btn:last-child { grid-column: 1 / -1; }
+  .app-main .statement-intro { margin: 0; font-size: 12px; line-height: 1.55; }
+
+  /* F2. Date range */
+  .app-main .statement-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; padding: 14px; border-radius: 16px; }
+  .app-main .statement-filter label { grid-column: 1 / -1; flex: none; min-width: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+  .app-main .statement-filter input { width: 100%; min-width: 0; min-height: 46px; margin-top: 6px; border-radius: 12px; font-size: 14px; }
+  .app-main .statement-filter .primary-btn, .app-main .statement-filter .text-btn { flex: none; width: 100%; min-height: 46px; justify-content: center; }
+
+  /* F3. Opening / debits / credits / closing: a tidy 2 x 2 grid, numbers never split */
+  .app-main .statement-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .app-main .statement-summary article { align-content: start; gap: 6px; min-width: 0; padding: 14px 14px 13px; border-radius: 16px; }
+  .app-main .statement-summary article > span { overflow-wrap: normal; word-break: normal; font-size: 10px; letter-spacing: .7px; line-height: 1.35; }
+  .app-main .statement-summary article > b { overflow-wrap: break-word; word-break: normal; font-size: clamp(14px, 4.4vw, 19px); line-height: 1.2; }
+  .app-main .statement-summary article > small { overflow-wrap: normal; font-size: 11px; line-height: 1.35; }
+
+  /* F4. Transactions: date + description on top, debit / credit / balance in one row */
+  .app-main .statement-table tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); column-gap: 0; align-content: start; padding: 14px 16px; }
+  .app-main .statement-table td { display: block; grid-column: 1 / -1; min-width: 0; padding: 0; border: 0 !important; }
+  .app-main .statement-table td[data-label]::before { display: block; margin-bottom: 4px; padding: 0; font-size: 9px; letter-spacing: .6px; overflow-wrap: normal; word-break: normal; }
+  .app-main .statement-table td.statement-date::before, .app-main .statement-table td.statement-transaction::before, .app-main .statement-table td[data-label="Method"]::before { display: none; }
+  .app-main .statement-table td.statement-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 12px; }
+  .app-main .statement-table td.statement-date small { display: inline; margin: 0; }
+  .app-main .statement-table td.statement-transaction { margin-top: 5px; font-size: 15px; line-height: 1.35; }
+  .app-main .statement-table td[data-label="Method"] { margin-top: 9px; }
+  .app-main .statement-table td[data-label="Method"]:has(.statement-no-method) { display: none; }
+  .app-main .statement-table td.amount-cell { display: flex; flex-direction: column; justify-content: space-between; grid-column: auto; margin-top: 12px; padding: 12px 8px 0 0; border-top: 1px dashed rgba(128,128,128,.28) !important; font-size: 14px; font-weight: 700; text-align: left !important; overflow-wrap: break-word; }
+  .app-main .statement-table td.amount-cell::before { min-height: 2.6em; }
+
+  /* F5. Pagination */
+  .app-main .statement-panel .list-footer { display: grid; gap: 10px; text-align: center; }
+  .app-main .statement-panel .list-footer > span { font-size: 11px; line-height: 1.5; }
+  .app-main .statement-panel .list-footer > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .app-main .statement-panel .list-footer .text-btn { min-width: 96px; min-height: 40px; }
+}
