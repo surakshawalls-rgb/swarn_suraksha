@@ -59,16 +59,30 @@ final class RateNotificationRenderer {
         double gold24k;
         double gold22k;
         double silver;
+        /** Silver per 10 grams (what the card shows). 0 = work it out from the per-gram price. */
+        double silver10;
         /** Change since the previous alert, in rupees. 0 = unchanged or unknown (nothing is drawn). */
         double d24;
         double d22;
         double dsi;
+        /** Silver change per 10 grams. 0 = work it out from the per-gram change. */
+        double dsi10;
         long updatedAtMillis;
         String url = "/personal";
         boolean test;
 
+        /** Silver price per 10 grams. */
+        double silverPer10() {
+            return silver10 > 0 ? silver10 : silver * 10d;
+        }
+
+        /** Silver change per 10 grams. */
+        double silverChangePer10() {
+            return dsi10 != 0 ? dsi10 : dsi * 10d;
+        }
+
         boolean valid() {
-            return gold24k > 0 && gold22k > 0 && silver > 0;
+            return gold24k > 0 && silverPer10() > 0;
         }
 
         /** Builds an alert from the FCM data map sent by supabase/functions/_shared/rate-alert.ts. Null if unusable. */
@@ -79,9 +93,11 @@ final class RateNotificationRenderer {
             a.gold24k = num(data.get("gold24k"));
             a.gold22k = num(data.get("gold22k"));
             a.silver = num(data.get("silver"));
+            a.silver10 = num(data.get("silver10"));
             a.d24 = num(data.get("d24"));
             a.d22 = num(data.get("d22"));
             a.dsi = num(data.get("dsi"));
+            a.dsi10 = num(data.get("dsi10"));
             long ms = (long) num(data.get("updated_ms"));
             a.updatedAtMillis = ms > 0 ? ms : System.currentTimeMillis();
             a.test = "1".equals(data.get("test"));
@@ -92,7 +108,7 @@ final class RateNotificationRenderer {
             String url = data.get("url");
             a.url = safeUrl(url);
             if (a.title.isEmpty()) a.title = "24K Gold " + inr(a.gold24k) + "/g";
-            if (a.body.isEmpty()) a.body = "22K " + inr(a.gold22k) + "/g \u00B7 Silver " + inr(a.silver) + "/g";
+            if (a.body.isEmpty()) a.body = "Silver " + inr(a.silverPer10()) + "/10g";
             return a.valid() ? a : null;
         }
     }
@@ -232,20 +248,29 @@ final class RateNotificationRenderer {
     // ------------------------------------------------------------------------------------------------
 
     private static final class Palette {
+        String name = "premium";
         int[] bg;
         int glow;
+        String style() { return name; }
         int gold1, gold2, gold3;
         int brand, label, muted, line;
         int priceA, priceB;
         int up, down;
         int pillA, pillB, pillC, pillText;
+        int tile, tileLine, silverA, silverB;
+        int goldBarA, goldBarB, goldBarC, silverBarA, silverBarB, silverBarC;
 
         static Palette of(String style) {
             Palette p = new Palette();
+            p.name = style;
             // Shared gold accents.
             p.gold1 = 0xFFF6E2A0;
             p.gold2 = GOLD;
             p.gold3 = 0xFF8F6E10;
+            // Metal bars drawn next to each price.
+            p.goldBarA = 0xFFFBE9A6; p.goldBarB = 0xFFD9AE2E; p.goldBarC = 0xFF8F6E10;
+            p.silverBarA = 0xFFF7F9FC; p.silverBarB = 0xFFBCC5D2; p.silverBarC = 0xFF7C8796;
+            p.silverA = 0xFFFFFFFF; p.silverB = 0xFFB9C2D0;
             if ("royal".equals(style)) {
                 p.bg = new int[]{0xFF2B0510, 0xFF4D0F20, 0xFF7A1A36};
                 p.glow = 0x66F5C86A;
@@ -261,6 +286,8 @@ final class RateNotificationRenderer {
                 p.pillB = 0xFFD9AE2E;
                 p.pillC = 0xFFB88A14;
                 p.pillText = 0xFF2B0510;
+                p.tile = 0x1AFFFFFF;
+                p.tileLine = 0x38F5C86A;
             } else if ("ivory".equals(style)) {
                 p.bg = new int[]{0xFFFFFCF2, 0xFFF8EDCB, 0xFFEBD7A0};
                 p.glow = 0x66FFFFFF;
@@ -279,6 +306,10 @@ final class RateNotificationRenderer {
                 p.pillB = 0xFF2A1F05;
                 p.pillC = 0xFF1B1303;
                 p.pillText = 0xFFF6E2A0;
+                p.tile = 0x70FFFFFF;
+                p.tileLine = 0x40A9811A;
+                p.silverA = 0xFF5B6675;
+                p.silverB = 0xFF39424F;
             } else { // premium: black & gold
                 p.bg = new int[]{0xFF0B0A08, 0xFF1B150B, 0xFF2D2310};
                 p.glow = 0x66F0CF6E;
@@ -294,6 +325,8 @@ final class RateNotificationRenderer {
                 p.pillB = 0xFFD9AE2E;
                 p.pillC = 0xFFB88A14;
                 p.pillText = 0xFF2A1F05;
+                p.tile = 0x14FFFFFF;
+                p.tileLine = 0x30F0CF6E;
             }
             return p;
         }
@@ -327,6 +360,16 @@ final class RateNotificationRenderer {
         c.drawRect(0, 0, W, H, paint);
         paint.setShader(null);
 
+        // Soft diagonal sheen, like light across polished metal.
+        Path sheen = new Path();
+        sheen.moveTo(W * 0.56f, 0);
+        sheen.lineTo(W * 0.70f, 0);
+        sheen.lineTo(W * 0.40f, H);
+        sheen.lineTo(W * 0.26f, H);
+        sheen.close();
+        paint.setColor("ivory".equals(a.style) ? 0x38FFFFFF : 0x0DFFFFFF);
+        c.drawPath(sheen, paint);
+
         // Fine gold border.
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(3f);
@@ -355,7 +398,14 @@ final class RateNotificationRenderer {
         paint.setTextSize(21f);
         paint.setColor(p.muted);
         paint.setTextAlign(Paint.Align.RIGHT);
-        c.drawText("UPDATED " + timeText(a.updatedAtMillis).toUpperCase(Locale.ENGLISH), W - PAD, 72f, paint);
+        String updated = "UPDATED " + timeText(a.updatedAtMillis).toUpperCase(Locale.ENGLISH);
+        c.drawText(updated, W - PAD, 72f, paint);
+        // Small "live" dot with a soft halo.
+        float dotX = W - PAD - paint.measureText(updated) - 20f;
+        paint.setColor((p.up & 0x00FFFFFF) | 0x40000000);
+        c.drawCircle(dotX, 65f, 11f, paint);
+        paint.setColor(p.up);
+        c.drawCircle(dotX, 65f, 5.5f, paint);
 
         // Divider.
         paint.setTextAlign(Paint.Align.LEFT);
@@ -363,13 +413,12 @@ final class RateNotificationRenderer {
         c.drawRect(PAD, 98f, W - PAD, 100f, paint);
         paint.setShader(null);
 
-        // Three price rows.
-        drawRow(c, paint, p, 0, "24K GOLD", a.gold24k, a.d24);
-        drawRow(c, paint, p, 1, "22K GOLD", a.gold22k, a.d22);
-        drawRow(c, paint, p, 2, "SILVER", a.silver, a.dsi);
+        // Two price tiles: 24K gold per gram, silver per 10 grams.
+        drawTile(c, paint, p, 0, true, "24K GOLD", "per gram \u00B7 incl. GST", a.gold24k, a.d24);
+        drawTile(c, paint, p, 1, false, "SILVER", "per 10 gram \u00B7 incl. GST", a.silverPer10(), a.silverChangePer10());
 
         // Call-to-action pill.
-        RectF pill = new RectF(PAD, 398f, W - PAD, 448f);
+        RectF pill = new RectF(PAD, 408f, W - PAD, 454f);
         paint.setStyle(Paint.Style.FILL);
         paint.setShader(new LinearGradient(PAD, 0, W - PAD, 0, new int[]{p.pillA, p.pillB, p.pillC}, null, Shader.TileMode.CLAMP));
         c.drawRoundRect(pill, 25f, 25f, paint);
@@ -385,33 +434,47 @@ final class RateNotificationRenderer {
         return bitmap;
     }
 
-    private static void drawRow(Canvas c, Paint paint, Palette p, int index, String label, double price, double delta) {
-        float top = 112f + index * 92f;
+    private static void drawTile(Canvas c, Paint paint, Palette p, int index, boolean gold, String label, String unit, double price, double delta) {
+        float top = 114f + index * 144f;
+        float height = 132f;
+        RectF tile = new RectF(PAD, top, W - PAD, top + height);
 
-        // Row separator.
-        if (index < 2) {
-            paint.setShader(null);
-            paint.setColor(p.line);
-            c.drawRect(PAD, top + 91f, W - PAD, top + 92f, paint);
-        }
+        // Glass tile: translucent fill, a lighter top half, and a fine outline.
+        paint.setShader(null);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(p.tile);
+        c.drawRoundRect(tile, 24f, 24f, paint);
+        paint.setShader(new LinearGradient(0, top, 0, top + height * 0.55f, 0x14FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        c.drawRoundRect(tile, 24f, 24f, paint);
+        paint.setShader(null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(2f);
+        paint.setColor(p.tileLine);
+        c.drawRoundRect(tile, 24f, 24f, paint);
+        paint.setStyle(Paint.Style.FILL);
+
+        // Metal bar on the left.
+        drawBar(c, paint, p, PAD + 28f, top + 33f, 122f, 66f, gold);
 
         // Label + unit.
+        float textLeft = PAD + 28f + 122f + 30f;
         paint.setTextAlign(Paint.Align.LEFT);
         paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        paint.setTextSize(30f);
-        paint.setLetterSpacing(0.04f);
+        paint.setTextSize(32f);
+        paint.setLetterSpacing(0.05f);
         paint.setColor(p.label);
-        c.drawText(label, PAD, top + 44f, paint);
+        c.drawText(label, textLeft, top + 60f, paint);
         paint.setLetterSpacing(0f);
         paint.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        paint.setTextSize(19f);
+        paint.setTextSize(20f);
         paint.setColor(p.muted);
-        c.drawText("per gram \u00B7 incl. GST", PAD, top + 72f, paint);
+        c.drawText(unit, textLeft, top + 94f, paint);
 
-        // Price, right-aligned, with a gold gradient. Shrinks if a very large number would collide with the label.
+        // Price, right-aligned with a metallic gradient. Shrinks if a very large number would reach the label.
+        boolean hasDelta = Math.round(delta * 100) != 0;
         String text = inr(price);
         paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        float size = 58f;
+        float size = 56f;
         paint.setTextSize(size);
         float maxWidth = 400f;
         float width = paint.measureText(text);
@@ -420,27 +483,30 @@ final class RateNotificationRenderer {
             paint.setTextSize(size);
             width = paint.measureText(text);
         }
-        float priceRight = 745f;
+        float priceRight = W - PAD - 28f;
+        float baseline = top + (hasDelta ? 68f : 82f);
         paint.setTextAlign(Paint.Align.RIGHT);
-        paint.setShader(new LinearGradient(priceRight - width, 0, priceRight, 0, p.priceA, p.priceB, Shader.TileMode.CLAMP));
-        c.drawText(text, priceRight, top + 62f, paint);
+        int colorA = gold ? p.priceA : p.silverA;
+        int colorB = gold ? p.priceB : p.silverB;
+        paint.setShader(new LinearGradient(priceRight - width, baseline - size, priceRight, baseline, colorA, colorB, Shader.TileMode.CLAMP));
+        c.drawText(text, priceRight, baseline, paint);
         paint.setShader(null);
 
         // Change since the previous alert: arrow + amount in a soft pill (nothing when unchanged / first alert).
-        if (Math.round(delta * 100) != 0) {
+        if (hasDelta) {
             boolean up = delta > 0;
             int color = up ? p.up : p.down;
             String amount = inr(Math.abs(delta));
             paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-            paint.setTextSize(25f);
+            paint.setTextSize(24f);
             float textWidth = paint.measureText(amount);
-            float chipRight = W - PAD;
+            float chipRight = priceRight;
             float chipWidth = 14f + 16f + 8f + textWidth + 14f;
             float chipLeft = chipRight - chipWidth;
-            RectF chip = new RectF(chipLeft, top + 22f, chipRight, top + 62f);
+            RectF chip = new RectF(chipLeft, top + 82f, chipRight, top + 118f);
             paint.setStyle(Paint.Style.FILL);
             paint.setColor((color & 0x00FFFFFF) | 0x2E000000);
-            c.drawRoundRect(chip, 20f, 20f, paint);
+            c.drawRoundRect(chip, 18f, 18f, paint);
 
             paint.setColor(color);
             float triX = chipLeft + 14f;
@@ -459,8 +525,68 @@ final class RateNotificationRenderer {
             c.drawPath(tri, paint);
 
             paint.setTextAlign(Paint.Align.LEFT);
-            c.drawText(amount, triX + 16f + 8f, chip.centerY() + 9f, paint);
+            c.drawText(amount, triX + 16f + 8f, chip.centerY() + 8.5f, paint);
         }
+    }
+
+    /** A small polished ingot: shaded front, bright bevel on top, a glint, and a stamp ("24K" / "999"). */
+    private static void drawBar(Canvas c, Paint paint, Palette p, float x, float y, float w, float h, boolean gold) {
+        int a = gold ? p.goldBarA : p.silverBarA;
+        int b = gold ? p.goldBarB : p.silverBarB;
+        int d = gold ? p.goldBarC : p.silverBarC;
+        float inset = 18f;
+
+        // Soft shadow under the bar.
+        paint.setStyle(Paint.Style.FILL);
+        paint.setShader(new RadialGradient(x + w / 2f, y + h + 5f, w * 0.62f,
+                "ivory".equals(p.style()) ? 0x33000000 : 0x66000000, 0x00000000, Shader.TileMode.CLAMP));
+        c.drawOval(new RectF(x - 6f, y + h - 3f, x + w + 6f, y + h + 15f), paint);
+        paint.setShader(null);
+
+        // Front face.
+        Path front = new Path();
+        front.moveTo(x + inset, y);
+        front.lineTo(x + w - inset, y);
+        front.lineTo(x + w, y + h);
+        front.lineTo(x, y + h);
+        front.close();
+        paint.setShader(new LinearGradient(x, y, x + w, y + h, new int[]{a, b, d}, new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+        c.drawPath(front, paint);
+        paint.setShader(null);
+
+        // Bright top bevel.
+        Path bevel = new Path();
+        bevel.moveTo(x + inset, y);
+        bevel.lineTo(x + w - inset, y);
+        bevel.lineTo(x + w - inset - 7f, y + 13f);
+        bevel.lineTo(x + inset + 7f, y + 13f);
+        bevel.close();
+        paint.setColor(0x88FFFFFF);
+        c.drawPath(bevel, paint);
+
+        // Glint.
+        Path glint = new Path();
+        glint.moveTo(x + 22f, y + 18f);
+        glint.lineTo(x + 36f, y + 18f);
+        glint.lineTo(x + 24f, y + h - 8f);
+        glint.lineTo(x + 12f, y + h - 8f);
+        glint.close();
+        paint.setColor(0x55FFFFFF);
+        c.drawPath(glint, paint);
+
+        // Edge.
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.6f);
+        paint.setColor((d & 0x00FFFFFF) | 0xAA000000);
+        c.drawPath(front, paint);
+        paint.setStyle(Paint.Style.FILL);
+
+        // Stamp.
+        paint.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        paint.setTextSize(21f);
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setColor(gold ? 0xCC5A430A : 0xCC3E4856);
+        c.drawText(gold ? "24K" : "999", x + w / 2f + 4f, y + h * 0.70f, paint);
     }
 
     /** Four-point sparkle. */

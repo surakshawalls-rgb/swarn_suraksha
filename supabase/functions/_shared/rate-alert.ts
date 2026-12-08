@@ -8,7 +8,7 @@ export interface RateRow {
   final_price_per_gram: number | null;
 }
 
-/** The three prices customers care about, in INR per gram, GST included (same as the rates screen). */
+/** Prices in INR per gram, GST included (same as the rates screen). The notification shows 24K gold per gram and silver per 10 grams. */
 export interface AlertRates {
   gold24k: number;
   gold22k: number;
@@ -82,6 +82,11 @@ export function ratesEqual(a: AlertRates, b: AlertRates): boolean {
   );
 }
 
+/** Silver is shown per 10 grams in the notification. */
+export function silverPer10g(perGram: number): number {
+  return Math.round(perGram * 1000) / 100;
+}
+
 export function formatInr(value: number): string {
   return '\u20B9' + new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 }
@@ -104,15 +109,18 @@ export function buildRateAlert(
   updatedAt: Date,
   options: { titlePrefix?: string; style?: AlertStyle } = {},
 ): RateAlert {
+  const silver10 = silverPer10g(rates.silver);
   const d24 = signedDelta(rates.gold24k, previous?.gold24k);
   const d22 = signedDelta(rates.gold22k, previous?.gold22k);
+  // Per gram (kept for app versions that still show silver per gram) and per 10 grams (what is shown now).
   const dsi = signedDelta(rates.silver, previous?.silver);
+  const dsi10 = signedDelta(silver10, previous ? silverPer10g(previous.silver) : undefined);
 
   // Collapsed notification (what customers see first): the headline price + how it moved.
   const title = `${options.titlePrefix ?? ''}24K Gold ${formatInr(rates.gold24k)}/g${arrow(d24)}`;
-  // Second line / expanded text.
+  // Second line / expanded text: silver per 10 grams.
   const body = [
-    `22K ${formatInr(rates.gold22k)}/g${arrow(d22)} \u00B7 Silver ${formatInr(rates.silver)}/g${arrow(dsi)}`,
+    `Silver ${formatInr(silver10)}/10g${arrow(dsi10)}`,
     'Tap to see all of today\u2019s rates',
   ].join('\n');
 
@@ -126,14 +134,16 @@ export function buildRateAlert(
       gold24k: rates.gold24k.toFixed(2),
       gold22k: rates.gold22k.toFixed(2),
       silver: rates.silver.toFixed(2),
+      silver10: silver10.toFixed(2),
       updated_at: updatedAt.toISOString(),
       // Used by the Android app to draw the rich rate card (ignored by older app versions).
-      v: '2',
+      v: '3',
       style: options.style ?? DEFAULT_ALERT_STYLE,
       updated_ms: String(updatedAt.getTime()),
       d24,
       d22,
       dsi,
+      dsi10,
       title,
       body,
       test: options.titlePrefix ? '1' : '0',

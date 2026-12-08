@@ -52,16 +52,17 @@ test('formatInr uses Indian digit grouping', () => {
 test('first alert leads with the 24K price and has string-only data', () => {
   const alert = alertLib.buildRateAlert({ gold24k: 7210, gold22k: 6609.51, silver: 103 }, null, new Date('2026-12-01T03:30:00Z'));
   assert.equal(alert.title, '24K Gold \u20B97,210.00/g');
-  assert.equal(alert.body, '22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g\nTap to see all of today\u2019s rates');
+  assert.equal(alert.body, 'Silver \u20B91,030.00/10g\nTap to see all of today\u2019s rates');
   for (const [k, v] of Object.entries(alert.data)) assert.equal(typeof v, 'string', k);
   assert.equal(alert.data.type, 'rate_update');
   assert.equal(alert.data.url, '/personal');
   assert.equal(alert.data.gold22k, '6609.51');
-  assert.equal(alert.data.v, '2');
+  assert.equal(alert.data.v, '3');
+  assert.equal(alert.data.silver10, '1030.00');
   assert.equal(alert.data.style, 'premium');
   assert.equal(alert.data.test, '0');
   assert.equal(alert.data.updated_ms, String(Date.parse('2026-12-01T03:30:00Z')));
-  assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi], ['', '', '']);
+  assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi, alert.data.dsi10], ['', '', '', '']);
 });
 
 test('later alerts show direction and amount next to each price', () => {
@@ -69,8 +70,8 @@ test('later alerts show direction and amount next to each price', () => {
   const now = { gold24k: 7210, gold22k: 6609.51, silver: 103 };
   const alert = alertLib.buildRateAlert(now, before, new Date());
   assert.equal(alert.title, '24K Gold \u20B97,210.00/g \u25B2\u20B945.00');
-  assert.equal(alert.body.split('\n')[0], '22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g \u25BC\u20B90.50');
-  assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi], ['45.00', '', '-0.50']);
+  assert.equal(alert.body.split('\n')[0], 'Silver \u20B91,030.00/10g \u25BC\u20B95.00');
+  assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi, alert.data.dsi10], ['45.00', '', '-0.50', '-5.00']);
 });
 
 test('test alerts are marked, carry their style, and unknown styles fall back to premium', () => {

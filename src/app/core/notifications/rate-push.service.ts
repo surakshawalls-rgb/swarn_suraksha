@@ -135,11 +135,11 @@ export class RatePushService {
       if (permission.receive !== 'granted') permission = await PushNotifications.requestPermissions();
       if (permission.receive !== 'granted') return this.blockedMessage;
       const title = 'TEST \u00B7 24K Gold \u20B97,210.00/g \u25B2\u20B945.00';
-      const body = '22K \u20B96,609.51/g \u00B7 Silver \u20B9103.00/g \u25BC\u20B90.50\nSample prices. Tap to open the rates.';
+      const body = 'Silver \u20B91,030.00/10g \u25BC\u20B95.00\nSample prices. Tap to open the rates.';
       try {
         const result = await RateNotifier.show({
-          style: 'premium', title, body, gold24k: 7210, gold22k: 6609.51, silver: 103,
-          d24: 45, d22: 0, dsi: -0.5, updatedAtMs: Date.now(), url: '/personal', test: true,
+          style: 'premium', title, body, gold24k: 7210, silver: 103, silver10: 1030,
+          d24: 45, dsi: -0.5, dsi10: -5, updatedAtMs: Date.now(), url: '/personal', test: true,
         });
         return result.shown
           ? 'Test notification shown with sample prices. Pull down the notification bar to see it. This checks this phone only, not the server.'

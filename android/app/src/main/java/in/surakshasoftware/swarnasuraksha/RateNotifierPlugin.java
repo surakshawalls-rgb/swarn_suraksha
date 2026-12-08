@@ -34,16 +34,18 @@ public class RateNotifierPlugin extends Plugin {
         alert.gold24k = number(call, "gold24k");
         alert.gold22k = number(call, "gold22k");
         alert.silver = number(call, "silver");
+        alert.silver10 = number(call, "silver10");
         alert.d24 = number(call, "d24");
         alert.d22 = number(call, "d22");
         alert.dsi = number(call, "dsi");
+        alert.dsi10 = number(call, "dsi10");
         long updated = (long) number(call, "updatedAtMs");
         alert.updatedAtMillis = updated > 0 ? updated : System.currentTimeMillis();
         alert.url = RateNotificationRenderer.safeUrl(call.getString("url"));
         alert.test = Boolean.TRUE.equals(call.getBoolean("test", false));
 
         if (!alert.valid()) {
-            call.reject("Gold 24K, gold 22K and silver prices are required.");
+            call.reject("Gold 24K and silver prices are required.");
             return;
         }
 
