@@ -1,5 +1,7 @@
 import { drawBusinessLetterhead } from '../../core/financial/business-letterhead';
 import { MarketRateService } from '../../core/market/market-rate.service';
+import { BackService } from '../../core/navigation/back.service';
+import { restoreTo, revealPanel } from '../../core/ui/scroll-focus';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -180,7 +182,7 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
         <div class="girvi-other-pledges" *ngIf="selected"><b>Other pledges</b><span>Close the selected details to search all customers and Girvi numbers.</span></div>
         <div class="customer-toolbar" *ngIf="!selected"><label class="search-field">Search customer, mobile or Girvi number<input [(ngModel)]="search" name="search" (ngModelChange)="filterPledges()" placeholder="Search"></label></div>
         <div class="table-wrap" *ngIf="visiblePledges.length; else noPledges"><table class="stack-table"><thead><tr><th>Girvi #</th><th>Customer / mobile</th><th>Jewellery received</th><th>Principal balance</th><th>Interest / month</th><th>Due date</th><th>Outstanding</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody><tr *ngFor="let pledge of visiblePledges"><td data-label="Girvi #"><b>#{{pledge.girvi_number}}</b></td><td data-label="Customer / mobile">{{pledge.customer_name_snapshot || customerName(pledge.customer_id)}}<small>{{pledge.customer_phone_snapshot || customerPhone(pledge.customer_id)}}</small></td><td data-label="Jewellery received">{{collateralDescription(pledge.id)}}<small>{{pledge.weight_g}} g · assessed {{inr(pledge.estimated_market_value)}}</small></td><td data-label="Principal balance">{{inr(pledge.principal_balance)}}</td><td data-label="Interest / month">{{pledge.monthly_interest_percent}}%</td><td data-label="Due date">{{repaymentDate(pledge)}}</td><td data-label="Outstanding"><b>{{inr(currentOutstanding(pledge))}}</b></td><td data-label="Status"><span class="customer-status" [class.status-active]="pledge.status === 'active'">{{pledge.status | titlecase}}</span></td><td class="girvi-row-action" data-label="Action"><button class="girvi-view-btn" type="button" (click)="open(pledge)" [attr.aria-label]="'View Girvi pledge ' + pledge.girvi_number">View details</button></td></tr></tbody></table></div>
+          <tbody><tr *ngFor="let pledge of visiblePledges" [attr.data-pledge-id]="pledge.id"><td data-label="Girvi #"><b>#{{pledge.girvi_number}}</b></td><td data-label="Customer / mobile">{{pledge.customer_name_snapshot || customerName(pledge.customer_id)}}<small>{{pledge.customer_phone_snapshot || customerPhone(pledge.customer_id)}}</small></td><td data-label="Jewellery received">{{collateralDescription(pledge.id)}}<small>{{pledge.weight_g}} g · assessed {{inr(pledge.estimated_market_value)}}</small></td><td data-label="Principal balance">{{inr(pledge.principal_balance)}}</td><td data-label="Interest / month">{{pledge.monthly_interest_percent}}%</td><td data-label="Due date">{{repaymentDate(pledge)}}</td><td data-label="Outstanding"><b>{{inr(currentOutstanding(pledge))}}</b></td><td data-label="Status"><span class="customer-status" [class.status-active]="pledge.status === 'active'">{{pledge.status | titlecase}}</span></td><td class="girvi-row-action" data-label="Action"><button class="girvi-view-btn" type="button" (click)="open(pledge)" [attr.aria-label]="'View Girvi pledge ' + pledge.girvi_number">View details</button></td></tr></tbody></table></div>
         <ng-template #noPledges><div class="empty-state"><b>{{selected ? 'Selected pledge details are open above' : 'No Girvi records'}}</b><p>{{selected ? 'Close details to see it in the pledge list.' : 'New pledges will appear here.'}}</p></div></ng-template>
       </section>
     </section>
@@ -385,8 +387,16 @@ export class GirviComponent implements OnInit, OnDestroy {
   constructor(
     private readonly service: WorkspaceService,
     private readonly cdr: ChangeDetectorRef,
-    private readonly sanitizer: DomSanitizer, private readonly market: MarketRateService
-  ) {}
+    private readonly sanitizer: DomSanitizer, private readonly market: MarketRateService,
+    private readonly back: BackService
+  ) {
+    // Back closes the agreement preview first, then the details panel, then leaves the page.
+    this.unregisterBack = this.back.register({ isOpen: () => !!this.selected, close: () => this.closeDetails() });
+    this.unregisterPreviewBack = this.back.register({ isOpen: () => !!this.agreementPdf, close: () => this.closeAgreementPreview() });
+  }
+  private unregisterBack: (() => void) | null = null;
+  private unregisterPreviewBack: (() => void) | null = null;
+  private selectedOpenerId: string | null = null;
 
   get canPost(): boolean { return this.workspace?.role === 'owner' || this.workspace?.role === 'admin'; }
   get visiblePledges():Pledge[] { return this.filteredPledges.filter(pledge=>pledge.id!==this.selected?.id); }
@@ -402,7 +412,7 @@ export class GirviComponent implements OnInit, OnDestroy {
       if (workspace) void this.load();
     });
   }
-  ngOnDestroy(): void { this.subscription?.unsubscribe(); this.releaseAgreementPreview(); }
+  ngOnDestroy(): void { this.unregisterBack?.(); this.unregisterPreviewBack?.(); this.subscription?.unsubscribe(); this.releaseAgreementPreview(); }
 
   async load(): Promise<void> {
     const workspace = this.workspace, client = this.service.client;
@@ -564,7 +574,7 @@ export class GirviComponent implements OnInit, OnDestroy {
 
   async open(pledge:Pledge):Promise<void> {
     this.closeAgreementPreview();
-    this.selected=pledge;this.paymentError='';this.topUpError='';this.agreementError='';this.agreementMessage='';this.detailError='';this.payments=[];this.topUps=[];
+    const firstOpen=this.selected?.id!==pledge.id;if(firstOpen){this.selectedOpenerId=pledge.id;}this.selected=pledge;if(firstOpen){revealPanel('.girvi-detail-panel');}this.paymentError='';this.topUpError='';this.agreementError='';this.agreementMessage='';this.detailError='';this.payments=[];this.topUps=[];
     const client=this.service.client,workspace=this.workspace;
     if(!client||!workspace)return;
     try {
@@ -586,7 +596,7 @@ export class GirviComponent implements OnInit, OnDestroy {
       this.detailError=error instanceof Error?error.message:'Could not load Girvi pledge details.';
     } finally { this.cdr.markForCheck(); }
   }
-  closeDetails():void{this.closeAgreementPreview();this.selected=null;}
+  closeDetails():void{const openerId=this.selected?this.selectedOpenerId:null;this.closeAgreementPreview();this.selected=null;if(openerId){this.selectedOpenerId=null;restoreTo('[data-pledge-id="'+openerId+'"]');}}
 
   async recordPayment(pledge:Pledge):Promise<void> {
     const client=this.service.client,workspace=this.workspace;

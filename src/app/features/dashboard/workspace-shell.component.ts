@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { NetworkStatusService } from '../../core/network/network-status.service';
+import { BackService } from '../../core/navigation/back.service';
 import { RatePushService } from '../../core/notifications/rate-push.service';
 import { AppLanguage, ThemeMode, UiPrefsService } from '../../core/ui/ui-prefs.service';
 import { BusinessWorkspace, WorkspaceService } from './workspace.service';
@@ -56,7 +57,8 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
         </nav>
         <a routerLink="/account" style="color:inherit;padding:12px">Account &amp; security</a><div class="shell-user"><span class="avatar">{{initials}}</span><span><b>{{userName}}</b><small>Signed in securely</small></span><button type="button" (click)="signOut()" [disabled]="busy">Sign out</button></div>
       </aside>
-      <header class="mobile-top" *ngIf="activeWorkspace">
+      <header class="mobile-top" [class.has-back]="showBack" *ngIf="activeWorkspace">
+        <button type="button" class="mobile-back" *ngIf="showBack" (click)="goBack()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <a class="mobile-top-brand" routerLink="/dashboard"><span class="brand-mark">S</span><b>SwarnaSuraksha</b></a>
         <span class="mobile-top-biz">{{activeWorkspace.name}}</span>
       </header>
@@ -151,6 +153,10 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       .mobile-top-brand .brand-mark { width: 30px; height: 30px; font-size: 17px; }
       .mobile-top-brand b { font: 700 clamp(14px, 4.2vw, 16px) 'Playfair Display', serif; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .mobile-top-biz { color: #ecd183; font-size: 12px; font-weight: 700; flex: 1 1 0; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mobile-back { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(236, 209, 131, .55); border-radius: 11px; background: rgba(236, 209, 131, .1); color: #ecd183; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .mobile-back svg { width: 20px; height: 20px; }
+      .mobile-back:active { background: rgba(236, 209, 131, .24); }
+      .mobile-top.has-back .mobile-top-brand .brand-mark { display: none; }
       .bottom-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; justify-content: space-around; align-items: stretch; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: #17251f; border-top: 1px solid rgba(236,209,131,.25); box-shadow: 0 -8px 24px -12px rgba(0,0,0,.5); }
       .bottom-nav a, .bottom-nav .more-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 2px; margin: 0; border: 0; background: none; color: #aab8ae; font: 600 11px 'DM Sans', sans-serif; text-decoration: none; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
       .bottom-nav a.selected, .bottom-nav .more-tab.selected { color: #ecd183; }
@@ -201,7 +207,7 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
   state = '';
   private sessionSubscription: Subscription | null = null;
 
-  constructor(private readonly auth: AuthService, private readonly workspace: WorkspaceService, private readonly router: Router, readonly network: NetworkStatusService, private readonly cdr: ChangeDetectorRef, readonly ui: UiPrefsService, private readonly push: RatePushService) {}
+  constructor(private readonly auth: AuthService, private readonly workspace: WorkspaceService, private readonly router: Router, readonly network: NetworkStatusService, private readonly cdr: ChangeDetectorRef, readonly ui: UiPrefsService, private readonly push: RatePushService, private readonly back: BackService) {}
 
   moreOpen = false;
   testBusy = false;
@@ -239,6 +245,8 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
 
   get userName(): string { return this.auth.user?.email ?? this.auth.user?.phone ?? 'Signed in'; }
   get initials(): string { return this.userName.slice(0, 1).toUpperCase(); }
+  get showBack(): boolean { return this.back.canGoBack(); }
+  goBack(): void { this.back.goBack(); }
 
   async ngOnInit(): Promise<void> {
     try {

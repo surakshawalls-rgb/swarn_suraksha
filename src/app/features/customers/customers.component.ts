@@ -5,6 +5,8 @@ import { IonicModule } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { formatInr } from '../../core/financial/decimal';
+import { BackService } from '../../core/navigation/back.service';
+import { restoreTo, revealPanel } from '../../core/ui/scroll-focus';
 import { CustomerLedgerPageAmounts, validateCustomerLedgerPage } from '../../core/financial/customer-statement';
 import { BusinessWorkspace, WorkspaceService } from '../dashboard/workspace.service';
 
@@ -65,7 +67,7 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
         <div class="customer-toolbar"><label class="search-field"><span>Search by customer ID, name, mobile or address</span><input [(ngModel)]="search" name="customerSearch" (ngModelChange)="searchChanged()" placeholder="Type a name, mobile or customer ID"></label><label class="archived-toggle"><input type="checkbox" [(ngModel)]="showArchived" name="showArchived" (change)="page=0; load()"> Include archived</label></div>
         <div class="table-wrap customer-table-wrap" *ngIf="filteredCustomers.length; else emptyCustomers">
           <table class="customer-directory-table" aria-label="Customer directory"><thead><tr><th>Customer</th><th>Mobile number</th><th>Address</th><th>Status</th><th class="customer-actions-heading">Actions</th></tr></thead>
-            <tbody><tr *ngFor="let customer of filteredCustomers">
+            <tbody><tr *ngFor="let customer of filteredCustomers" [attr.data-customer-id]="customer.id">
               <td class="customer-identity"><div><span class="customer-row-avatar">{{customer.full_name.slice(0,1) | uppercase}}</span><span><b>{{customer.full_name}}</b><small>Customer #{{customer.customer_code || '—'}}</small></span></div></td>
               <td class="customer-phone">{{customer.phone || '—'}}</td>
               <td class="customer-address">{{formatAddress(customer.address) || '—'}}</td>
@@ -75,7 +77,7 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
           </table>
         </div>
         <div class="customer-cards" *ngIf="filteredCustomers.length">
-          <article class="customer-card" *ngFor="let customer of filteredCustomers">
+          <article class="customer-card" *ngFor="let customer of filteredCustomers" [attr.data-customer-id]="customer.id">
             <div class="customer-card-heading"><span class="customer-row-avatar">{{customer.full_name.slice(0,1) | uppercase}}</span><div><h3>{{customer.full_name}}</h3><span>Customer #{{customer.customer_code || '—'}}</span></div><span class="customer-status" [class.archived]="customer.status !== 'active'"><span></span>{{customer.status === 'active' ? 'Active' : 'Archived'}}</span></div>
             <div class="customer-card-details"><div><span>Mobile</span><b>{{customer.phone || '—'}}</b></div><div><span>Address</span><b>{{formatAddress(customer.address) || '—'}}</b></div></div>
             <div class="customer-card-actions"><button class="customer-action statement-action" type="button" (click)="openStatement(customer)">View khata</button><button class="customer-action" type="button" (click)="editCustomer(customer)">Edit</button><button *ngIf="customer.status === 'active'" class="customer-action archive-action" type="button" (click)="archiveCustomer(customer)">Archive</button><button *ngIf="customer.status !== 'active'" class="customer-action" type="button" (click)="restoreCustomer(customer)">Restore</button></div>
@@ -114,7 +116,11 @@ export class CustomersComponent implements OnInit, OnDestroy {
   private loadRequestId=0;
   private statementRequestId=0;
 
-  constructor(private readonly workspaceService: WorkspaceService, private readonly cdr: ChangeDetectorRef) {}
+  constructor(private readonly workspaceService: WorkspaceService, private readonly cdr: ChangeDetectorRef, private readonly back: BackService) {
+    this.unregisterBack = this.back.register({ isOpen: () => !!this.statementCustomer, close: () => this.closeStatement() });
+  }
+  private unregisterBack: (() => void) | null = null;
+  private statementOpenerId: string | null = null;
 
   get filteredCustomers(): Customer[] {
     return this.customers;
@@ -135,7 +141,7 @@ export class CustomersComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy(): void { this.workspaceSubscription?.unsubscribe(); this.loadRequestId++; if (this.searchTimer) clearTimeout(this.searchTimer); }
+  ngOnDestroy(): void { this.unregisterBack?.(); this.workspaceSubscription?.unsubscribe(); this.loadRequestId++; if (this.searchTimer) clearTimeout(this.searchTimer); }
 
   searchChanged(): void {
     if (this.searchTimer) clearTimeout(this.searchTimer);
@@ -189,9 +195,9 @@ export class CustomersComponent implements OnInit, OnDestroy {
 
   async openStatement(customer: Customer): Promise<void> {
     const client=this.workspaceService.client;const workspace=this.workspace;
-    if(this.statementCustomer?.id!==customer.id){this.statementFrom='';this.statementThrough='';this.statementPage=0;}
+    const opening=this.statementCustomer?.id!==customer.id;if(opening){this.statementOpenerId=customer.id;}if(this.statementCustomer?.id!==customer.id){this.statementFrom='';this.statementThrough='';this.statementPage=0;}
     const requestId=++this.statementRequestId;
-    this.statementCustomer=customer;this.statementLoading=true;this.statementError='';this.statementActionError='';this.statementSales=[];this.statementTotals=null;this.statementTotalCount=0;
+    this.statementCustomer=customer;if(opening){revealPanel('.statement-panel');}this.statementLoading=true;this.statementError='';this.statementActionError='';this.statementSales=[];this.statementTotals=null;this.statementTotalCount=0;
     if(!client||!workspace){this.statementLoading=false;this.statementError='Supabase or the selected workspace is unavailable.';return;}
     if(this.statementFrom&&this.statementThrough&&this.statementFrom>this.statementThrough){this.statementLoading=false;this.statementError='The start date must be on or before the end date.';this.cdr.markForCheck();return;}
     this.cdr.markForCheck();
@@ -206,7 +212,7 @@ export class CustomersComponent implements OnInit, OnDestroy {
     }catch(error){if(requestId===this.statementRequestId&&this.statementCustomer?.id===customer.id&&this.workspace?.id===workspace.id)this.statementError=error instanceof Error?error.message:'Could not load statement.';}
     finally{if(requestId===this.statementRequestId&&this.statementCustomer?.id===customer.id&&this.workspace?.id===workspace.id){this.statementLoading=false;this.cdr.markForCheck();}}
   }
-  closeStatement():void{this.statementRequestId++;this.statementCustomer=null;this.statementSales=[];this.statementTotals=null;this.statementPageOpeningBalance='0.00';this.statementTotalCount=0;this.statementError='';this.statementActionError='';}
+  closeStatement():void{const openerId=this.statementCustomer?this.statementOpenerId:null;this.statementRequestId++;this.statementCustomer=null;this.statementSales=[];this.statementTotals=null;this.statementPageOpeningBalance='0.00';this.statementTotalCount=0;this.statementError='';this.statementActionError='';if(openerId){this.statementOpenerId=null;restoreTo('[data-customer-id="'+openerId+'"]');}}
   statementMoney(value:string):string{return formatInr(value,2);}
   previousStatementPage():void{if(this.statementPage>0){this.statementPage--;if(this.statementCustomer)void this.openStatement(this.statementCustomer);}}
   nextStatementPage():void{if((this.statementPage+1)*this.statementPageSize<this.statementTotalCount){this.statementPage++;if(this.statementCustomer)void this.openStatement(this.statementCustomer);}}
