@@ -1,3 +1,4 @@
+import { freshness } from '../_shared/rate-schedule.ts';
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const PROVIDER = "nebula";
@@ -63,58 +64,6 @@ function validTimestamp(value: unknown): number {
   }
 
   return result;
-}
-
-function freshness(fetchedAt: number) {
-  const now = Date.now();
-
-  // IST is UTC + 05:30 throughout the year.
-  const offset = 330 * 60 * 1000;
-
-  const local = new Date(now + offset);
-
-  const dayStart = Date.UTC(
-    local.getUTCFullYear(),
-    local.getUTCMonth(),
-    local.getUTCDate(),
-  ) - offset;
-
-  const morning = dayStart + 9 * 60 * 60 * 1000;
-  const afternoon = dayStart + 13 * 60 * 60 * 1000;
-
-  const grace = 15 * 60 * 1000;
-
-  const previousAfternoon =
-    afternoon - 24 * 60 * 60 * 1000;
-
-  let expectedRefresh = previousAfternoon;
-
-  if (now >= afternoon + grace) {
-    expectedRefresh = afternoon;
-  } else if (now >= morning + grace) {
-    expectedRefresh = morning;
-  }
-
-  const nextRefresh = now < morning
-    ? morning
-    : now < afternoon
-    ? afternoon
-    : morning + 24 * 60 * 60 * 1000;
-
-  return {
-    isStale: fetchedAt < expectedRefresh,
-    ageMinutes: Math.max(
-      0,
-      Math.floor((now - fetchedAt) / 60000),
-    ),
-    expectedRefreshAt:
-      new Date(expectedRefresh).toISOString(),
-    nextScheduledRefreshAt:
-      new Date(nextRefresh).toISOString(),
-    refreshTimesIST: ["09:00", "13:00"],
-    timezone: "Asia/Kolkata",
-    gracePeriodMinutes: 15,
-  };
 }
 
 Deno.serve(async (req: Request): Promise<Response> => {

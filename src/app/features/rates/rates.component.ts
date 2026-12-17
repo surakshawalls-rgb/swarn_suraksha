@@ -1,3 +1,4 @@
+import { rateSchedule, scheduleLabel } from '../../../../supabase/functions/_shared/rate-schedule';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -31,24 +32,9 @@ export class RatesComponent implements OnInit,OnDestroy {
  async fetchGoldRates(_force=false){if(!this.canRefresh||this.fetching)return;const id=++this.request;this.fetching=true;this.errorMessage='';try{const s=await this.market.load(this.personal?undefined:this.workspace!.id);if(id===this.request)this.snapshot=s;}catch(e){if(id===this.request){this.snapshot=null;this.errorMessage=e instanceof Error?e.message:'Rates unavailable';}}finally{if(id===this.request){this.fetching=false;this.cdr.markForCheck();}}}
  loadOtherGoldRates(){this.showOtherGoldRates=!this.showOtherGoldRates;}
 
+ readonly refreshSchedule = scheduleLabel;
  get nextScheduledRefresh(): Date {
-   const now = Date.now();
-   const offset = 19800000;
-   const day = Math.floor((now + offset) / 86400000)
-     * 86400000 - offset;
-
-   const morning = day + 9 * 3600000;
-   const afternoon = day + 13 * 3600000;
-
-   if (now < morning) {
-     return new Date(morning);
-   }
-
-   if (now < afternoon) {
-     return new Date(afternoon);
-   }
-
-   return new Date(morning + 86400000);
+   return new Date(rateSchedule().next);
  }
  formatRate(value:number){return new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);}
 }

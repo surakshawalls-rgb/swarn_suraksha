@@ -6,7 +6,7 @@
 //   - it only sends to a token that is already registered (and active) in ss_push_devices,
 //   - it sends to exactly that one token (never a broadcast),
 //   - it is throttled to one test per token every 30 seconds,
-//   - it writes nothing to the notification log, so it never affects the real 9 AM / 1 PM alerts.
+//   - it writes nothing to the notification log, so it never affects the scheduled alerts.
 //
 // Deploy with:  supabase functions deploy send-test-alert --no-verify-jwt
 

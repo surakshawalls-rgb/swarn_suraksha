@@ -38,7 +38,7 @@ function startRateAlert(
         store: new SupabaseRateAlertStore(db as DbClient),
         serviceAccount: parseServiceAccount(raw),
       },
-      // force: customers expect the 9 AM and 1 PM alert every time, even when the price did not move.
+      // force: notify at each scheduled refresh, even when the price did not move.
       // (The unique sync_run_id still guarantees one alert per sync run.)
       { rows: rates, syncRunId: runId, trigger: 'scheduled_sync', force: true },
     );

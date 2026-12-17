@@ -155,8 +155,7 @@ export class RatePushService {
 
   /**
    * "Test rate notification": registers this phone if needed, then asks the server to send a real push through
-   * Firebase to this phone only (using the latest saved gold and silver rates). This is the same path the 9 AM and
-   * 1 PM alert uses, so if it arrives, the pipeline works.
+   * Firebase to this phone only (using the latest saved gold and silver rates). Scheduled alerts use the same delivery service.
    */
   async testFromServer(): Promise<string> {
     if (!this.supported) return 'Rate alerts work only in the Android app. Open the Android app to test.';
@@ -176,7 +175,7 @@ export class RatePushService {
         try { code = String((await error.context?.json?.())?.error ?? ''); } catch { /* no body */ }
         if (!code) return 'Could not reach the server. Check your internet connection and try again.';
       } else if (data?.outcome === 'delivered') {
-        return 'Test sent. A rate notification should appear on this phone within a few seconds. If it does, the 9 AM and 1 PM alerts will work too.';
+        return 'Test sent. A rate notification should appear on this phone within a few seconds.';
       } else if (data?.outcome === 'not_delivered') {
         return `Firebase did not deliver the test${data?.rejected ? ' (message rejected)' : ''}. Tell your developer.`;
       }

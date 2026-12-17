@@ -91,7 +91,7 @@
       <strong
         [class.update-paused]="snapshot.automaticRefreshEnabled === false">
         {{ snapshot.automaticRefreshEnabled === true
-          ? '9 AM & 1 PM IST'
+          ? refreshSchedule
           : (snapshot.automaticRefreshEnabled === false
             ? 'Currently paused'
             : 'Status unavailable') }}
