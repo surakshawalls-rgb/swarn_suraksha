@@ -1,3 +1,4 @@
+import { DeveloperCreditComponent } from './developer-credit.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
@@ -6,13 +7,13 @@ import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [DeveloperCreditComponent, CommonModule, RouterLink],
   styleUrls: ['./login-premium.scss'],
   template: `
     <main class="ss-login-page" data-no-translate>
       <div class="ss-login-container">
         <header class="ss-login-header">
-          <div class="ss-logo" aria-hidden="true">S</div>
+          <img class="sw-coin" src="/swarna-coin.svg" width="50" height="50" alt="">
           <div class="ss-brand">SwarnaSuraksha</div>
           <div class="ss-eyebrow">ACCOUNT SETUP</div>
         </header>
@@ -31,6 +32,7 @@ import { AuthService } from '../../core/auth/auth.service';
 
           <a class="ss-link strong ss-guest-rates" routerLink="/login">Already have an account? Sign in</a>
         </section>
+        <app-developer-credit />
       </div>
     </main>
   `

@@ -12,42 +12,7 @@
 .page { display: block; }
 .rates-embedded { margin-bottom: 8px; }
 
-/* ---------- Heading ---------- */
-.page-heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  margin: 8px 0 22px;
-}
-.heading-copy h2 { margin: 0; font: 700 24px 'Playfair Display', serif; color: var(--ink); letter-spacing: -.005em; }
-.subtitle { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
-.heading-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin-left: auto; }
 
-/* Premium control capsule: live status + gold refresh key in one glass bar, pinned right */
-.control-capsule {
-  display: inline-flex; align-items: center; gap: 4px; padding: 6px 6px 6px 8px; border-radius: 20px;
-  background: linear-gradient(180deg, #fffdf6 0%, #f6edd3 100%);
-  border: 1px solid #e6d29a;
-  box-shadow: inset 0 1px 0 #fff, 0 16px 30px -18px rgba(138, 100, 32, .75), 0 0 0 4px rgba(217, 178, 90, .10);
-}
-.control-capsule .status-chip { min-height: 44px; background: transparent !important; box-shadow: none !important; padding: 0 14px 0 10px; }
-.capsule-divider { width: 1px; align-self: stretch; margin: 8px 8px; background: linear-gradient(180deg, transparent, #d9b25a, transparent); }
-.control-capsule .refresh-button { border-radius: 14px; min-height: 46px; padding: 0 24px; }
-:host-context(html[data-ss-theme='dark']) .control-capsule {
-  background: linear-gradient(180deg, #1a231e 0%, #0e1511 100%);
-  border-color: rgba(232, 198, 112, .34);
-  box-shadow: inset 0 1px 0 rgba(255, 244, 205, .07), 0 20px 36px -18px #000, 0 0 0 4px rgba(232, 198, 112, .07);
-}
-:host-context(html[data-ss-theme='dark']) .control-capsule .status-chip { color: #f6f0e0 !important; }
-
-.status-chip {
-  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px;
-  border-radius: 999px; font-size: 13px; font-weight: 600; color: #3b4a41;
-  background: linear-gradient(180deg, #fff, #f3f5ef);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(18,33,26,.05), 0 6px 12px -8px rgba(18,33,26,.3);
-}
-.status-indicator { width: 9px; height: 9px; border-radius: 50%; background: #2f9e62; box-shadow: 0 0 0 4px rgba(47,158,98,.18); }
-.status-indicator.is-busy { background: var(--gold-500); box-shadow: 0 0 0 4px rgba(194,154,62,.22); animation: pulse 1s ease-in-out infinite; }
-
-/* Gold 3D button */
 .refresh-button {
   display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 22px;
   border: 0; border-radius: 12px; cursor: pointer;
@@ -61,110 +26,6 @@
 .refresh-button:disabled { opacity: .6; cursor: not-allowed; }
 .refresh-icon { width: 18px; height: 18px; }
 .refresh-icon.spinning { animation: spin .9s linear infinite; }
-
-/* ---------- Rate board ---------- */
-.rate-board {
-  display: grid; gap: 24px; perspective: 1400px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-}
-
-/* Base plate (ivory â€“ used for 22K, 18K â€¦) */
-.rate-card {
-  position: relative; display: flex; flex-direction: column; min-height: 232px; padding: 22px 24px 18px;
-  overflow: hidden; isolation: isolate; border-radius: 22px; color: var(--ink);
-  border: 1px solid #e6dfca;
-  background: linear-gradient(155deg, #ffffff 0%, #f7f3e6 100%);
-  box-shadow:
-    inset 0 1px 0 #fff, inset 0 -3px 0 rgba(160,128,50,.14),
-    0 2px 4px rgba(18,33,26,.06), 0 18px 30px -12px rgba(18,33,26,.22), 0 40px 60px -34px rgba(18,33,26,.3);
-  transform-style: preserve-3d;
-  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
-  animation: strike .75s cubic-bezier(.2,.8,.2,1) backwards;
-  animation-delay: calc(var(--card-order, 0) * 80ms);
-}
-/* light sweep â€“ only when the user hovers */
-.rate-card::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%);
-  transform: translateX(-120%); transition: transform .8s ease;
-}
-.rate-card:hover {
-  transform: perspective(1000px) rotateX(3deg) rotateY(-4deg) translateY(-8px);
-  box-shadow:
-    inset 0 1px 0 #fff, inset 0 -3px 0 rgba(160,128,50,.18),
-    0 4px 8px rgba(18,33,26,.08), 0 28px 40px -14px rgba(18,33,26,.3), 0 54px 70px -36px rgba(18,33,26,.4);
-}
-.rate-card:hover::after { transform: translateX(120%); }
-
-.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.purity-icon {
-  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px;
-  color: var(--gold-700);
-  background: linear-gradient(145deg, #fffaf0, #f1e6c7);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(160,128,50,.25), 0 6px 10px -5px rgba(120,86,20,.4);
-}
-.purity-icon svg { width: 26px; height: 26px; }
-.purity-badge {
-  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--gold-700);
-  background: linear-gradient(180deg, #fbf3da, #f0e2b6);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 4px rgba(120,86,20,.2);
-}
-.rate-card h3 { margin: 0 0 10px; font: 700 20px 'Playfair Display', serif; }
-.price {
-  display: flex; align-items: baseline; gap: 4px;
-  font: 700 38px/1.05 'DM Sans', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
-}
-.currency-symbol { font-size: 24px; font-weight: 600; opacity: .8; }
-.price-empty { font-size: 30px; opacity: .55; }
-.price-unit { margin-top: 6px; font-size: 13px; color: var(--soft); }
-.card-footer {
-  display: flex; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px;
-  font-size: 12px; font-weight: 600; color: #7b7458;
-  border-top: 1px solid rgba(138,100,32,.22);
-}
-/* Silver: 10 gram and 1 bhar rows */
-.rate-breakdown { display: grid; gap: 8px; margin: 16px 0 4px; }
-.rate-breakdown > div {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px;
-  background: rgba(255,255,255,.5);
-  box-shadow: inset 0 2px 3px rgba(60,72,86,.14), 0 1px 0 rgba(255,255,255,.8);
-}
-.rate-breakdown dt { margin: 0; font-size: 13px; font-weight: 600; color: #46525e; }
-.rate-breakdown dt small { font-weight: 500; color: #6b7783; }
-.rate-breakdown dd { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.silver-error { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #9b3b30; }
-
-/* 24K â€“ struck gold plate (the hero of the page) */
-.rate-card-featured {
-  color: #33240a; border-color: #b88a2c;
-  background:
-    linear-gradient(115deg, rgba(255,255,255,.0) 30%, rgba(255,255,255,.35) 46%, rgba(255,255,255,0) 60%),
-    linear-gradient(150deg, #f8e8ae 0%, #e0b85d 32%, #c29a3e 58%, #e9c97a 82%, #f4dd9d 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.75), inset 0 -4px 0 rgba(112,78,16,.35), inset 0 0 0 1px rgba(255,244,200,.35),
-    0 3px 6px rgba(80,56,10,.2), 0 22px 34px -12px rgba(138,100,32,.55), 0 46px 64px -34px rgba(138,100,32,.65);
-}
-.rate-card-featured h3, .rate-card-featured .price { text-shadow: 0 1px 0 rgba(255,255,255,.5); }
-.rate-card-featured .price-unit { color: #5d4513; }
-.rate-card-featured .purity-icon { color: #6a4a0f; background: linear-gradient(145deg, #fff3c9, #e8c673); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(120,82,20,.3), 0 6px 10px -4px rgba(80,56,10,.5); }
-.rate-card-featured .purity-badge { color: #4b3408; background: linear-gradient(180deg, #fff6d6, #f1d78c); }
-.rate-card-featured .card-footer { color: #5d4513; border-top-color: rgba(80,56,10,.3); }
-
-/* Silver â€“ brushed steel plate */
-.rate-card-silver {
-  border-color: #c8ced4;
-  background:
-    linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.55) 46%, rgba(255,255,255,0) 60%),
-    linear-gradient(150deg, #f4f6f8 0%, #d5dae0 40%, #bcc3cb 62%, #e7eaee 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.9), inset 0 -4px 0 rgba(90,100,112,.28),
-    0 3px 6px rgba(40,50,60,.14), 0 22px 34px -12px rgba(60,72,86,.4), 0 46px 64px -34px rgba(60,72,86,.45);
-}
-.rate-card-silver .purity-icon { color: #4a5663; background: linear-gradient(145deg, #ffffff, #d9dee4); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(90,100,112,.3), 0 6px 10px -5px rgba(40,50,60,.4); font: 700 17px 'Playfair Display', serif; }
-.rate-card-silver .purity-badge { color: #46525e; background: linear-gradient(180deg, #fff, #e1e5ea); box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(40,50,60,.2); }
-.rate-card-silver .card-footer { color: #56626e; border-top-color: rgba(70,82,94,.3); }
-
-.more-rates { margin-top: 14px; }
 
 /* ---------- Panels ---------- */
 .error-panel, .loading-panel, .empty-panel, .quote-info {
@@ -195,118 +56,12 @@
 .quote-time { white-space: nowrap; color: #8a7d52; }
 
 /* ---------- Motion ---------- */
-@keyframes strike {
-  from { opacity: 0; transform: perspective(1000px) rotateX(22deg) translateY(26px) scale(.96); }
-  to   { opacity: 1; transform: none; }
-}
 @keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulse { 50% { opacity: .45; } }
-
-@media (max-width: 600px) {
-  .page-heading { align-items: flex-start; }
-  .heading-copy h2 { font-size: 21px; }
-  .heading-actions { width: 100%; }
-  .refresh-button { flex: 1; justify-content: center; }
-  .heading-actions, .control-capsule { width: 100%; }
-  .control-capsule { justify-content: space-between; }
-  .price { font-size: 34px; }
-  .rate-card:hover { transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .rate-card, .rate-card::after, .refresh-button { animation: none !important; transition: none !important; }
-  .rate-card:hover { transform: none; }
+  .refresh-icon.spinning, .refresh-button { animation: none; transition: none; }
 }
 
-/* =========================================
-   MARKET DASHBOARD UI V2
-   ========================================= */
 
-.rate-board {
-  width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  align-items: stretch;
-}
-
-.rate-board.expanded-rates {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.rate-card {
-  min-width: 0;
-  min-height: 280px;
-  padding: 24px;
-  box-sizing: border-box;
-}
-
-.rate-card-featured {
-  order: -2;
-}
-
-.rate-card-silver {
-  order: -1;
-}
-
-.rate-card .price {
-  font-size: clamp(28px, 3.2vw, 44px);
-  letter-spacing: -1px;
-}
-
-.rate-card h3 {
-  font-size: 22px;
-}
-
-.rate-card .card-footer {
-  margin-top: auto;
-}
-
-.rate-breakdown {
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.rate-breakdown > div {
-  min-height: 38px;
-}
-
-.rate-breakdown dd {
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.kilogram-rate {
-  font-weight: 700;
-}
-
-.status-indicator.is-stale {
-  background: #d49a24;
-  box-shadow: 0 0 0 4px rgba(212, 154, 36, .18);
-}
-
-.status-indicator.is-busy {
-  animation: pulse 1s ease-in-out infinite;
-}
-
-.market-warning {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  margin: 12px 0 18px;
-  border: 1px solid rgba(194, 154, 62, .32);
-  background: rgba(194, 154, 62, .09);
-  color: var(--ink);
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.warning-dot {
-  flex: 0 0 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #d49a24;
-}
 
 .market-update-bar {
   display: flex;
@@ -346,11 +101,7 @@
   color: #a67518;
 }
 
-.more-rates {
-  margin-top: 18px;
-  padding: 10px 16px;
-  border-radius: 10px;
-}
+
 
 .quote-info {
   margin-top: 16px;
@@ -361,28 +112,7 @@
   color: #e7b85b;
 }
 
-@media (max-width: 1000px) {
-  .rate-board.expanded-rates {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 600px) {
-  .rate-board,
-  .rate-board.expanded-rates {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .rate-card {
-    min-height: 260px;
-    padding: 20px;
-  }
-
-  .rate-card .price {
-    font-size: 34px;
-  }
-
   .market-update-bar {
     padding: 14px;
     gap: 16px;
@@ -392,13 +122,7 @@
     flex-basis: 130px;
   }
 
-  .market-warning {
-    align-items: flex-start;
-  }
 
-  .warning-dot {
-    margin-top: 6px;
-  }
 
   .control-capsule {
     flex-wrap: wrap;
@@ -420,3 +144,109 @@
 .alerts-copy p { margin: 4px 0 0; font-size: 13px; color: var(--soft); }
 .alerts-copy .alerts-problem { color: #9b2c2c; }
 .alerts-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rate-tools, .quote-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rate-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.quote-status {
+  color: #543a13;
+  font-size: 12px;
+  font-weight: 600;
+}
+.quote-status button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: #80510a;
+  border: 1px solid #dfc58f;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.quote-status svg { width: 21px; height: 21px; }
+
+.quote-status small { display: block; font-size: 11px; font-weight: 500; margin-bottom: 3px; }
+.quote-status button:disabled { opacity: .55; }
+.metal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+}
+.metal-card {
+  --tint: #fff6df;
+  --badge: #f8e5b6;
+  --metal: #785015;
+  background: linear-gradient(115deg, var(--tint), white 78%);
+  border: 1px solid var(--badge);
+  color: #462f0c;
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 3px 10px #22352b08;
+}
+.metal-card.silver {
+  color: #263a50;
+  --tint: #edf2f8;
+  --badge: #dbe4ef;
+  --metal: #394e66;
+  --price-ink: #23354a;
+}
+.metal-card h2, .main-price, .metal-card dl div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.metal-card h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.metal-card h2 span {
+  background: var(--badge);
+  color: var(--metal);
+  padding: 8px;
+  border-radius: 9px;
+  font: bold 17px Georgia, serif;
+}
+.metal-card h2 small { margin-left: auto; font-size: 12px; color: var(--metal); }
+.main-price { margin: 10px 0; align-items: baseline; font-size: 13px; color: #52605b; }
+.main-price strong {
+  color: var(--price-ink, #402906);
+  font-size: clamp(26px, 7vw, 32px);
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.metal-card dl { border-top: 1px solid var(--badge); margin: 0; padding-top: 4px; }
+.metal-card dl div { justify-content: space-between; margin-top: 6px; font-size: 13px; }
+.metal-card dt { color: #52605b; }
+.metal-card dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.purity-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 4px 0 -10px;
+  padding: 0;
+  background: transparent;
+  color: #714807;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.purity-toggle:hover { text-decoration: underline; }
+.purity-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+
+.rate-tools h2 { margin: 0; font: 700 21px 'Playfair Display', serif; }
+:host-context(html[data-ss-theme='dark']) {
+  .quote-status, .rate-tools h2 { color: #f6e8c3; }
+  .metal-card { --tint: #392e19; --badge: #5a4520; --metal: #ffdf90; --price-ink: #fff2ce; background: var(--tint); color: var(--price-ink); }
+  .metal-card.silver { --tint: #262f3a; --badge: #43556a; --metal: #dceafa; --price-ink: #f2f7ff; }
+  .metal-card dt, .main-price, .purity-toggle { color: var(--metal); }
+}
+@media (max-width: 400px) {
+  .rate-tools h2 { font-size: 17px; }
+  .metal-card { padding: 12px 14px; }
+}

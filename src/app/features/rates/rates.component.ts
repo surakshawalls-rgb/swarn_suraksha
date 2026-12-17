@@ -3,7 +3,7 @@ import { ChangeDetectorRef, Component, Input, OnDestroy, OnInit } from '@angular
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { WorkspaceService } from '../dashboard/workspace.service';
-import { MarketRateService, MarketSnapshot, stale } from '../../core/market/market-rate.service';
+import { MarketRateService, MarketSnapshot } from '../../core/market/market-rate.service';
 import { RatePushService } from '../../core/notifications/rate-push.service';
 @Component({selector:'app-rates',standalone:true,imports:[CommonModule,RouterLink],templateUrl:'./rates.component.html',styleUrl:'./rates.component.scss'})
 export class RatesComponent implements OnInit,OnDestroy {
@@ -13,9 +13,19 @@ export class RatesComponent implements OnInit,OnDestroy {
  readonly silverBharGrams=11.6638;
  constructor(private workspaceService:WorkspaceService,private cdr:ChangeDetectorRef,private market:MarketRateService,public push:RatePushService){}
  get rates(){return this.snapshot?(this.showOtherGoldRates?['24K','22K','20K','18K','14K']:['24K']).map(purity=>({purity,rate:(this.snapshot!.gold[purity].displayPricePerGram ?? this.snapshot!.gold[purity].finalPricePerGram ?? Math.round(this.snapshot!.gold[purity].basePricePerGram * 103) / 100)})):[];}
+ get metalRates() {
+   const gold = this.rates.map(({ purity, rate }) => ({
+     label: purity + ' Gold', perGram: rate,
+     silver: false, primary: purity === '24K', calculated: purity === '20K'
+   }));
+   const silver = this.silverRate;
+   if (silver !== null) {
+     gold.splice(1, 0, { label: 'Silver', perGram: silver, silver: true, primary: false, calculated: false });
+   }
+   return gold;
+ }
  get latestQuoteTime(){return this.snapshot?.lastUpdatedAt??null;} get silverRate(){return this.snapshot ? (this.snapshot.silver.displayPricePerGram ?? this.snapshot.silver.finalPricePerGram ?? Math.round(this.snapshot.silver.basePricePerGram * 103) / 100) : null;}
- get silverFetchedAt(){return this.latestQuoteTime;} get silverFetching(){return this.fetching;} get silverErrorMessage(){return this.errorMessage;}
- get isStale(){return !!this.snapshot&&stale(this.snapshot);} get canRefresh(){return this.personal||!!this.workspace;}
+ get canRefresh(){return this.personal||!!this.workspace;}
  ngOnInit(){if(this.personal){void this.fetchGoldRates();return;}this.sub=this.workspaceService.activeWorkspace$.subscribe(w=>{this.workspace=w;this.snapshot=null;this.fetching=false;this.request++;if(w)void this.fetchGoldRates();});}
  ngOnDestroy(){this.request++;this.sub?.unsubscribe();}
  async fetchGoldRates(_force=false){if(!this.canRefresh||this.fetching)return;const id=++this.request;this.fetching=true;this.errorMessage='';try{const s=await this.market.load(this.personal?undefined:this.workspace!.id);if(id===this.request)this.snapshot=s;}catch(e){if(id===this.request){this.snapshot=null;this.errorMessage=e instanceof Error?e.message:'Rates unavailable';}}finally{if(id===this.request){this.fetching=false;this.cdr.markForCheck();}}}

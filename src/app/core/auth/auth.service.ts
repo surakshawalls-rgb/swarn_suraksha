@@ -209,6 +209,12 @@ export class AuthService implements OnDestroy {
     return { user: data.user, session: data.session };
   }
 
+  async endLocalSession(): Promise<void> {
+    const { error } = await this.requireClient().auth.signOut({ scope: 'local' });
+    if (error) throw error;
+    this.sessionState.next(null);
+  }
+
   async signOut(): Promise<void> {
     const { error } = await this.requireClient().auth.signOut();
     if (error) throw error;

@@ -12,13 +12,6 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
   imports: [CommonModule, IonicModule, RouterLink, RatesComponent, InvoiceNumberPipe],
   template: `
     <section class="content home-content">
-      <div class="home-hero">
-        <span class="hero-eyebrow">Welcome back</span>
-        <h1>{{ workspace?.name || 'Your jewellery business' }}</h1>
-        <div class="hero-ornament" aria-hidden="true"><i></i><em></em><i></i></div>
-        <p class="subtitle">Check today’s rates, start a bill or record a girvi.</p>
-      </div>
-
       <app-rates [embedded]="true"></app-rates>
 
       <section class="home-section" aria-labelledby="home-actions-title">
@@ -28,21 +21,21 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
             <span class="home-action-icon icon-gold" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h10v18l-2.5-1.6L12 21l-2.5-1.6L7 21V3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 8h4M10 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             </span>
-            <span class="home-action-copy"><b>Create new bill</b><small>Record a jewellery sale</small></span>
+            <span class="home-action-copy"><b>New bill</b><small>Record a jewellery sale</small></span>
             <span class="home-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a routerLink="/dashboard/girvi" class="home-action">
             <span class="home-action-icon icon-green" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg>
             </span>
-            <span class="home-action-copy"><b>Create new girvi</b><small>Record a gold or silver pledge</small></span>
+            <span class="home-action-copy"><b>New girvi</b><small>Record a gold or silver pledge</small></span>
             <span class="home-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a *ngIf="workspace?.role === 'owner' || workspace?.role === 'admin'" routerLink="/dashboard/stock" [queryParams]="{ action: 'add' }" class="home-action">
             <span class="home-action-icon icon-gold" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
             </span>
-            <span class="home-action-copy"><b>Add stock</b><small>Record incoming jewellery items</small></span>
+            <span class="home-action-copy"><b>Add stock</b><small>Record incoming jewellery</small></span>
             <span class="home-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a *ngIf="workspace" routerLink="/dashboard/stock/suppliers" [queryParams]="{ action: 'add' }" class="home-action">
@@ -64,7 +57,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
         <div class="activity-alert" *ngIf="activityError" role="alert">
           <span class="activity-alert-icon">!</span>
           <div>
-            <b>{{ girviSetupMissing ? 'Girvi is not set up in the database yet' : 'Some activity could not load' }}</b>
+            <b>{{ girviSetupMissing ? 'Girvi is not set up in the database yet' : 'Some records are unavailable' }}</b>
             <p>{{ activityError }}</p>
             <p *ngIf="girviSetupMissing">Run the prerequisite migrations in order through <code>024_customer_outstanding_exchange.sql</code>, then <code>025_girvi_multi_item_agreements.sql</code>, in the Supabase SQL Editor.</p>
           </div>
@@ -72,7 +65,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
 
         <div class="activity-grid" *ngIf="!activityLoading">
           <div class="activity-card">
-            <h3>Latest bills</h3>
+            <h3>Recent bills</h3>
             <div class="activity-row" *ngFor="let bill of recentBills">
               <span><b class="inv-no inv-no-lg">{{bill.invoice_number | invoiceNo:bill.created_at}}</b><small>{{customerName(bill.customer_id)}} · {{bill.created_at | date:'d MMM y':'Asia/Kolkata'}}</small></span>
               <strong>{{inr(bill.subtotal)}}</strong>
@@ -84,13 +77,13 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
             </div>
           </div>
           <div class="activity-card">
-            <h3>Latest girvi</h3>
+            <h3>Recent pledges</h3>
             <div class="activity-row" *ngFor="let pledge of recentGirvi">
               <span><b>Girvi #{{pledge.girvi_number}}</b><small>{{customerName(pledge.customer_id)}} · {{pledge.metal | titlecase}} · {{pledge.girvi_date | date:'d MMM y':'Asia/Kolkata'}}</small></span>
               <strong>{{inr(pledge.principal_amount)}}</strong>
             </div>
             <div class="empty-activity" *ngIf="!recentGirvi.length">
-              <b>No girvi yet</b>
+              <b>No pledges yet</b>
               <span>Your latest pledges will show up here.</span>
               <a routerLink="/dashboard/girvi">Record a girvi</a>
             </div>
@@ -101,30 +94,16 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     </section>
   `,
   styles: [`
-    .home-content { max-width: 1360px; }
-    /* Centred business masthead */
-    .home-hero { max-width: 840px; margin: 8px auto 34px; text-align: center; }
-    .hero-eyebrow { display: inline-block; padding-left: .4em; font: 700 12px 'DM Sans', sans-serif; letter-spacing: .4em; text-transform: uppercase; color: #a67c24; }
-    .home-hero h1 { margin: 12px 0 0; font: 700 clamp(30px, 4.6vw, 50px)/1.1 'Playfair Display', serif; letter-spacing: -.012em; color: #13281d; text-transform: capitalize; overflow-wrap: anywhere; text-shadow: 0 1px 0 #fff, 0 10px 24px rgba(138, 100, 32, .16); }
-    .hero-ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px auto 14px; }
-    .hero-ornament i { display: block; width: min(130px, 18vw); height: 1px; background: linear-gradient(90deg, transparent, #d9b25a); }
-    .hero-ornament i:last-child { background: linear-gradient(270deg, transparent, #d9b25a); }
-    .hero-ornament em { display: block; width: 9px; height: 9px; transform: rotate(45deg); background: linear-gradient(145deg, #f6e7b4, #c29a3e); box-shadow: 0 0 0 4px rgba(217, 178, 90, .2); }
-    .home-hero .subtitle { margin: 0 auto !important; max-width: 34em; text-align: center !important; text-wrap: balance; font-size: 15px; letter-spacing: .01em; color: #5b6a61; }
-    :host-context(html[data-ss-theme='dark']) .hero-eyebrow { color: #e8c670; }
-    :host-context(html[data-ss-theme='dark']) .home-hero h1 { text-shadow: none; }
-    :host-context(html[data-ss-theme='dark']) .hero-ornament em { box-shadow: 0 0 0 4px rgba(232, 198, 112, .18), 0 0 18px rgba(232, 198, 112, .5); }
-    .home-date { font-size: 14px; color: #6d7b73; }
-
-    .home-section { margin-top: 38px; }
+    .content.home-content { max-width: 1360px; padding: 18px var(--work-gutter) 28px; }
+    .home-section { margin-top: 24px; }
     .home-section-head { display: flex; align-items: center; justify-content: space-between; }
     .home-section-title { margin: 0 0 16px; font: 700 22px 'Playfair Display', serif; color: #17241d; }
     .home-section-head .home-section-title { margin-bottom: 16px; }
 
     /* Quick actions – raised keys */
-    .home-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; perspective: 1200px; }
+    .home-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .home-action {
-      display: flex; align-items: center; gap: 18px; min-width: 0; padding: 22px 24px; border-radius: 20px;
+      display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px 16px; border-radius: 14px;
       text-decoration: none; color: inherit; border: 1px solid #e1e5dc;
       background: linear-gradient(180deg, #ffffff, #f9faf6);
       box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(18,33,26,.05), 0 2px 4px rgba(18,33,26,.05), 0 16px 26px -12px rgba(18,33,26,.22);
@@ -132,8 +111,8 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     }
     .home-action:hover { transform: perspective(900px) rotateX(2deg) translateY(-6px); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(18,33,26,.06), 0 4px 8px rgba(18,33,26,.07), 0 26px 38px -14px rgba(18,33,26,.3); }
     .home-action:active { transform: translateY(1px); }
-    .home-action-icon { display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; border-radius: 16px; }
-    .home-action-icon svg { width: 28px; height: 28px; }
+    .home-action-icon { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; }
+    .home-action-icon svg { width: 22px; height: 22px; }
     .icon-gold { color: #4b3408; background: linear-gradient(145deg, #f8e8ae, #d9b25a); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(112,78,16,.35), 0 8px 14px -6px rgba(138,100,32,.6); }
     .icon-green { color: #f6e7b4; background: linear-gradient(145deg, #3a6a51, #1f3d2e); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.3), 0 8px 14px -6px rgba(23,48,31,.7); }
     .home-action-copy { min-width: 0; flex: 1; }
@@ -168,12 +147,10 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     .home-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 34px; padding-top: 18px; border-top: 1px solid #dfe4d9; color: #6d7b73; font-size: 13px; line-height: 1.5; }
 
     @media (max-width: 700px) {
-      .home-content { padding: 18px 14px 28px; }
-      .home-hero h1 { font-size: 27px; }
-      .home-date { display: none; }
+      .content.home-content { padding-top: 12px; }
       .home-section { margin-top: 28px; }
       .home-action-grid, .activity-grid { grid-template-columns: 1fr; gap: 14px; }
-      .home-action { padding: 18px; }
+      .home-action { padding: 12px; }
       .home-footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {

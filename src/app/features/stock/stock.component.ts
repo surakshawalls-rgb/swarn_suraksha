@@ -30,8 +30,16 @@ type PendingAction=
   standalone:true,
   imports:[CommonModule,FormsModule,IonicModule,RouterLink],
   template:`
-    <header class="topbar"><div class="crumb"><a routerLink="/dashboard">Overview</a><span>›</span><b>Stock</b></div><div class="top-actions"><button class="text-btn" type="button" (click)="load()" [disabled]="loading">Refresh</button><button *ngIf="canManage" class="primary-btn" type="button" (click)="toggleIntake()" [disabled]="saving || (!!pending && pending.kind!=='intake') || !!paymentIntake || !!actionItem"><span>＋</span> Add stock</button></div></header>
-    <section class="content customers-page stock-page">
+    <section class="content customers-page register-view stock-page">
+      <header class="workspace-heading">
+        <div>
+          <a routerLink="/dashboard" class="workspace-home">Home</a>
+          <h1>Stock &amp; suppliers</h1>
+          <p>Review available gold and silver and manage stock items.</p>
+        </div>
+        <div class="workspace-actions"><button class="text-btn" type="button" (click)="load()" [disabled]="loading">Refresh</button><button *ngIf="canManage" class="primary-btn" type="button" (click)="toggleIntake()" [disabled]="saving || (!!pending && pending.kind!=='intake') || !!paymentIntake || !!actionItem">{{intakeOpen ? 'Close form' : '+ Add stock'}}</button></div>
+      </header>
+      <ng-content></ng-content>
       
 
       <div class="config-banner error-banner" *ngIf="errorMessage" role="alert"><span class="banner-icon">!</span><div><b>Stock data unavailable</b><p>{{errorMessage}}</p></div><button class="text-btn" type="button" (click)="load()">Retry</button></div>
@@ -39,8 +47,8 @@ type PendingAction=
       <div class="status-card" *ngIf="loading"><span class="spinner"></span><div><b>Loading stock</b><p>Reading item records and available metal weights for this business.</p></div></div>
 
       <section class="stock-summary" *ngIf="!loading && !errorMessage">
-        <article class="stock-metal-card gold-stock"><span class="stock-metal-icon">Au</span><div><small>AVAILABLE GOLD</small><b>{{availableWeight('gold')}} <em>g</em></b><span>{{availableCount('gold')}} individual {{availableCount('gold')===1?'item':'items'}}</span></div></article>
-        <article class="stock-metal-card silver-stock"><span class="stock-metal-icon">Ag</span><div><small>AVAILABLE SILVER</small><b>{{availableWeight('silver')}} <em>g</em></b><span>{{availableCount('silver')}} individual {{availableCount('silver')===1?'item':'items'}}</span></div></article>
+        <article class="stock-metal-card gold-stock"><span class="stock-metal-icon">Au</span><div><small>AVAILABLE GOLD</small><b>{{availableWeight('gold')}} <em>g</em></b><span>{{availableCount('gold')}} {{availableCount('gold')===1?'item':'items'}}</span></div></article>
+        <article class="stock-metal-card silver-stock"><span class="stock-metal-icon">Ag</span><div><small>AVAILABLE SILVER</small><b>{{availableWeight('silver')}} <em>g</em></b><span>{{availableCount('silver')}} {{availableCount('silver')===1?'item':'items'}}</span></div></article>
       </section>
 
       <section class="panel stock-intake-panel" *ngIf="intakeOpen">
@@ -77,12 +85,12 @@ type PendingAction=
       </section>
 
       <section class="panel stock-list-panel" *ngIf="!loading && !errorMessage">
-        <div class="stock-section-heading"><div><p class="eyebrow">ITEM REGISTER</p><h2>Stock register</h2><p></p></div><span class="stock-result-count">{{itemCount}} matching items</span></div>
+        <div class="stock-section-heading"><div><h2>Stock register</h2></div><span class="stock-result-count">{{itemCount}} {{itemCount === 1 ? 'item' : 'items'}}</span></div>
         <div class="stock-filters">
           <label>Metal<select [(ngModel)]="metalFilter" name="metalFilter" (ngModelChange)="page=0;load()"><option value="">All metals</option><option value="gold">Gold</option><option value="silver">Silver</option></select></label>
           <label>Status<select [(ngModel)]="statusFilter" name="statusFilter" (ngModelChange)="page=0;load()"><option value="">All statuses</option><option value="available">Available</option><option value="sold">Sold</option><option value="returned">Returned</option></select></label>
         </div>
-        <div class="table-wrap stock-table-wrap" *ngIf="items.length;else emptyStock"><table class="stock-items-table stack-table"><thead><tr><th>Item</th><th>Metal / weight</th><th>Purchase price</th><th>Supplier</th><th>Payment</th><th>Status / details</th><th>Action</th></tr></thead><tbody>
+        <div class="table-wrap stock-table-wrap" *ngIf="items.length;else emptyStock"><table class="stock-items-table stack-table"><thead><tr><th>Item</th><th>Metal &amp; weight</th><th>Purchase price</th><th>Supplier</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody>
           <tr *ngFor="let item of items"><td class="stock-item-name" data-label="Item"><b>{{item.description}}</b><small *ngIf="item.purity">{{item.purity}}</small><small>Intake #{{intakeFor(item.intake_id)?.intake_number || '—'}} · {{intakeFor(item.intake_id)?.received_date | date:'d MMM y':'Asia/Kolkata'}}</small></td>
             <td data-label="Metal / weight"><span class="stock-metal-label" [class.gold-label]="item.metal==='gold'">{{item.metal | titlecase}}</span><b class="stock-weight">{{weight(item.weight_g)}} g</b></td>
             <td class="stock-price" data-label="Purchase price">{{money(item.purchase_cost)}}</td>

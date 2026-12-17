@@ -345,12 +345,7 @@
   font-size: 14px;
 }
 
-.admin-access-page footer {
-  padding: 24px 0 10px;
-  margin-top: 20px;
-  text-align: center;
-  border-top: 1px solid #e3e8e4;
-}
+
 
 @media (max-width: 900px) {
   .admin-stats {
@@ -420,4 +415,173 @@
   .admin-access-page .fields {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+/* Account overview */
+.admin-access-page.acc-user {
+  background: var(--sw-gold-canvas);
+  color: #1c342b;
+  padding-block: calc(16px + var(--ion-safe-area-top, 0px)) calc(24px + var(--ion-safe-area-bottom, 0px));
+}
+.admin-access-page.acc-user .access-card:not(.admin-card) { max-width: 860px; }
+.acc-user .acc-head, .acc-user .acc-card {
+  background: white;
+  border: 1px solid #eadcbf;
+  border-radius: 16px;
+  box-shadow: 0 2px 5px #162d2105;
+}
+.acc-user .acc-head { padding: 16px 18px; margin-bottom: 18px; gap: 10px; }
+.acc-user .acc-head h1 { color: #56350b; font-size: 21px; margin: 2px 0; }
+
+.acc-user .acc-head .acc-email { font-size: 13px; color: #53665e; }
+.acc-user .acc-head .eyebrow { font-size: 10px; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; line-height: 1.5; padding: 12px 0; }
+summary::marker { color: #956719; }
+.access-card .security-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; padding: 10px 14px; margin: 0; border-radius: 10px;
+  color: #704609; background: #fff9ed; border: 1px solid #e3c990;
+  font: 600 14px/1.4 'DM Sans', sans-serif;
+}
+.security-toggle::after {
+  content: ''; width: 7px; height: 7px; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: rotate(45deg); margin-bottom: 4px;
+}
+.access-card .security-toggle[aria-expanded=true] { background: #fff0cc; }
+.security-toggle[aria-expanded=true]::after { transform: rotate(225deg); margin: 4px 0 0; }
+.security-toggle:focus-visible { outline: 2px solid #996415; outline-offset: 3px; }
+.security-panel { flex-basis: 100%; min-width: 0; border-top: 1px solid #d8bb8255; padding-top: 12px; }
+.security-panel[hidden] { display: none; }
+.acc-user .access-card .business-action,
+.acc-user .access-card .registration button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--sw-gold-action);
+  box-shadow: none;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.acc-user .access-card .business-action:hover { background: #714405; }
+.acc-user details.acc-card { margin-top: 10px; padding: 4px 16px; scroll-margin-top: 16px; }
+.acc-user details.acc-card[open] { padding-bottom: 16px; }
+.acc-user .history summary span {
+  float: right;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #fbefd4;
+  text-align: center;
+  font-size: 13px;
+}
+.acc-user .access-card .history article.acc-item {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid #e5ebe6;
+  margin: 0;
+  padding: 14px 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.acc-user .history .acc-item-top { flex-wrap: wrap; gap: 8px; }
+.acc-user .registration form { max-width: none; }
+.acc-user .registration .fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
+.registration .extras { border-block: 1px solid #e5ebe6; margin-bottom: 16px; }
+@media (max-width: 540px) {
+  .acc-user .acc-head { gap: 4px; padding: 14px 14px 2px; margin-bottom: 14px; }
+  .acc-user .security-toggle { width: 100%; margin: 6px 0 12px; }
+  .acc-user .security-panel { padding-bottom: 12px; }
+  .acc-user .security-toggle::after { margin-left: auto; }
+  .acc-user .acc-brand { gap: 10px; }
+}
+
+
+
+/* Account actions and business history */
+.admin-access-page.acc-user .access-card:not(.admin-card) { max-width: 960px; }
+.acc-user .acc-head h1 { font: 700 23px/1.2 Georgia, serif; }
+.acc-user .acc-head-actions .sign-out.secondary { color: #973d2e; margin-left: auto; }
+.acc-user .security-panel .verify {
+  margin-top: 14px;
+  padding: 16px;
+  background: #fffcf5;
+  box-shadow: none;
+}
+.acc-user .verify form {
+  max-width: 580px;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.acc-user .verify form label { flex: 1 1 240px; min-width: 0; margin: 0; }
+.acc-user .verify form button { margin: 0; }
+.acc-user .business-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.acc-user .business-actions .business-action { gap: 8px; font-size: 14px; }
+.acc-user .business-actions .business-action.outline {
+  background: #fffdf8;
+  border: 1px solid #d8bb82;
+  color: #764b10;
+}
+.acc-user .business-actions .outline:is(:hover,[aria-expanded=true]) { background: #ffefc9; }
+.acc-user .business-action span { font-size: 19px; line-height: 1; }
+.acc-user .registration { scroll-margin: 16px; outline: none; }
+.acc-user .registration-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.acc-user .registration-heading h2 { font-size: 21px; margin: 0; }
+.acc-user .registration h3 { margin: 20px 0 12px; font-size: 15px; color: #634415; }
+.acc-user .access-card .registration .close-panel {
+  width: 44px; height: 44px; padding: 0; font-size: 22px; background: #f9f3e6; color: #714706;
+}
+.acc-user .business-history {
+  border: 1px solid #e6d8bd;
+  border-radius: 16px;
+  background: #fff;
+  margin-top: 18px;
+}
+.acc-user .business-history details.history {
+  border: 0; margin: 0; padding-inline: 18px; background: transparent;
+  border-radius: 0; box-shadow: none;
+}
+.acc-user .business-history details + details { border-top: 1px solid #eee6d6; }
+.acc-user .history summary {
+  display: flex; align-items: center; gap: 12px;
+  list-style: none; min-height: 50px; color: #3d321e;
+}
+.acc-user .history summary::-webkit-details-marker { display: none; }
+.acc-user .history summary span { margin-left: auto; color: #76500e; }
+.acc-user .history summary::after {
+  content: ''; width: 8px; height: 8px; flex: none; border: solid #957337;
+  border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 3px 4px;
+}
+.acc-user .history[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.acc-user :is(summary,.business-action):focus-visible { outline: 2px solid #9a6c23; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .acc-user .acc-head h1 { font-size: 20px; }
+  .acc-user .acc-head .sw-coin { width: 42px; height: 42px; }
+  .acc-user .business-actions:has(a) { width: 100%; gap: 8px; }
+  .acc-user .business-actions:has(a) .business-action { flex: 1 1 auto; padding: 10px; font-size: 13px; }
+  .acc-user .business-history details.history { padding-inline: 14px; }
+  .acc-user .security-panel .verify { padding: 12px; }
+}
+
+@media (min-width: 821px) {
+  .acc-user .security-panel .verify {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) minmax(360px, 1.3fr);
+    column-gap: 24px;
+    align-items: center;
+  }
+  .acc-user .verify p.acc-desc { margin: 0; }
+  .acc-user .verify form { grid-row: 1 / 3; grid-column: 2; }
+  .acc-user .verify form label { flex-basis: 170px; }
 }

@@ -124,12 +124,11 @@ svg.btn-icon { width: 16px !important; height: 16px !important; max-width: 16px;
 }
 .receipt-actions .text-btn, .receipt-actions .primary-btn { flex: 0 0 auto; white-space: nowrap; }
 
-/* ===== Premium action buttons: full width, left to right, on every dashboard page ===== */
+/* ===== Workspace actions and form controls ===== */
 
 /* Primary / save buttons (page header, form submit, Save customer ...) */
-.app-main .top-actions { flex: 1 1 auto; margin-left: 24px; gap: 12px; }
-.app-main .top-actions .primary-btn { flex: 1 1 0; }
-.app-main .top-actions .primary-btn,
+.app-main .top-actions { flex: 0 1 auto; margin-left: auto; gap: 12px; }
+.app-main .top-actions .primary-btn { flex: 0 0 auto; width: auto; min-height: 44px; }
 .app-main .form-actions .primary-btn,
 .app-main .payment-line > .btn-save,
 .app-main .text-btn.btn-save {

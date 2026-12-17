@@ -1,3 +1,4 @@
+import { DeveloperCreditComponent } from './developer-credit.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -8,13 +9,13 @@ import { SupabaseService } from '../../core/supabase/supabase.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [DeveloperCreditComponent, CommonModule, FormsModule, RouterLink],
   styleUrls: ['./login-premium.scss'],
   template: `
     <main class="ss-login-page" data-no-translate>
       <div class="ss-login-container">
         <header class="ss-login-header">
-          <div class="ss-logo" aria-hidden="true">S</div>
+          <img class="sw-coin" src="/swarna-coin.svg" width="50" height="50" alt="">
           <div class="ss-brand">SwarnaSuraksha</div>
           <div class="ss-eyebrow">ACCOUNT SECURITY</div>
         </header>
@@ -56,6 +57,7 @@ import { SupabaseService } from '../../core/supabase/supabase.service';
             {{mode === 'change' ? 'Back to Account Center' : 'Back to sign in'}}
           </a>
         </section>
+        <app-developer-credit />
       </div>
     </main>
   `

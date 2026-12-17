@@ -28,9 +28,15 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, RouterLink],
   template: `
-    <header class="topbar"><div class="crumb"><a routerLink="/dashboard">Overview</a><span>›</span><b>Customers</b></div><div class="top-actions"><button class="primary-btn fab-action" type="button" (click)="startCreate()"><span class="fab-plus">＋</span> Add customer</button></div></header>
-    <section class="content customers-page">
-      <div class="welcome"><div><p class="eyebrow">CUSTOMER KHATA</p><h1>Customers</h1><p class="subtitle">Manage customer profiles, review khata, and keep account history in one place.</p></div></div>
+    <section class="content customers-page register-view">
+      <header class="workspace-heading">
+        <div>
+          <a routerLink="/dashboard" class="workspace-home">Home</a>
+          <h1>Customers &amp; Khata</h1>
+          <p>Manage customer details, balances and account statements.</p>
+        </div>
+        <div class="workspace-actions"><button class="primary-btn" type="button" (click)="startCreate()"><span aria-hidden="true">＋</span> Add customer</button></div>
+      </header>
       <div class="status-card" *ngIf="loading"><span class="spinner"></span><div><b>Loading customer records</b><p>Only records permitted for the selected business are requested.</p></div></div>
       <div class="config-banner error-banner" *ngIf="!loading && errorMessage" role="alert"><span class="banner-icon">!</span><div><b>Could not load customers</b><p>{{errorMessage}}</p></div><button class="text-btn" type="button" (click)="load()">Retry</button></div>
 
@@ -63,12 +69,12 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
       </section>
 
       <section class="panel customer-list" *ngIf="!loading">
-        <div class="customer-list-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h2>Customer profiles</h2><p>Search your directory, review khata, and manage customer records.</p></div><span class="customer-count">{{filteredCustomers.length}} shown</span></div>
-        <div class="customer-toolbar"><label class="search-field"><span>Search by customer ID, name, mobile or address</span><input [(ngModel)]="search" name="customerSearch" (ngModelChange)="searchChanged()" placeholder="Type a name, mobile or customer ID"></label><label class="archived-toggle"><input type="checkbox" [(ngModel)]="showArchived" name="showArchived" (change)="page=0; load()"> Include archived</label></div>
+        <div class="customer-list-heading"><div><h2>Customer directory</h2></div><span class="customer-count">{{filteredCustomers.length}} shown</span></div>
+        <div class="customer-toolbar"><label class="search-field"><span>Find a customer</span><input [(ngModel)]="search" name="customerSearch" (ngModelChange)="searchChanged()" placeholder="Name, phone, address or customer ID"></label><label class="archived-toggle"><input type="checkbox" [(ngModel)]="showArchived" name="showArchived" (change)="page=0; load()"> Include archived</label></div>
         <div class="table-wrap customer-table-wrap" *ngIf="filteredCustomers.length; else emptyCustomers">
           <table class="customer-directory-table" aria-label="Customer directory"><thead><tr><th>Customer</th><th>Mobile number</th><th>Address</th><th>Status</th><th class="customer-actions-heading">Actions</th></tr></thead>
             <tbody><tr *ngFor="let customer of filteredCustomers" [attr.data-customer-id]="customer.id">
-              <td class="customer-identity"><div><span class="customer-row-avatar">{{customer.full_name.slice(0,1) | uppercase}}</span><span><b>{{customer.full_name}}</b><small>Customer #{{customer.customer_code || '—'}}</small></span></div></td>
+              <td class="customer-identity"><div><span class="customer-row-avatar">{{customer.full_name.slice(0,1) | uppercase}}</span><span><b>{{customer.full_name}}</b><small *ngIf="customer.customer_code">Customer #{{customer.customer_code}}</small></span></div></td>
               <td class="customer-phone">{{customer.phone || '—'}}</td>
               <td class="customer-address">{{formatAddress(customer.address) || '—'}}</td>
               <td><span class="customer-status" [class.archived]="customer.status !== 'active'"><span></span>{{customer.status === 'active' ? 'Active' : 'Archived'}}</span></td>
@@ -78,13 +84,13 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
         </div>
         <div class="customer-cards" *ngIf="filteredCustomers.length">
           <article class="customer-card" *ngFor="let customer of filteredCustomers" [attr.data-customer-id]="customer.id">
-            <div class="customer-card-heading"><span class="customer-row-avatar">{{customer.full_name.slice(0,1) | uppercase}}</span><div><h3>{{customer.full_name}}</h3><span>Customer #{{customer.customer_code || '—'}}</span></div><span class="customer-status" [class.archived]="customer.status !== 'active'"><span></span>{{customer.status === 'active' ? 'Active' : 'Archived'}}</span></div>
+            <div class="customer-card-heading"><span class="customer-row-avatar">{{customer.full_name.slice(0,1) | uppercase}}</span><div><h3>{{customer.full_name}}</h3><span *ngIf="customer.customer_code">Customer #{{customer.customer_code}}</span></div><span class="customer-status" [class.archived]="customer.status !== 'active'"><span></span>{{customer.status === 'active' ? 'Active' : 'Archived'}}</span></div>
             <div class="customer-card-details"><div><span>Mobile</span><b>{{customer.phone || '—'}}</b></div><div><span>Address</span><b>{{formatAddress(customer.address) || '—'}}</b></div></div>
             <div class="customer-card-actions"><button class="customer-action statement-action" type="button" (click)="openStatement(customer)">View khata</button><button class="customer-action" type="button" (click)="editCustomer(customer)">Edit</button><button *ngIf="customer.status === 'active'" class="customer-action archive-action" type="button" (click)="archiveCustomer(customer)">Archive</button><button *ngIf="customer.status !== 'active'" class="customer-action" type="button" (click)="restoreCustomer(customer)">Restore</button></div>
           </article>
         </div>
         <ng-template #emptyCustomers><div class="empty-state customer-empty"><span class="empty-art">◎</span><b>{{search ? 'No matching customers' : showArchived ? 'No customer records found' : 'No active customers yet'}}</b><p>{{search ? 'Try another customer ID, name, mobile number, or address.' : 'Create a customer profile to begin. Sales and pledge history will remain linked to this customer.'}}</p><button *ngIf="!search && !showArchived" class="text-btn" type="button" (click)="startCreate()">Add the first customer <span>→</span></button></div></ng-template>
-        <div class="list-footer" *ngIf="customers.length"><span>{{filteredCustomers.length}} shown · records are scoped by business RLS</span><div><button class="text-btn" type="button" (click)="previousPage()" [disabled]="page === 0">Previous</button><span>Page {{page + 1}}</span><button class="text-btn" type="button" (click)="nextPage()" [disabled]="customers.length < pageSize">Next</button></div></div>
+        <div class="list-footer" *ngIf="customers.length"><span>{{filteredCustomers.length}} {{filteredCustomers.length === 1 ? 'customer' : 'customers'}} on this page</span><div><button class="text-btn" type="button" (click)="previousPage()" [disabled]="page === 0">Previous</button><span>Page {{page + 1}}</span><button class="text-btn" type="button" (click)="nextPage()" [disabled]="customers.length < pageSize">Next</button></div></div>
       </section>
     </section>
   `

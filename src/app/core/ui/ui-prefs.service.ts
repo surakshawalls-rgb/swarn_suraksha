@@ -46,9 +46,9 @@ const LANG_KEY = 'swarn-suraksha.language';
 
 /** Text for the two sidebar buttons themselves (they are not run through the DOM translator). */
 const SHELL_TEXT: Record<AppLanguage, Record<string, string>> = {
-  en: { theme: 'Theme', language: 'Language', auto: 'Auto (by time)', day: 'Day mode', night: 'Night mode', autoNow: 'Auto' },
-  hinglish: { theme: 'Theme', language: 'Bhasha', auto: 'Auto (samay ke hisaab se)', day: 'Din Mode', night: 'Raat Mode', autoNow: 'Auto' },
-  hi: { theme: 'थीम', language: 'भाषा', auto: 'ऑटो (समय के अनुसार)', day: 'दिन मोड', night: 'रात मोड', autoNow: 'ऑटो' }
+  en: { manageAccount: 'Manage account', theme: 'Theme', language: 'Language', auto: 'Auto (by time)', day: 'Day mode', night: 'Night mode', autoNow: 'Auto' },
+  hinglish: { manageAccount: 'Account manage karein', theme: 'Theme', language: 'Bhasha', auto: 'Auto (samay ke hisaab se)', day: 'Din Mode', night: 'Raat Mode', autoNow: 'Auto' },
+  hi: { manageAccount: 'खाता प्रबंधित करें', theme: 'थीम', language: 'भाषा', auto: 'ऑटो (समय के अनुसार)', day: 'दिन मोड', night: 'रात मोड', autoNow: 'ऑटो' }
 };
 
 /**

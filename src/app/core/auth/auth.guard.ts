@@ -33,3 +33,10 @@ export const businessGuard: CanActivateFn = async () => {
  return (await access.load()).business_access === true ? true : router.createUrlTree(['/account']);
  } catch { return router.createUrlTree(['/account']); }
 };
+// Keep public rate links working for guests and existing notification payloads.
+export const guestRatesGuard: CanActivateFn = async () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  try { await auth.initialize(); } catch { return true; }
+  return auth.user ? router.createUrlTree(['/account']) : true;
+};

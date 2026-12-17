@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, businessGuard, startGuard } from './core/auth/auth.guard';
+import { authGuard, businessGuard, guestRatesGuard, startGuard } from './core/auth/auth.guard';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { LoginComponent } from './features/login/login.component';
 import { AuthCallbackComponent } from './features/login/auth-callback.component';
@@ -14,9 +14,9 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', canActivate: [startGuard], children: [] },
   { path: 'account', pathMatch: 'full', canActivate: [authGuard], loadComponent: () => import('./features/login/account.component').then(m => m.AccountComponent) },
   { path: 'account/security', canActivate: [authGuard], loadComponent: () => import('./features/login/password-recovery.component').then(m => m.PasswordRecoveryComponent), data: { mode: 'change' } },
-  { path: 'personal', loadComponent: () => import('./features/login/personal.component').then(m => m.PersonalComponent) },
+  { path: 'personal', canActivate: [guestRatesGuard], loadComponent: () => import('./features/login/personal.component').then(m => m.PersonalComponent) },
   { path: 'login', component: LoginComponent },
-  { path: 'admin/login', pathMatch: 'full', redirectTo: 'login' },
+  { path: 'admin/login', pathMatch: 'full', redirectTo: 'login?mode=admin' },
   { path: 'create-account', pathMatch: 'full', component: CreateAccountComponent, data: { mode: 'choice' } },
   { path: 'create-account/custom', pathMatch: 'full', redirectTo: 'create-account' },
   { path: 'forgot-password', loadComponent: () => import('./features/login/password-recovery.component').then(m => m.PasswordRecoveryComponent), data: { mode: 'request' } },

@@ -31,10 +31,7 @@
   display: grid;
   place-items: center;
   color: var(--ink);
-  background:
-    radial-gradient(ellipse at 10% 0%, #e8d9b8 0%, transparent 38%),
-    radial-gradient(ellipse at 100% 100%, #e9dfca 0%, transparent 35%),
-    #f7f5ef;
+  background: var(--sw-gold-canvas);
   font-family: 'DM Sans', Arial, sans-serif;
 }
 
@@ -56,17 +53,7 @@
   margin-bottom: 22px;
 }
 
-.ss-logo {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  color: #fff;
-  font: 700 30px/1 Georgia, 'Times New Roman', serif;
-  background: linear-gradient(145deg, #a37a28, var(--gold-dark));
-  box-shadow: 0 10px 24px rgba(136, 101, 30, 0.28);
-}
+
 
 .ss-brand {
   margin-top: 12px;
@@ -400,54 +387,6 @@
   }
 }
 /* ---------- language switcher ---------- */
-.ss-lang {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 0 0 16px;
-}
-
-.ss-lang-label {
-  margin-right: 4px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ss-lang button {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.ss-lang button:hover {
-  border-color: var(--gold);
-}
-
-.ss-lang button.on {
-  border-color: var(--gold-dark);
-  background: linear-gradient(145deg, #94702a, var(--gold-dark));
-  color: #fff;
-}
-
-.ss-lang button:focus-visible {
-  outline: 3px solid rgba(136, 101, 30, 0.35);
-  outline-offset: 2px;
-}
-
-/* Public rates + rate alerts entry point (no account needed) */
 .ss-guest-rates {
   display: block;
   margin-top: 14px;

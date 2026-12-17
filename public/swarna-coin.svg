@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="rim" x2=".8" y2="1">
+      <stop stop-color="#9b580b"/><stop offset=".25" stop-color="#fff4aa"/>
+      <stop offset=".49" stop-color="#ce8214"/><stop offset=".76" stop-color="#ffe989"/><stop offset="1" stop-color="#a65c0b"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="1" x2=".9" y2="0">
+      <stop stop-color="#ae5a04"/><stop offset=".33" stop-color="#efac23"/>
+      <stop offset=".6" stop-color="#ffe587"/><stop offset="1" stop-color="#dc8f15"/>
+    </linearGradient>
+    <path id="gem" d="M24 43 36 30H64L76 43 50 71Z M24 43H76 M36 30 41 43 50 30 59 43 64 30 M41 43 50 71 59 43"/>
+  </defs>
+  <circle cx="50" cy="52" r="47" fill="#975408"/>
+  <circle cx="50" cy="49" r="47" fill="url(#rim)" stroke="#b37516"/>
+  <circle cx="50" cy="49" r="43" fill="url(#face)" stroke="#fff0a5" stroke-width="2"/>
+  <circle cx="50" cy="49" r="40" fill="none" stroke="#92500a" stroke-width="2.5" stroke-dasharray="1.4 3.17"/>
+  <circle cx="50" cy="49" r="36" fill="none" stroke="url(#rim)" stroke-width="2"/>
+  <g fill="none" stroke-width="2.8" stroke-linejoin="round">
+    <use href="#gem" y="1.8" stroke="#fff2a7"/>
+    <use href="#gem" stroke="#884605"/>
+  </g>
+  <path fill="#9e5b0a" d="m50 17 2 4-2 4-2-4zm0 57 2 3-2 3-2-3z"/>
+</svg>

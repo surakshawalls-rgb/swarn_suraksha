@@ -25,8 +25,16 @@ interface SupplierPayment { purchase_id:string; amount:string; method:string; }
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, RouterLink],
   template: `
-    <header class="topbar"><div class="crumb"><a routerLink="/dashboard">Overview</a><span>›</span><b>Suppliers</b></div><div class="top-actions"><button class="primary-btn" type="button" (click)="startCreate()"><span>＋</span> Add supplier</button></div></header>
-    <section class="content customers-page">
+    <section class="content customers-page register-view">
+      <header class="workspace-heading">
+        <div>
+          <a routerLink="/dashboard" class="workspace-home">Home</a>
+          <h1>Stock &amp; suppliers</h1>
+          <p>Manage supplier details, purchases and payments.</p>
+        </div>
+        <div class="workspace-actions"><button class="primary-btn" type="button" (click)="startCreate()"><span>＋</span> Add supplier</button></div>
+      </header>
+      <ng-content></ng-content>
       
       <div class="config-banner error-banner" *ngIf="!loading && errorMessage" role="alert"><span class="banner-icon">!</span><div><b>Supplier directory unavailable</b><p>{{errorMessage}}</p></div><button class="text-btn" type="button" (click)="load()">Retry</button></div>
       <div class="status-card" *ngIf="loading"><span class="spinner"></span><div><b>Loading supplier records</b></div></div>
@@ -52,14 +60,14 @@ interface SupplierPayment { purchase_id:string; amount:string; method:string; }
           <ng-template #noSupplierPurchases></ng-template></ng-container>
         </ng-container>
       </section>      <section class="panel customer-list" *ngIf="!loading">
-        <div class="customer-toolbar"><label class="search-field"><span>Search name, mobile or address</span><input [(ngModel)]="search" name="supplierSearch" (ngModelChange)="searchChanged()" placeholder="Search this business"></label><label class="archived-toggle"><input type="checkbox" [(ngModel)]="showArchived" name="includeArchived" (change)="page=0; load()"> Include archived</label></div>
+        <div class="customer-toolbar"><label class="search-field"><span>Find a supplier</span><input [(ngModel)]="search" name="supplierSearch" (ngModelChange)="searchChanged()" placeholder="Name, phone or address"></label><label class="archived-toggle"><input type="checkbox" [(ngModel)]="showArchived" name="includeArchived" (change)="page=0; load()"> Include archived</label></div>
         <div class="table-wrap" *ngIf="suppliers.length; else emptySuppliers">
-          <table><thead><tr><th>Supplier</th><th>Mobile</th><th>Email</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
-            <tbody><tr *ngFor="let supplier of suppliers"><td><b>{{supplier.name}}</b><small>{{supplier.address || 'Address not provided'}}</small></td><td>{{supplier.mobile_number || '—'}}</td><td>{{supplier.email || '—'}}</td><td><span class="customer-status" [class.archived]="!supplier.is_active">{{supplier.is_active ? 'Active' : 'Archived'}}</span></td><td class="row-actions"><button class="text-btn" type="button" (click)="openStatement(supplier)">Statement</button><button class="text-btn" type="button" (click)="editSupplier(supplier)">Edit</button><button *ngIf="supplier.is_active" class="text-btn danger-text" type="button" (click)="archive(supplier)">Archive</button><button *ngIf="!supplier.is_active" class="text-btn" type="button" (click)="restore(supplier)">Restore</button></td></tr></tbody>
+          <table class="stack-table supplier-directory"><thead><tr><th>Supplier</th><th>Mobile</th><th>Email</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody><tr *ngFor="let supplier of suppliers"><td data-label="Supplier"><b>{{supplier.name}}</b><small>{{supplier.address || 'Address not provided'}}</small></td><td data-label="Mobile">{{supplier.mobile_number || '—'}}</td><td data-label="Email">{{supplier.email || '—'}}</td><td data-label="Status"><span class="customer-status" [class.archived]="!supplier.is_active">{{supplier.is_active ? 'Active' : 'Archived'}}</span></td><td class="row-actions"><button class="text-btn" type="button" (click)="openStatement(supplier)">Statement</button><button class="text-btn" type="button" (click)="editSupplier(supplier)">Edit</button><button *ngIf="supplier.is_active" class="text-btn danger-text" type="button" (click)="archive(supplier)">Archive</button><button *ngIf="!supplier.is_active" class="text-btn" type="button" (click)="restore(supplier)">Restore</button></td></tr></tbody>
           </table>
         </div>
         <ng-template #emptySuppliers><div class="empty-state customer-empty"><span class="empty-art">◉</span><b>{{search ? 'No matching suppliers' : 'No suppliers yet'}}</b><p>{{search ? 'Try another name, mobile number or address.' : 'Add a supplier before recording purchase bills.'}}</p><button *ngIf="!search" class="text-btn" type="button" (click)="startCreate()">Add first supplier <span>→</span></button></div></ng-template>
-        <div class="list-footer" *ngIf="suppliers.length"><span>{{suppliers.length}} records shown</span><div><button class="text-btn" type="button" (click)="previousPage()" [disabled]="page === 0">Previous</button><span>Page {{page + 1}}</span><button class="text-btn" type="button" (click)="nextPage()" [disabled]="suppliers.length < pageSize">Next</button></div></div>
+        <div class="list-footer" *ngIf="suppliers.length"><span>{{suppliers.length}} {{suppliers.length === 1 ? 'supplier' : 'suppliers'}} shown</span><div><button class="text-btn" type="button" (click)="previousPage()" [disabled]="page === 0">Previous</button><span>Page {{page + 1}}</span><button class="text-btn" type="button" (click)="nextPage()" [disabled]="suppliers.length < pageSize">Next</button></div></div>
       </section>
     </section>
   `

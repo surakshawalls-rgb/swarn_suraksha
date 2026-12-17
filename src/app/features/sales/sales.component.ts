@@ -40,16 +40,22 @@ interface PendingCustomerPayment { key:string; customerId:string; amount:string;
   standalone: true,
   imports: [CommonModule, FormsModule, IonicModule, RouterLink, LedgerPaymentComponent],
   template: `
-    <header class="topbar"><div class="crumb"><a routerLink="/dashboard">Overview</a><span>›</span><b>Sales &amp; billing</b></div><div class="top-actions"><button *ngIf="canPost" class="primary-btn fab-action" type="button" (click)="editing = !editing" [disabled]="!!pending"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> Create invoice</button></div></header>
-    <section class="content customers-page purchases-page">
-      <div class="welcome"><div><p class="eyebrow">BILLING · CUSTOMER PAYMENTS</p><h1>Bill</h1><p class="subtitle">Record jewellery sales and customer payments.</p></div></div>
+    <section class="content customers-page register-view purchases-page">
+      <header class="workspace-heading">
+        <div>
+          <a routerLink="/dashboard" class="workspace-home">Home</a>
+          <h1>Billing</h1>
+          <p>Create invoices and track customer payments.</p>
+        </div>
+        <div class="workspace-actions"><button *ngIf="canPost" class="primary-btn" type="button" (click)="editing = !editing" [disabled]="!!pending"><svg *ngIf="!editing" class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg> {{editing ? 'Close form' : 'New invoice'}}</button></div>
+      </header>
       <div class="config-banner error-banner" *ngIf="errorMessage" role="alert"><span class="banner-icon">!</span><div><b>Sales data unavailable</b><p>{{errorMessage}}</p></div><button class="text-btn" type="button" (click)="load()">Retry</button></div>
       <p class="save-success" *ngIf="successMessage" role="status">{{successMessage}}</p>
       <div class="status-card" *ngIf="loading"><span class="spinner"></span><div><b>Loading sales ledger</b><p>Reading bills permitted for this workspace.</p></div></div>
       <div class="config-banner" *ngIf="workspace?.role === 'staff'" role="status"><span class="banner-icon">i</span><div><b>Sale posting is restricted</b><p>Only owners and administrators can post bills until a business staff permission policy is configured.</p></div></div>
 
       <section class="panel customer-editor" *ngIf="editing && !pending && canPost">
-        <div class="panel-head"><div><h2>New invoice</h2><p>Choose an indicative cached rate or saved shop rate, confirm it for this bill, then record any payment received.</p></div><button class="text-btn" type="button" (click)="editing = false">Cancel</button></div>
+        <div class="panel-head"><div><h2>New invoice</h2><p>Confirm the metal rate and record the payment received.</p></div><button class="text-btn" type="button" (click)="editing = false">Cancel</button></div>
         <p class="duplicate-warning" role="note">Nebula Metals rates are indicative, excluding GST. Older market rates are not automatically applied. Verify or edit each rate before posting; the confirmed rate and selected GST are saved with the invoice.</p>
         <form class="customer-form purchase-form" (ngSubmit)="post()">
           <div class="customer-search-field">
@@ -190,8 +196,8 @@ interface PendingCustomerPayment { key:string; customerId:string; amount:string;
       </section>
       <section class="panel customer-editor pending-purchase" *ngIf="pending"><b>Sale result is not confirmed</b><p>Retry the exact same invoice payload safely. The database idempotency key prevents a duplicate.</p><p class="form-error" *ngIf="formError" role="alert">{{formError}}</p><button class="primary-btn" type="button" (click)="post()" [disabled]="saving || !(network.online$ | async)">{{saving ? 'Checking result…' : 'Retry same sale safely'}}</button></section>
       <section class="panel customer-list purchase-history" *ngIf="!loading">
-        <div class="panel-head"><div><h2>Recent bills</h2><p>Open details to review items, exchanges, returns, and up to five earlier customer invoices.</p></div><button class="text-btn" type="button" (click)="load()">Refresh</button></div>
-        <div class="bill-search" *ngIf="sales.length"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" [(ngModel)]="billSearch" name="billSearch" autocomplete="off" placeholder="Search name, mobile no. or address" aria-label="Search recent bills"><button type="button" class="bill-search-clear" *ngIf="billSearch" (click)="billSearch = ''" aria-label="Clear search">×</button></div>
+        <div class="panel-head"><div><h2>Recent invoices</h2></div><button class="text-btn" type="button" (click)="load()">Refresh</button></div>
+        <div class="bill-search" *ngIf="sales.length"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" [(ngModel)]="billSearch" name="billSearch" autocomplete="off" placeholder="Search by name, phone or address" aria-label="Search recent invoices"><button type="button" class="bill-search-clear" *ngIf="billSearch" (click)="billSearch = ''" aria-label="Clear search">×</button></div>
         <div class="table-wrap" *ngIf="sales.length; else emptySales" [style.display]="filteredSales().length ? null : 'none'"><table class="stack-table"><thead><tr><th>Invoice</th><th>Customer · date</th><th>Items</th><th>Total</th><th>Paid</th><th>Balance</th><th>Actions</th></tr></thead><tbody><ng-container *ngFor="let sale of filteredSales()"><tr class="bill-row" [class.bill-open]="openBillId===sale.id">
           <td class="bill-head bill-head-inv" data-label="Invoice" (click)="toggleBillOpen(sale.id)"><b>#{{sale.invoice_number}}</b></td><td class="bill-head bill-head-cust" data-label="Customer · date" (click)="toggleBillOpen(sale.id)"><b>{{customerName(sale.customer_id)}}</b><small>{{sale.created_at | date:'d MMM y, h:mm a':'Asia/Kolkata'}}</small></td>
           <td data-label="Items">{{linesFor(sale.id).length}} new · {{exchangesFor(sale.id).length}} exchange<small *ngIf="returned(sale.id) !== '0.00'">Returned {{inr(returned(sale.id))}}</small></td>

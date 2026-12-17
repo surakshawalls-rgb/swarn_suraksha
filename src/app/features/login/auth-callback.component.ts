@@ -1,3 +1,4 @@
+import { DeveloperCreditComponent } from './developer-credit.component';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,8 +9,8 @@ import { WorkspaceService } from '../dashboard/workspace.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, IonicModule],
-  template: `<main class="callback-page"><div class="callback-card"><span class="spinner" *ngIf="busy"></span><div class="brand-mark" *ngIf="!busy">S</div><h1>{{message}}</h1><p *ngIf="errorMessage" class="form-error">{{errorMessage}}</p><div class="callback-actions" *ngIf="profileSetupFailed"><button class="create-button" (click)="retryProfile()" [disabled]="busy">{{busy ? 'Retrying…' : 'Retry profile setup'}}</button><button class="inline-button" (click)="continueToWorkspace()" [disabled]="busy">Continue to workspace</button></div><div class="callback-actions" *ngIf="busy && slow"><button class="create-button" (click)="goToLogin()">Return to sign-in</button></div><div class="callback-actions" *ngIf="!busy && errorMessage && !profileSetupFailed"><button class="create-button" (click)="goToLogin()">Return to sign-in</button></div></div></main>`
+  imports: [DeveloperCreditComponent, CommonModule, IonicModule],
+  template: `<main class="callback-page"><div class="callback-card"><span class="spinner" *ngIf="busy"></span><img *ngIf="!busy" style="margin:auto" class="sw-coin" src="/swarna-coin.svg" width="50" height="50" alt=""><h1>{{message}}</h1><p *ngIf="errorMessage" class="form-error">{{errorMessage}}</p><div class="callback-actions" *ngIf="profileSetupFailed"><button class="create-button" (click)="retryProfile()" [disabled]="busy">{{busy ? 'Retrying…' : 'Retry profile setup'}}</button><button class="inline-button" (click)="continueToWorkspace()" [disabled]="busy">Continue to workspace</button></div><div class="callback-actions" *ngIf="busy && slow"><button class="create-button" (click)="goToLogin()">Return to sign-in</button></div><div class="callback-actions" *ngIf="!busy && errorMessage && !profileSetupFailed"><button class="create-button" (click)="goToLogin()">Return to sign-in</button></div><app-developer-credit /></div></main>`
 })
 export class AuthCallbackComponent implements OnInit {
   message = 'Completing secure sign-in…';

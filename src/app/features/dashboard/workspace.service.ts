@@ -1,3 +1,4 @@
+import { ownerProfile, ProfileGroup } from './owner-profile';
 import { buildBusinessLetterhead, BusinessLetterhead } from '../../core/financial/business-letterhead';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
@@ -8,6 +9,7 @@ export interface BusinessWorkspace {
   id: string;
   name: string;
   letterhead?: BusinessLetterhead;
+  ownerDetails?: ProfileGroup[];
   role: 'owner' | 'admin' | 'staff';
 }
 
@@ -71,7 +73,10 @@ export class WorkspaceService {
       const profile = byId.get(row.business_id);
       if (!profile) return [];
       const name = profile.business_name;
-      return [{ id: row.business_id, name, letterhead: buildBusinessLetterhead(profile as unknown as Record<string, unknown>, settingsById.get(row.business_id) ?? (settingsResult?.error || !settingsResult ? {show_tagline:false,show_proprietor:false,show_landmark:false,show_gstin:false,show_whatsapp:false,show_website:false} : {})), role: row.role as BusinessWorkspace['role'] }];
+      return [{
+        id: row.business_id, name,
+        ownerDetails: ownerProfile(profile, user.id, row.role),
+        letterhead: buildBusinessLetterhead(profile as unknown as Record<string, unknown>, settingsById.get(row.business_id) ?? (settingsResult?.error || !settingsResult ? {show_tagline:false,show_proprietor:false,show_landmark:false,show_gstin:false,show_whatsapp:false,show_website:false} : {})), role: row.role as BusinessWorkspace['role'] }];
     });
 
     const storedId = localStorage.getItem('swarn-suraksha.active-business');

@@ -38,17 +38,21 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, IonicModule],
   template: `
-    <header class="topbar"><div class="crumb"><a routerLink="/dashboard">Home</a><span>›</span><b>Girvi</b></div>
-      <div class="top-actions"><button *ngIf="canPost" class="primary-btn fab-action" type="button" (click)="showCreate = !showCreate">{{showCreate ? 'Close' : '＋ New Girvi'}}</button></div>
-    </header>
-    <section class="content customers-page">
-      <div class="welcome"><div><p class="eyebrow">PLEDGE MANAGEMENT</p><h1>Girvi</h1><p class="subtitle">Manage gold and silver pledges, payments and releases.</p></div></div>
+    <section class="content customers-page register-view">
+      <header class="workspace-heading">
+        <div>
+          <a routerLink="/dashboard" class="workspace-home">Home</a>
+          <h1>Girvi</h1>
+          <p>Track pledges, repayments and jewellery releases.</p>
+        </div>
+        <div class="workspace-actions"><button *ngIf="canPost" class="primary-btn" type="button" (click)="showCreate = !showCreate">{{showCreate ? 'Close form' : '+ New girvi'}}</button></div>
+      </header>
       <div class="config-banner error-banner" *ngIf="error" role="alert"><span class="banner-icon">!</span><div><b>Girvi data unavailable</b><p>{{error}}</p></div><button class="text-btn" type="button" (click)="load()">Retry</button></div>
       <p class="save-success" *ngIf="success" role="status">{{success}}</p>
       <div class="config-banner" *ngIf="workspace?.role === 'staff'" role="status"><span class="banner-icon">i</span><div><b>Girvi posting is restricted</b><p>Only owners and administrators can post pledges and payments.</p></div></div>
 
       <section class="panel customer-editor" *ngIf="showCreate && canPost">
-        <div class="panel-head"><div><h2>New Girvi</h2><p>The saved market rate and estimated value will not change later.</p></div></div>
+        <div class="panel-head"><div><h2>New girvi</h2><p>The rate and valuation are fixed when you save this pledge.</p></div></div>
         <form class="customer-form" (ngSubmit)="create()">
           <div class="customer-search-field">
             <label for="girvi-customer-search">Find customer by name, mobile or address</label>
@@ -180,8 +184,8 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
 
       <section class="panel customer-list">
         <div class="girvi-other-pledges" *ngIf="selected"><b>Other pledges</b><span>Close the selected details to search all customers and Girvi numbers.</span></div>
-        <div class="customer-toolbar" *ngIf="!selected"><label class="search-field">Search customer, mobile or Girvi number<input [(ngModel)]="search" name="search" (ngModelChange)="filterPledges()" placeholder="Search"></label></div>
-        <div class="table-wrap" *ngIf="visiblePledges.length; else noPledges"><table class="stack-table"><thead><tr><th>Girvi #</th><th>Customer / mobile</th><th>Jewellery received</th><th>Principal balance</th><th>Interest / month</th><th>Due date</th><th>Outstanding</th><th>Status</th><th>Action</th></tr></thead>
+        <div class="customer-toolbar" *ngIf="!selected"><label class="search-field"><span>Find a pledge</span><input [(ngModel)]="search" name="search" (ngModelChange)="filterPledges()" placeholder="Name, phone or girvi number"></label></div>
+        <div class="table-wrap" *ngIf="visiblePledges.length; else noPledges"><table class="stack-table"><thead><tr><th>Girvi #</th><th>Customer</th><th>Jewellery received</th><th>Principal balance</th><th>Monthly interest</th><th>Due date</th><th>Outstanding</th><th>Status</th><th>Action</th></tr></thead>
           <tbody><tr *ngFor="let pledge of visiblePledges" [attr.data-pledge-id]="pledge.id"><td data-label="Girvi #"><b>#{{pledge.girvi_number}}</b></td><td data-label="Customer / mobile">{{pledge.customer_name_snapshot || customerName(pledge.customer_id)}}<small>{{pledge.customer_phone_snapshot || customerPhone(pledge.customer_id)}}</small></td><td data-label="Jewellery received">{{collateralDescription(pledge.id)}}<small>{{pledge.weight_g}} g · assessed {{inr(pledge.estimated_market_value)}}</small></td><td data-label="Principal balance">{{inr(pledge.principal_balance)}}</td><td data-label="Interest / month">{{pledge.monthly_interest_percent}}%</td><td data-label="Due date">{{repaymentDate(pledge)}}</td><td data-label="Outstanding"><b>{{inr(currentOutstanding(pledge))}}</b></td><td data-label="Status"><span class="customer-status" [class.status-active]="pledge.status === 'active'">{{pledge.status | titlecase}}</span></td><td class="girvi-row-action" data-label="Action"><button class="girvi-view-btn" type="button" (click)="open(pledge)" [attr.aria-label]="'View Girvi pledge ' + pledge.girvi_number">View details</button></td></tr></tbody></table></div>
         <ng-template #noPledges><div class="empty-state"><b>{{selected ? 'Selected pledge details are open above' : 'No Girvi records'}}</b><p>{{selected ? 'Close details to see it in the pledge list.' : 'New pledges will appear here.'}}</p></div></ng-template>
       </section>
