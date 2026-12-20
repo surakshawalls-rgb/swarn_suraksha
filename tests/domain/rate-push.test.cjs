@@ -52,7 +52,8 @@ test('formatInr uses Indian digit grouping', () => {
 test('first alert invites the reader to view prices and has string-only data', () => {
   const alert = alertLib.buildRateAlert({ gold24k: 7210, gold22k: 6609.51, silver: 103 }, null, new Date('2026-12-01T03:30:00Z'));
   assert.equal(alert.title, 'Latest rates per 10 g');
-  assert.equal(alert.body, 'Gold \u20b972,100.00 \u00b7 Silver \u20b91,030.00 per 10 g');
+  assert.match(alert.body, /GOLD  ₹72,100\nSILVER  ₹1,030/);
+  assert.doesNotMatch(alert.body, /▲|▼|Unchanged/);
   for (const [k, v] of Object.entries(alert.data)) assert.equal(typeof v, 'string', k);
   assert.equal(alert.data.type, 'rate_update');
   assert.equal(alert.data.url, '/personal');
@@ -74,18 +75,27 @@ test('market previews describe real movement with prices and no purity labels', 
     const now = { gold24k: 7000 + gold, gold22k: 6500 + gold, silver: 100 + silver };
     const alert = alertLib.buildRateAlert(now, before, new Date());
     assert.match(alert.title, expected);
-    assert.match(alert.body, /Gold .*Silver .*per 10 g/);
+    assert.match(alert.body, /GOLD .*\nSILVER .*\nPer 10 g/);
+    assert.doesNotMatch(alert.title, /BREAKING/);
     assert.doesNotMatch(alert.title + alert.body, /\d+K\b|karat/i);
     assert.equal(fcm.buildFcmMessage('tok', alert).message.data.url, alert.data.url);
   }
+});
+
+test('breaking headline and price rows use changes per ten grams', () => {
+  const alert = alertLib.buildRateAlert({ gold24k: 13097, gold22k: 12000, silver: 169.9 },
+    { gold24k: 12972, gold22k: 11900, silver: 168.7 }, new Date());
+  assert.equal(alert.title, '🔴 BREAKING | Gold surges, silver follows');
+  assert.equal(alert.body, 'Gold gains ₹1,250 since the last update.\nGOLD  ₹1,30,970  ▲ ₹1,250\nSILVER  ₹1,699  ▲ ₹12\nPer 10 g · GST included');
+  assert.equal(alert.data.hasPrevious, '1');
 });
 
 test('later alerts hint at mixed movement without purity labels', () => {
   const before = { gold24k: 7165, gold22k: 6609.51, silver: 103.5 };
   const now = { gold24k: 7210, gold22k: 6609.51, silver: 103 };
   const alert = alertLib.buildRateAlert(now, before, new Date());
-  assert.equal(alert.title, 'Gold rates have shifted');
-  assert.equal(alert.body, 'Gold \u20b972,100.00 \u00b7 Silver \u20b91,030.00 per 10 g');
+  assert.equal(alert.title, 'Market update | Gold rates have shifted');
+  assert.match(alert.body, /GOLD  ₹72,100  ▲ ₹450\nSILVER  ₹1,030  ▼ ₹5/);
   assert.deepEqual([alert.data.d24, alert.data.d22, alert.data.dsi, alert.data.dsi10], ['45.00', '', '-0.50', '-5.00']);
 });
 

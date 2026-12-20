@@ -21,8 +21,7 @@
       </div>
       <button type="button" title="Refresh rates" aria-label="Refresh market rates" (click)="fetchGoldRates(true)" [disabled]="fetching || !canRefresh">
         <svg class="refresh-icon" [class.spinning]="fetching" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M5.5 9A7 7 0 0 1 17 5l3 2M4 17l3 2a7 7 0 0 0 11.5-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 11a8 8 0 1 0-2 6.3M20 4v7h-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
     </div>
@@ -51,20 +50,15 @@
     @for (item of metalRates; track item.label) {
       <article class="metal-card" [class.silver]="item.silver">
         <h2>
-          <span aria-hidden="true">{{ item.silver ? 'Ag' : 'Au' }}</span>
-          {{ item.label }}
+          {{ item.primary && !showOtherGoldRates ? 'Gold' : item.label }}
           <small *ngIf="item.calculated">Calculated</small>
         </h2>
-        <div class="main-price">
+        <div class="main-price" [attr.aria-label]="item.label + ' per 10 grams'">
           <strong>&#8377;{{ formatRate(item.perGram * 10) }}</strong>
           <span>per 10 grams</span>
         </div>
         <dl>
           <div><dt>1 gram</dt><dd>&#8377;{{ formatRate(item.perGram) }}</dd></div>
-          <div>
-            <dt>1 bhar ({{ silverBharGrams }} g)</dt>
-            <dd>&#8377;{{ formatRate(item.perGram * silverBharGrams) }}</dd>
-          </div>
           <div *ngIf="item.silver">
             <dt>1 kilogram</dt><dd>&#8377;{{ formatRate(item.perGram * 1000) }}</dd>
           </div>

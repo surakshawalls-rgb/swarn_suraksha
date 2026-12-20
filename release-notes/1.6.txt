@@ -1,0 +1,6 @@
+<en-IN>
+• See gold and silver prices per 10 g and how much each changed in your rate alerts.
+• Open the calculator from the home page and see the unit for making charges.
+• View 30 days of price history by default, with the current date and time in IST.
+• Switch themes and languages more easily, and see more of your bills, Khata and Girvi records on smaller screens.
+</en-IN>

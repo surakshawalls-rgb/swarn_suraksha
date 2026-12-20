@@ -11,7 +11,7 @@ export class RatesComponent implements OnInit,OnDestroy {
  @Input() embedded=false; @Input() personal=false;
  workspace:{id:string}|null=null; fetching=false; errorMessage=''; showOtherGoldRates=false;
  snapshot:MarketSnapshot|null=null; private sub?:Subscription; private request=0;
- readonly silverBharGrams=11.6638;
+
  constructor(private workspaceService:WorkspaceService,private cdr:ChangeDetectorRef,private market:MarketRateService,public push:RatePushService){}
  get rates(){return this.snapshot?(this.showOtherGoldRates?['24K','22K','20K','18K','14K']:['24K']).map(purity=>({purity,rate:(this.snapshot!.gold[purity].displayPricePerGram ?? this.snapshot!.gold[purity].finalPricePerGram ?? Math.round(this.snapshot!.gold[purity].basePricePerGram * 103) / 100)})):[];}
  get metalRates() {

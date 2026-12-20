@@ -9,7 +9,12 @@ const blank = () => ({qr:'', upi:'', beneficiary:'', bank:'', account_no:'', ifs
 @Component({
  selector:'app-payment-profile', standalone:true, imports:[CommonModule,FormsModule],
  template:`
- <button class="launch" (click)="open()">Payment QR</button>
+ <button type="button" class="launch" title="Payment QR" aria-label="Payment QR" (click)="open()">
+   <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd" d="M2 2h8v8H2zm2 2v4h4V4zm10-2h8v8h-8zm2 2v4h4V4zM2 14h8v8H2zm2 2v4h4v-4z"/>
+    <path d="M5 5h2v2H5zm12 0h2v2h-2zM5 17h2v2H5zm8-5h3v4h-3zm5 0h4v2h-4zm-1 4h3v3h-3zm-5 2h3v4h-3zm5 2h5v2h-5zm4-4h1v2h-1z"/>
+   </svg>
+ </button>
  <dialog #panel aria-labelledby="paymentTitle" (close)="reset()" data-no-translate>
    <header><div><small>Receive payment</small><h2 id="paymentTitle">{{shop.name | titlecase}}</h2></div>
      <button type="button" aria-label="Close payment details" (click)="panel.close()">×</button></header>
@@ -48,6 +53,7 @@ const blank = () => ({qr:'', upi:'', beneficiary:'', bank:'', account_no:'', ifs
  </dialog>`,
  styles:[`
  button,summary{cursor:pointer;min-height:44px;padding:10px 14px;font:600 14px 'DM Sans',sans-serif;color:#704506;background:#fff8e8;border:1px solid #dec18b;border-radius:11px}
+ .launch{width:44px;display:grid;place-items:center;padding:0}.launch svg{width:21px;height:21px}
  .launch,.primary{background:#805310;color:white;border-color:#805310}
  dialog{box-sizing:border-box;width:min(420px,94vw);max-height:88dvh;overflow:auto;border:1px solid #eadaba;background:#fffefa;color:#30271b;border-radius:20px;text-align:center;padding:20px;margin:auto;overflow-wrap:anywhere}
  dialog::backdrop{background:#20170799}

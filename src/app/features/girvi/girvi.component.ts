@@ -206,7 +206,7 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
     </div>
   `,
   styles: [`
-    .girvi-payment { margin: 20px 0; padding: 18px; border: 1px solid #e6ebe6; border-radius: 10px; background: #fbfcfa; }
+    .girvi-payment { margin: 10px 0; padding: 10px; border: 1px solid #e6ebe6; border-radius: 10px; background: #fbfcfa; }
     .girvi-payment h3 { margin: 0 0 4px; color: #2e4034; font: 700 14px 'Playfair Display'; }
     .girvi-payment p { color: #78867c; font-size: 11px; line-height: 1.55; }
     .girvi-payment .girvi-payment-intro { margin: 0 0 13px; }
@@ -222,7 +222,7 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
     .girvi-collateral-head { grid-column: 1 / -1; margin-top: 8px; }
     .girvi-collateral-head h3 { margin: 0 0 4px; color: #34443a; font-size: 14px; }
     .girvi-collateral-head p { margin: 0; color: #78867c; font-size: 11px; }
-    .girvi-item { grid-column: 1 / -1; display: grid; gap: 12px; padding: 14px; border: 1px solid #e6ebe6; border-radius: 9px; background: #fcfdfb; }
+    .girvi-item { grid-column: 1 / -1; display: grid; gap: 8px; padding: 9px; border: 1px solid #e6ebe6; border-radius: 9px; background: #fcfdfb; }
     .girvi-item .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     .girvi-item-head { color: #35473b; font-size: 12px; }
     .girvi-item-value { align-self: end; padding: 10px 0; color: #6b796e; font-size: 11px; }
@@ -231,7 +231,7 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
     .girvi-total { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 8px; background: #f5f2e9; color: #58675d; font-size: 12px; }
     .girvi-details-head { align-items: center; }
     .girvi-details-head h2, .girvi-document-actions h3, .girvi-section-title h3 { margin: 0; }
-    .girvi-detail-panel { padding: 22px 24px; border-color: #e4e9e3; box-shadow: 0 5px 18px #25372a0a; }
+    .girvi-detail-panel { padding: 12px; border-color: #e4e9e3; box-shadow: 0 5px 18px #25372a0a; }
     .girvi-details-head { padding-bottom: 15px; border-bottom: 1px solid #edf0ec; }
     .girvi-details-head h2 { color: #23352a; font-size: 20px; }
     .girvi-details-head h2 span { color: #849087; font: 500 15px 'DM Sans'; }

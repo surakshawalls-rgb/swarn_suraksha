@@ -11,7 +11,7 @@ import { CalculatorPanel } from './panel';
   selector: 'ss-calculator',
   standalone: true,
   imports: [CalculatorPanel],
-  template: ` @if (!home() && !access.hidden() && !access.open() && !typing()) {
+  template: ` @if (!access.hidden() && !access.open() && !typing()) {
       <button
         type="button"
         aria-label="Calculator"
@@ -98,7 +98,6 @@ export class CalculatorShell {
   user = toSignal(inject(AuthService).session$.pipe(map((s) => s?.user.id)));
   workspace = toSignal(inject(WorkspaceService).activeWorkspace$);
   path = signal(this.router.url);
-  home = computed(() => this.path().split(/[?#]/)[0] === '/');
   shop = computed(() =>
     this.user() && this.path().startsWith('/dashboard') ? this.workspace()?.id : undefined,
   );

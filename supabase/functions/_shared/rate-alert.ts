@@ -117,9 +117,26 @@ export function buildRateAlert(
   const otherGold = Math.sign(Number(d22));
   const silver = Math.sign(Number(dsi10));
   let headline = 'Latest rates per 10 g';
-  const body = 'Gold ' + formatInr(rates.gold24k * 10) + ' \u00b7 Silver ' + formatInr(silver10) + ' per 10 g';
+  const money = (amount: number) => formatInr(Math.abs(amount)).replace(/\.00$/, '');
+  const change = Number(d24) * 10;
+  const silverChange = Number(dsi10);
+  const row = (metal: string, price: number, delta: number) => {
+    const movement = delta ? (delta > 0 ? '▲ ' : '▼ ') + money(delta) : 'Unchanged';
+    return metal + '  ' + money(price) + (previous ? '  ' + movement : '');
+  };
+  const lead = change ? 'Gold' : 'Silver';
+  const delta = change || silverChange;
+  const summary = delta
+    ? lead + (delta > 0 ? ' gains ' : ' falls by ') + money(delta) + ' since the last update.'
+    : 'Gold ' + money(rates.gold24k * 10) + ' · Silver ' + money(silver10) + ' per 10 g';
+  const body = [summary, row('GOLD', rates.gold24k * 10, change),
+    row('SILVER', silver10, silverChange), 'Per 10 g · GST included'].join('\n');
   if (previous) {
-    if (gold !== otherGold) {
+    // Reserve the surge headline for a substantial rise in the displayed gold quote.
+    if (gold > 0 && otherGold > 0 && silver > 0 && previous.gold24k > 0 &&
+        Number(d24) / previous.gold24k >= 0.009) {
+      headline = '🔴 BREAKING | Gold surges, silver follows';
+    } else if (gold !== otherGold) {
       headline = 'Gold rates have shifted';
     } else if (!gold && !silver) {
       headline = 'Gold and silver hold steady';
@@ -131,6 +148,7 @@ export function buildRateAlert(
       headline = 'One metal moved, one held steady';
     }
   }
+  if (previous && !headline.startsWith('🔴')) headline = 'Market update | ' + headline;
   const title = (options.titlePrefix ?? '') + headline;
 
   return {
@@ -149,6 +167,7 @@ export function buildRateAlert(
       v: '3',
       style: options.style ?? DEFAULT_ALERT_STYLE,
       updated_ms: String(updatedAt.getTime()),
+      hasPrevious: previous ? '1' : '0',
       d24,
       d22,
       dsi,

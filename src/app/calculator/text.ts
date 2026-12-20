@@ -26,6 +26,7 @@ export const calculatorText: Record<string, [string, string]> = {
   'Old gold exchange': ['Purana sona badlein', 'पुराना सोना बदलें'],
   'Weight conversion': ['Wazan badlein', 'वज़न बदलें'],
   'Purity conversion': ['Shuddhta badlein', 'शुद्धता बदलें'],
+  'Charge type': ['Banwai ka tarika', 'बनवाई का तरीका'],
   'Making charge': ['Banwai', 'बनवाई'],
   'Wastage (%)': ['Wastage (%)', 'वेस्टेज (%)'],
   'Rate per 10 g': ['10 g ka bhav', 'प्रति 10 ग्राम भाव'],

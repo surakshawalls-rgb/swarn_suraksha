@@ -35,7 +35,7 @@ export class HomeComponent implements OnDestroy {
  loading=true;
 
  readonly ranges=['Live','24h','7d','30d'];
- range=0;
+ range=this.ranges.indexOf('30d');
  now=Date.now();
  history:Point[]=[];
  private readonly cacheKey="ss.inr.spot.v1";

@@ -12,10 +12,10 @@ import { AuthService } from '../../core/auth/auth.service';
   styles: [`
     ion-content {
       --background: var(--sw-gold-canvas);
-      --padding-top: calc(var(--ion-safe-area-top, 0px) + 12px);
-      --padding-bottom: calc(var(--ion-safe-area-bottom, 0px) + 24px);
+      --padding-top: calc(var(--ion-safe-area-top, 0px) + 8px);
+      --padding-bottom: calc(var(--ion-safe-area-bottom, 0px) + 12px);
     }
-    app-rates { width: min(860px, calc(100% - 32px)); margin: auto; }
+    app-rates { width: min(860px, calc(100% - 16px)); margin: auto; }
     a {
       background: var(--sw-gold-action);
       color: white;

@@ -61,6 +61,7 @@ final class RateNotificationRenderer {
         /** Silver per 10 grams. 0 = work it out from the per-gram price. */
         double silver10;
         /** Change since the previous alert, in rupees. 0 = unchanged or unknown (nothing is drawn). */
+        boolean hasPrevious;
         double d24;
         double d22;
         double dsi;
@@ -93,6 +94,7 @@ final class RateNotificationRenderer {
             a.gold22k = num(data.get("gold22k"));
             a.silver = num(data.get("silver"));
             a.silver10 = num(data.get("silver10"));
+            a.hasPrevious = "1".equals(data.get("hasPrevious"));
             a.d24 = num(data.get("d24"));
             a.d22 = num(data.get("d22"));
             a.dsi = num(data.get("dsi"));
@@ -150,7 +152,6 @@ final class RateNotificationRenderer {
 
             String[] lines = alert.body.split("\n");
             String firstLine = lines.length > 0 ? lines[0] : alert.body;
-            String secondLine = lines.length > 1 ? lines[1] : "";
 
             Intent open = new Intent(context, MainActivity.class);
             open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -179,7 +180,7 @@ final class RateNotificationRenderer {
                     .setSound(chime)
                     .setVibrate(MainActivity.RATE_VIBRATION)
                     .setLights(GOLD, 600, 1200)
-                    .addAction(new NotificationCompat.Action.Builder(R.drawable.ic_stat_rate, "View rates", button).build());
+                    .addAction(new NotificationCompat.Action.Builder(R.drawable.ic_stat_rate, "Explore latest rates →", button).build());
 
             try {
                 builder.setLargeIcon(drawCoin(192));
@@ -194,7 +195,7 @@ final class RateNotificationRenderer {
                         .bigPicture(card)
                         .bigLargeIcon((Bitmap) null)
                         .setBigContentTitle(alert.title)
-                        .setSummaryText("Prices per 10 g · GST included"));
+                        .setSummaryText(lines.length > 1 ? firstLine : "Prices per 10 g · GST included"));
                 richCard = true;
             } catch (Throwable ignored) {
                 // e.g. out of memory: fall back to plain expandable text below
@@ -239,7 +240,7 @@ final class RateNotificationRenderer {
             }
             out.append(',').append(intPart.substring(len - 3));
         }
-        return "\u20B9" + out + fraction;
+        return "\u20B9" + out + (fraction.equals(".00") ? "" : fraction);
     }
 
     // ------------------------------------------------------------------------------------------------
@@ -336,7 +337,7 @@ final class RateNotificationRenderer {
     // ------------------------------------------------------------------------------------------------
 
     private static final int W = 960;
-    private static final int H = 252;
+    private static final int H = 304;
     private static final float PAD = 44f;
 
     private static Bitmap drawCard(Alert a) {
@@ -380,10 +381,10 @@ final class RateNotificationRenderer {
         // Header: brand on the left, update time on the right.
         paint.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
         paint.setTextSize(27f);
-        paint.setLetterSpacing(0.22f);
+        paint.setLetterSpacing(0.08f);
         paint.setColor(p.brand);
         paint.setTextAlign(Paint.Align.LEFT);
-        String brand = "SWARNA SURAKSHA";
+        String brand = "PER 10 G · GST INCLUDED";
         c.drawText(brand, PAD, 74f, paint);
         float brandEnd = PAD + paint.measureText(brand);
         paint.setLetterSpacing(0f);
@@ -412,21 +413,28 @@ final class RateNotificationRenderer {
         c.drawRect(PAD, 98f, W - PAD, 100f, paint);
         paint.setShader(null);
 
-        for (int i=0; i<2; i++) {
+        for (int i = 0; i < 2; i++) {
             boolean gold = i == 0;
-            float x = gold ? PAD : W / 2f + 16f;
-            drawBar(c, paint, p, x, 150f, 92f, 52f, gold);
+            float y = gold ? 166f : 254f;
+            drawBar(c, paint, p, PAD, y - 38f, 80f, 44f, gold);
             paint.setTextAlign(Paint.Align.LEFT);
-            paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            paint.setTextSize(26f);
-            paint.setColor(p.muted);
-            c.drawText(gold ? "Gold · 10 g" : "Silver · 10 g", x+110f, 151f, paint);
             paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            paint.setTextSize(33f);
             paint.setColor(p.label);
-            String value = inr(gold ? a.gold24k * 10 : a.silverPer10());
-            paint.setTextSize(49f);
-            paint.setTextSize(49f * Math.min(1f, 310f / paint.measureText(value)));
-            c.drawText(value, x+110f, 208f, paint);
+            c.drawText(gold ? "GOLD" : "SILVER", PAD + 100f, y, paint);
+            paint.setTextAlign(Paint.Align.RIGHT);
+            String price = inr(gold ? a.gold24k * 10 : a.silverPer10());
+            paint.setTextSize(47f);
+            paint.setTextSize(47f * Math.min(1f, 330f / paint.measureText(price)));
+            c.drawText(price, 610f, y, paint);
+            double delta = gold ? a.d24 * 10 : a.silverChangePer10();
+            if (a.hasPrevious || delta != 0) {
+                String movement = delta == 0 ? "Unchanged" : (delta > 0 ? "▲ " : "▼ ") + inr(delta);
+                paint.setColor(delta == 0 ? p.muted : delta > 0 ? p.up : p.down);
+                paint.setTextSize(36f);
+                paint.setTextSize(36f * Math.min(1f, 260f / paint.measureText(movement)));
+                c.drawText(movement, W - PAD, y, paint);
+            }
         }
         return bitmap;
     }

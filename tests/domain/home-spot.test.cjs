@@ -2,6 +2,11 @@
 const ts=require('typescript'),fs=require('fs');
 const source=fs.readFileSync('src/app/features/home/home.component.ts','utf8').split('export class HomeComponent')[1];
 const js=ts.transpile('class HomeComponent'+source,{target:ts.ScriptTarget.ES2022});
+test('spot charts start with 30 days selected',()=>{
+ const Home=Function(js+';return HomeComponent')();
+ const page=new Home();
+ assert.equal(page.ranges[page.range],'30d');
+});
 test('direct INR quotes, reload cache, hourly history and provider cooldown',async()=>{
  let now=1800000000000,requests=0,limited=false;
  const store=new Map();

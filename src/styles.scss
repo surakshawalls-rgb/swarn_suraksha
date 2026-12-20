@@ -86,7 +86,7 @@ ss-stock-register .topbar, ss-supplier-directory .topbar {position:relative;top:
 
 /* Shared workspace pages. Keep record controls separate from form and print actions. */
 .app-main {
-  --work-gutter: clamp(16px, 3vw, 40px);
+  --work-gutter: clamp(6px, 1vw, 16px);
   --work-line: #e5ddcc;
   --work-paper: #fff;
   --work-soft: #faf8f2;
@@ -101,7 +101,9 @@ html[data-ss-theme='dark'] .app-main {
   --work-link: #efd18b;
 }
 @media screen {
-  .app-main .content.register-view {
+  .app-main .content.customers-page {
+    padding-block: 10px 16px;
+    > .panel { padding: clamp(8px, 1vw, 14px); }
     box-sizing: border-box;
     width: 100%;
     max-width: 1360px;
@@ -110,15 +112,15 @@ html[data-ss-theme='dark'] .app-main {
     padding-inline: var(--work-gutter) !important;
   }
   .app-main .content.register-view {
-    padding-top: 24px;
+    row-gap: 8px;
     grid-template-columns: minmax(0, 1fr);
     .workspace-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px 20px;
-      margin: 0 0 22px;
+      gap: 8px 12px;
+      margin: 0 0 8px;
       > div:first-child { min-width: 0; flex: 1 1 280px; }
       h1 { margin: 6px 0; font: 700 clamp(26px, 2.4vw, 34px)/1.2 'Playfair Display', Georgia, serif; }
       p { font-size: 14px; line-height: 1.5; color: var(--work-secondary); margin: 0; }
@@ -154,18 +156,27 @@ html[data-ss-theme='dark'] .app-main {
       button span { font-size: 18px; line-height: 1; }
     }
     > .panel {
-      padding: clamp(16px, 2vw, 24px);
       border: 1px solid var(--work-line);
       border-radius: 16px;
       box-shadow: 0 4px 16px #4e39100a;
       min-width: 0;
     }
     :is(.panel-head, .customer-list-heading, .stock-section-heading) {
-      margin-bottom: 16px;
+      margin-bottom: 9px;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       h2 { margin: 0; font: 700 21px/1.3 'Playfair Display', Georgia, serif; }
+    }
+    .statement-panel {
+      gap: 10px;
+      .statement-heading { gap: 8px; }
+      .statement-filter { gap: 8px; padding: 8px; }
+      .statement-summary {
+        gap: 7px;
+        article { gap: 4px; padding: 9px; overflow-wrap: anywhere; }
+        @media (max-width: 760px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
     }
     .customer-list .customer-toolbar {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -174,7 +185,7 @@ html[data-ss-theme='dark'] .app-main {
       border: none;
       background: transparent;
       gap: 12px 20px;
-      margin: 0 0 18px;
+      margin: 0 0 10px;
       &:not(:has(.archived-toggle)) { grid-template-columns: minmax(0, 1fr); }
       .search-field { min-width: 0; width: 100%; }
       .search-field > span { color: var(--work-secondary); font-size: 13px; letter-spacing: normal; text-transform: none; }
@@ -211,9 +222,9 @@ html[data-ss-theme='dark'] .app-main {
 }
 @media screen and (max-width: 760px) {
   .app-main .content.register-view {
-    padding-top: 16px;
+    padding-top: 8px;
     .workspace-heading {
-      gap: 12px; margin-bottom: 16px;
+      gap: 6px; margin-bottom: 7px;
       > div:first-child { flex: 1 1 130px; }
       h1 { font-size: 24px; margin: 0; }
       .workspace-home, p { display: none; }
@@ -222,8 +233,7 @@ html[data-ss-theme='dark'] .app-main {
     .workspace-heading > div:first-child { overflow-wrap: anywhere; }
     .workspace-actions button { padding: 10px 12px; font-size: 13px; }
     .workspace-actions button.primary-btn { min-width: 0; }
-    > .panel { padding: 14px; }
-    .customer-list .customer-toolbar { grid-template-columns: minmax(0,1fr); gap: 4px; margin-bottom: 12px; }
+    .customer-list .customer-toolbar { grid-template-columns: minmax(0,1fr); gap: 4px; margin-bottom: 7px; }
     .customer-list .archived-toggle { justify-self: start; }
     .table-wrap :is(.row-actions,.bill-actions) > button, .panel-head button.text-btn, .list-footer button { min-height: 44px; }
     .supplier-directory td { overflow-wrap: anywhere; }

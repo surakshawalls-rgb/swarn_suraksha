@@ -151,7 +151,7 @@
       >
       } @if(options[tool]){
       <label
-        >{{tool==='Metal value'?'Making charge':tool==='GST'?'Tax treatment':'Interest type'}}
+        >{{tool==='Metal value'?'Charge type':tool==='GST'?'Tax treatment':'Interest type'}}
         <select [(ngModel)]="option">
           @for(o of options[tool];track o){
           <option [value]="o">{{o}}</option>
@@ -184,7 +184,7 @@
       <label>End date<input type="date" [(ngModel)]="end" /></label>
       } @for(field of fields[tool];track field){
       <label
-        >{{field}}<input
+        ><span>{{field}}</span>@if(field==='Making charge'){ {{option==='Percentage'?' (%)':' (₹/g)'}} }<input
           inputmode="decimal"
           autocomplete="off"
           [(ngModel)]="values[field]"

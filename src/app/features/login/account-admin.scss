@@ -20,7 +20,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 28px 20px;
+  padding: 14px clamp(8px, 1.6vw, 18px);
   background:
     radial-gradient(ellipse at 12% 0%, #e8eee8 0%, transparent 36%),
     radial-gradient(ellipse at 100% 100%, #e9e4d7 0%, transparent 34%),
@@ -51,7 +51,7 @@
   border-radius: 16px;
   box-shadow: 0 2px 5px #162d2105;
 }
-.acc-user .acc-head { padding: 16px 18px; margin-bottom: 18px; gap: 10px; }
+.acc-user .acc-head { padding: 12px 14px; margin-bottom: 12px; gap: 10px; }
 .acc-user .acc-head h1 { color: #56350b; font-size: 21px; margin: 2px 0; }
 
 .acc-user .acc-head .acc-email { font-size: 13px; color: #53665e; }
@@ -115,7 +115,7 @@ summary::marker { color: #956719; }
 .acc-user .registration .fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); }
 .registration .extras { border-block: 1px solid #e5ebe6; margin-bottom: 16px; }
 @media (max-width: 540px) {
-  .acc-user .acc-head { gap: 4px; padding: 14px 14px 2px; margin-bottom: 14px; }
+  .acc-user .acc-head { gap: 4px; padding: 10px 10px 2px; margin-bottom: 8px; }
   .acc-user .security-toggle { width: 100%; margin: 6px 0 12px; }
   .acc-user .security-panel { padding-bottom: 12px; }
   .acc-user .security-toggle::after { margin-left: auto; }

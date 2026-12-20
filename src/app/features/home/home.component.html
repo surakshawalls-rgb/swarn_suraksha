@@ -16,22 +16,30 @@
  }
  <section class="hero">
    <div>
-     <small>SWARNASURAKSHA</small>
+     <time class="today" [attr.datetime]="now | date:'yyyy-MM-ddTHH:mm:ssZZZZZ':'+0530'">
+       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+         <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/>
+       </svg>{{now | date:'EEE, d MMM yyyy':'+0530'}}</span>
+       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+         <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+       </svg>{{now | date:'h:mm a':'+0530'}} IST</span>
+     </time>
      <h1>Discover rates.<br><em>Manage your shop.</em></h1>
      <p>Gold &amp; silver prices, billing, Khata, Girvi and stock in one place.</p>
      <div class="actions">
-       <button class="launch-calc" type="button" (click)="calculator.show()">
+       <a [routerLink]="business?'/dashboard':auth.user?'/account':'/personal'">{{business?'Workspace':'Today’s rates'}}</a>
+       <button type="button" (click)="chart.focus(); chart.scrollIntoView()">Price chart</button>
+       @if(!auth.user){<a class="mobile-signup" routerLink="/create-account">Sign up</a>}
+       <button class="launch-calc" aria-label="Open calculator" title="Open calculator" aria-haspopup="dialog" type="button" (click)="calculator.show()">
         <svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
          <rect x="2" y="1" width="14" height="18" rx="2"/><path d="M5 5h8M5 9h2m1 0h2m1 0h2M5 12h2m1 0h2m1 0h2M5 15h2m1 0h5"/>
-        </svg>Calculator
+        </svg>
        </button>
-       <a class="gold" [routerLink]="business?'/dashboard':auth.user?'/account':'/personal'">{{business?'Open workspace':'View shop rates'}} →</a>
-       @if(!auth.user){<a routerLink="/create-account">Create account</a>}
      </div>
    </div>
    <img src="/collection.svg" alt="Gold and silver coins and bars, a gold ring and a cut diamond">
  </section>
- <section class="spot">
+ <section #chart class="spot" tabindex="-1" aria-label="International spot prices">
 
    <header>
     <h2>International spot prices</h2>

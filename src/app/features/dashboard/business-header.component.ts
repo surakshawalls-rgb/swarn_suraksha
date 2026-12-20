@@ -21,10 +21,11 @@ import { PaymentProfileComponent } from './payment-profile.component';
           </div>
           <app-payment-profile [shop]="shop" />
           @if (shop.ownerDetails?.length) {
-            <button type="button" class="profile-button" aria-controls="owner-profile"
+            <button type="button" class="profile-button" aria-controls="owner-profile" aria-label="Business profile" title="Business profile"
                     [attr.aria-expanded]="profileOpen" (click)="profileOpen = !profileOpen">
-              {{profileOpen ? 'Hide profile' : 'View profile'}}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>
+              </svg>
             </button>
           }
         </header>
@@ -49,39 +50,34 @@ import { PaymentProfileComponent } from './payment-profile.component';
   styles: [`
     :host {
       display: block; max-width: 1360px; margin: 0 auto; box-sizing: border-box;
-      padding: 22px var(--work-gutter, 16px) 0;
+      padding: 8px var(--work-gutter, 16px) 0;
     }
-    @media (max-width: 760px) { :host { padding-top: 14px; } }
+    @media (max-width: 760px) { :host { padding-top: 6px; } }
     @media print { :host { display: none; } }
     .shop-header {
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       display: flex; align-items: center; gap: 12px; margin-bottom: 0;
-      padding: 16px 20px; border: 1px solid #dec79a; border-radius: 16px;
+      padding: 10px 12px; border: 1px solid #dec79a; border-radius: 16px;
       background: linear-gradient(110deg, #fff7e2, #fffefa 72%); color: #3a290e;
     }
-    .shop-identity { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 210px; }
+    .shop-identity { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 0; }
     .shop-identity > div { min-width: 0; }
     .shop-mark { flex: none; width: 46px; height: 46px; padding: 10px; border-radius: 12px; background: #f6e2ae; color: #774d0b; }
     .shop-identity small { display: block; color: #795412; font: 700 11px/1.4 'DM Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
     .shop-header .shop-name { margin: 3px 0 0; font: 700 clamp(22px, 2.4vw, 28px)/1.18 Georgia, serif; overflow-wrap: anywhere; }
-    .profile-button[aria-expanded=true] svg { transform: rotate(180deg); }
+    .profile-button svg { width:21px;height:21px; }
     .profile-button:focus-visible { outline: 2px solid #aa781e; outline-offset: 3px; }
     :host-context(html[data-ss-theme='dark']) .shop-header { background: #2c281f; color: #fff4d3; border-color: #715c34; }
     :host-context(html[data-ss-theme='dark']) .shop-identity small { color: #ead094; }
-    @media (max-width: 540px) {
-      .shop-header { padding: 12px; gap: 8px; }
-      .shop-identity { gap: 9px; }
-      .shop-mark { width: 36px; height: 36px; padding: 7px; border-radius: 9px; }
+    @media (max-width: 700px) {
+      .shop-header { padding: 7px 9px; gap: 6px; border-radius: 13px; }
+      .shop-identity { gap: 8px; }
+      .shop-mark { width: 32px; height: 32px; padding: 6px; border-radius: 9px; }
       .shop-identity small { font-size: 9px; letter-spacing: .05em; }
-      .shop-header .shop-name { font-size: 19px; }
-      .shop-header .profile-button { padding: 0 8px; font-size: 13px; gap: 4px; }
+      .shop-header .shop-name { font-size: 18px; margin: 1px 0 0; }
     }
-    @media (max-width: 365px) {
-      .shop-header { flex-wrap: wrap; }
-      .shop-identity { flex-basis: 100%; }
-      .shop-header .profile-button { width: 100%; justify-content: center; }
-    }
-    .profile-button { display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 44px; background: #fff8e6; border: 1px solid #ddc18b; color: #694309; font-size: 14px; font-weight: 600; border-radius: 12px; cursor: pointer; }
+    @media (max-width: 380px) { .shop-mark { display:none; } }
+    .profile-button { display: grid; place-items:center; flex:0 0 44px; padding: 0; min-height: 44px; background: #fff8e6; border: 1px solid #ddc18b; color: #694309; font-size: 14px; font-weight: 600; border-radius: 12px; cursor: pointer; }
     .profile-button[aria-expanded=true] { background: var(--sw-gold-action); color: white; }
     #owner-profile:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 20px; margin-top: 12px; padding: 18px; border: 1px solid #dcbc795e; border-radius: 16px; background: #dcbc790e; }
     #owner-profile h2 { margin: 0 0 12px; font-size: 16px; }

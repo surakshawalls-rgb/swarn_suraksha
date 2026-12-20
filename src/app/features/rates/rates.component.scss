@@ -152,7 +152,7 @@
 .rate-tools {
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 .quote-status {
   color: #543a13;
@@ -164,10 +164,10 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  background: #fff;
+  background: #fff5da;
   color: #80510a;
-  border: 1px solid #dfc58f;
-  border-radius: 10px;
+  border: 1px solid #efd49a;
+  border-radius: 50%;
   cursor: pointer;
 }
 .quote-status svg { width: 21px; height: 21px; }
@@ -187,7 +187,7 @@
   border: 1px solid var(--badge);
   color: #462f0c;
   border-radius: 16px;
-  padding: 14px 18px;
+  padding: 10px 12px;
   box-shadow: 0 3px 10px #22352b08;
 }
 .metal-card.silver {
@@ -204,13 +204,7 @@
   gap: 6px 10px;
 }
 .metal-card h2 { margin: 0; font-size: 17px; font-weight: 700; }
-.metal-card h2 span {
-  background: var(--badge);
-  color: var(--metal);
-  padding: 8px;
-  border-radius: 9px;
-  font: bold 17px Georgia, serif;
-}
+
 .metal-card h2 small { margin-left: auto; font-size: 12px; color: var(--metal); }
 .main-price { margin: 10px 0; align-items: baseline; font-size: 13px; color: #52605b; }
 .main-price strong {
@@ -246,7 +240,22 @@
   .metal-card.silver { --tint: #262f3a; --badge: #43556a; --metal: #dceafa; --price-ink: #f2f7ff; }
   .metal-card dt, .main-price, .purity-toggle { color: var(--metal); }
 }
-@media (max-width: 400px) {
-  .rate-tools h2 { font-size: 17px; }
-  .metal-card { padding: 12px 14px; }
+@media (max-width: 700px) {
+  .rate-tools { gap:4px; margin-bottom:8px; }
+  .rate-tools h2 { font-size:clamp(16px,4.7vw,19px); }
+  .quote-status { font-size:11px;gap:6px; }
+  .quote-status small { margin:0; }
+  .metal-grid { gap:8px; }
+  .metal-card { padding:8px 9px; border-radius:12px; }
+  .metal-card h2 { font-size:16px; }
+  .main-price { margin:3px 0 6px; gap:3px 7px; font-size:12px; }
+  .main-price strong { font-size:clamp(22px,6vw,26px); }
+  .metal-card dl { padding:0; }
+  .metal-card dl div { margin-top:5px; }
+  .purity-toggle { margin:1px 0 -6px;min-height:39px; }
+  .metal-card:not(:has(h2 small)) {
+    display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;
+  }
+  .metal-card:not(:has(h2 small)) .main-price { justify-content:flex-end; }
+  .metal-card dl,.purity-toggle {grid-column:1/-1}
 }

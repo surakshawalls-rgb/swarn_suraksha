@@ -18,7 +18,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       <section class="home-section" aria-labelledby="home-actions-title">
         <div class="home-section-head">
           <h2 id="home-actions-title" class="home-section-title">Quick actions</h2>
-          <button class="text-btn" type="button" (click)="calculator.show()">Calculator</button>
+          @if (calculator.hidden()) { <button class="text-btn" type="button" (click)="calculator.show()">Calculator</button> }
         </div>
         <div class="home-action-grid">
           <a routerLink="/dashboard/sales" class="home-action">
@@ -110,8 +110,8 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     </section>
   `,
   styles: [`
-    .content.home-content { max-width: 1360px; padding: 18px var(--work-gutter) 28px; }
-    .home-section { margin-top: 24px; }
+    .content.home-content { max-width: 1360px; padding: 8px var(--work-gutter) 12px; }
+    .home-section { margin-top: 16px; }
     .home-section-head { display: flex; align-items: center; justify-content: space-between; }
     .home-section-title { margin: 0 0 16px; font: 700 22px 'Playfair Display', serif; color: #17241d; }
     .home-section-head .home-section-title { margin-bottom: 16px; }
@@ -141,7 +141,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
 
     /* Recent activity */
     .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .activity-card { padding: 22px 24px; border-radius: 20px; border: 1px solid #e1e5dc; background: linear-gradient(180deg, #fff, #fafbf7); box-shadow: inset 0 1px 0 #fff, 0 16px 26px -14px rgba(18,33,26,.2); }
+    .activity-card { padding: 10px 12px; border-radius: 16px; border: 1px solid #e1e5dc; background: linear-gradient(180deg, #fff, #fafbf7); box-shadow: inset 0 1px 0 #fff, 0 16px 26px -14px rgba(18,33,26,.2); }
     .activity-card h3 { margin: 0 0 8px; font-size: 16px; color: #2c3d33; }
     .record-link { display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:8px;color:inherit;text-decoration:none; }
     .record-link::after { content:'';position:absolute;inset:0; }
@@ -166,13 +166,22 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     .activity-alert p { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: #7a5a55; }
     .activity-alert code { padding: 2px 6px; border-radius: 6px; background: #f3dfda; font-size: 12px; }
 
-    .home-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 34px; padding-top: 18px; border-top: 1px solid #dfe4d9; color: #6d7b73; font-size: 13px; line-height: 1.5; }
+    .home-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 10px; border-top: 1px solid #dfe4d9; color: #6d7b73; font-size: 13px; line-height: 1.5; }
 
     @media (max-width: 700px) {
-      .content.home-content { padding-top: 12px; }
-      .home-section { margin-top: 28px; }
-      .home-action-grid, .activity-grid { grid-template-columns: 1fr; gap: 14px; }
-      .home-action { padding: 12px; }
+      .content.home-content { padding-top: 8px; padding-bottom:14px; }
+      .home-section { margin-top: 12px; }
+      .home-section-head { gap:6px;margin-bottom:6px; }
+      .home-section-head .home-section-title { font-size:18px;margin:0; }
+      .home-action-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+      .activity-grid { grid-template-columns:1fr;gap:8px; }
+      .activity-card { padding:8px;border-radius:12px; }
+      .activity-row { padding:7px 0 10px; }
+      .home-action { padding:9px 8px;gap:7px; }
+      .home-action .home-action-icon { flex-basis:30px;width:30px;height:30px;border-radius:9px; }
+      .home-action-icon svg {width:17px;height:17px}
+      .home-action-copy b {font-size:14px;overflow-wrap:anywhere}
+      .home-action-copy small,.home-action-arrow { display:none; }
       .home-footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {

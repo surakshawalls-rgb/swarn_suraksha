@@ -220,11 +220,19 @@ export class AuthService implements OnDestroy {
     this.sessionState.next(null);
   }
 
+  signingOut = false;
+
   async signOut(): Promise<void> {
-    const { error } = await this.requireClient().auth.signOut();
-    if (error) throw error;
-    this.sessionState.next(null);
-    await this.router.navigateByUrl('/login');
+    if (this.signingOut) return;
+    this.signingOut = true;
+    try {
+      const { error } = await this.requireClient().auth.signOut();
+      if (error) throw error;
+      this.sessionState.next(null);
+      await this.router.navigateByUrl('/', { replaceUrl: true });
+    } finally {
+      this.signingOut = false;
+    }
   }
 
   cancelOAuthAttempt(): void { this.oauthInProgress = false; }
