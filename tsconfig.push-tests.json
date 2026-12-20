@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.domain-tests.json",
+  "compilerOptions": {
+    "rootDir": "supabase/functions/_shared",
+    "outDir": ".test-build-push",
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["supabase/functions/_shared/rate-push.ts"]
+}

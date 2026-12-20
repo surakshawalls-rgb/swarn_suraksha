@@ -5,9 +5,11 @@
  */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
+type PaymentProfile = { business_id:string; qr:string; upi:string; beneficiary:string; bank:string; account_no:string; ifsc:string };
 export interface Database {
   public: {
     Tables: {
+      ss_payment_profiles: { Row:PaymentProfile; Insert:PaymentProfile; Update:Partial<PaymentProfile>; Relationships:[] };
       ss_business_applications: {
         Row: { id: string; business_name: string; status: string; rejection_reason: string | null; created_at: string };
         Insert: never; Update: never; Relationships: [];

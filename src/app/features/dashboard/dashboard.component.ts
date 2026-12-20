@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { RatesComponent } from '../rates/rates.component';
+import { CalcAccess } from '../../calculator/access';
 import { InvoiceNumberPipe } from '../../core/financial/invoice-number';
 import { BusinessWorkspace, WorkspaceService } from './workspace.service';
 
@@ -15,7 +16,10 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       <app-rates [embedded]="true"></app-rates>
 
       <section class="home-section" aria-labelledby="home-actions-title">
-        <h2 id="home-actions-title" class="home-section-title">Quick actions</h2>
+        <div class="home-section-head">
+          <h2 id="home-actions-title" class="home-section-title">Quick actions</h2>
+          <button class="text-btn" type="button" (click)="calculator.show()">Calculator</button>
+        </div>
         <div class="home-action-grid">
           <a routerLink="/dashboard/sales" class="home-action">
             <span class="home-action-icon icon-gold" aria-hidden="true">
@@ -67,8 +71,14 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
           <div class="activity-card">
             <h3>Recent bills</h3>
             <div class="activity-row" *ngFor="let bill of recentBills">
-              <span><b class="inv-no inv-no-lg">{{bill.invoice_number | invoiceNo:bill.created_at}}</b><small>{{customerName(bill.customer_id)}} · {{bill.created_at | date:'d MMM y':'Asia/Kolkata'}}</small></span>
-              <strong>{{inr(bill.subtotal)}}</strong>
+              <a class="record-link" routerLink="/dashboard/sales" [queryParams]="{business:workspace?.id,record:bill.id}">
+                <b>{{bill.invoice_number | invoiceNo:bill.created_at}}</b><strong>{{inr(bill.subtotal)}}</strong><span aria-hidden="true">›</span>
+              </a>
+              <small>
+                <a *ngIf="bill.customer_id" routerLink="/dashboard/customers" [queryParams]="{business:workspace?.id,record:bill.customer_id}"
+                   [attr.aria-label]="'Open Khata for ' + customerName(bill.customer_id)">{{customerName(bill.customer_id)}} · Khata</a><span *ngIf="!bill.customer_id">Walk-in customer</span>
+                · {{bill.created_at | date:'d MMM y':'+0530'}}
+              </small>
             </div>
             <div class="empty-activity" *ngIf="!recentBills.length">
               <b>No bills yet</b>
@@ -79,8 +89,14 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
           <div class="activity-card">
             <h3>Recent pledges</h3>
             <div class="activity-row" *ngFor="let pledge of recentGirvi">
-              <span><b>Girvi #{{pledge.girvi_number}}</b><small>{{customerName(pledge.customer_id)}} · {{pledge.metal | titlecase}} · {{pledge.girvi_date | date:'d MMM y':'Asia/Kolkata'}}</small></span>
-              <strong>{{inr(pledge.principal_amount)}}</strong>
+              <a class="record-link" routerLink="/dashboard/girvi" [queryParams]="{business:workspace?.id,record:pledge.id}">
+                <b>Girvi #{{pledge.girvi_number}}</b><strong>{{inr(pledge.principal_amount)}}</strong><span aria-hidden="true">›</span>
+              </a>
+              <small>
+                <a *ngIf="pledge.customer_id" routerLink="/dashboard/customers" [queryParams]="{business:workspace?.id,record:pledge.customer_id}"
+                   [attr.aria-label]="'Open Khata for ' + customerName(pledge.customer_id)">{{customerName(pledge.customer_id)}} · Khata</a>
+                · {{pledge.metal | titlecase}} · {{pledge.girvi_date | date:'d MMM y':'+0530'}}
+              </small>
             </div>
             <div class="empty-activity" *ngIf="!recentGirvi.length">
               <b>No pledges yet</b>
@@ -127,7 +143,13 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
     .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .activity-card { padding: 22px 24px; border-radius: 20px; border: 1px solid #e1e5dc; background: linear-gradient(180deg, #fff, #fafbf7); box-shadow: inset 0 1px 0 #fff, 0 16px 26px -14px rgba(18,33,26,.2); }
     .activity-card h3 { margin: 0 0 8px; font-size: 16px; color: #2c3d33; }
-    .activity-row { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #edf0e8; font-size: 14px; }
+    .record-link { display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:8px;color:inherit;text-decoration:none; }
+    .record-link::after { content:'';position:absolute;inset:0; }
+    .record-link b {color:var(--gold-dark,#885908);overflow-wrap:anywhere}
+    .record-link span {font-size:22px;color:#af812e}
+    .activity-row small a {position:relative;color:inherit;text-decoration:underline;text-underline-offset:3px;padding-block:5px}
+    .activity-row:hover b,.record-link:focus-visible b {text-decoration:underline}
+    .activity-row { position:relative; padding: 10px 0 14px; border-top: 1px solid #edf0e8; font-size: 14px; }
     .activity-row span { min-width: 0; }
     .activity-row b, .activity-row small { display: block; }
     .activity-row small { margin-top: 4px; font-size: 13px; color: #6d7b73; }
@@ -170,7 +192,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private activityRequestId = 0;
   private subscription: Subscription | null = null;
 
-  constructor(private readonly workspaceService: WorkspaceService, private readonly cdr: ChangeDetectorRef) {}
+  constructor(private readonly workspaceService: WorkspaceService, private readonly cdr: ChangeDetectorRef, public calculator: CalcAccess) {}
 
   ngOnInit(): void {
     this.subscription = this.workspaceService.activeWorkspace$.subscribe(workspace => {

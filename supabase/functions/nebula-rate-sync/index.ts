@@ -2,7 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import {
   asObject,
-  jsonResponse,
+  jsonResponse as response,
   MarketRateError,
   normalizeNebula,
   secretsMatch,
@@ -15,51 +15,56 @@ import {
   type DbClient,
 } from '../_shared/rate-push.ts';
 
-type SyncMode = 'test' | 'scheduled';
+import { rateSchedule } from '../_shared/rate-schedule.ts';
+type SyncMode = 'test' | 'scheduled' | 'manual';
 
-// Customer push notification ("gold & silver rates updated").
-// Runs in the background after the rates are committed and can never fail the sync:
-// missing configuration or an FCM outage only produce a log line.
-function startRateAlert(
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+};
+
+function jsonResponse(value: unknown, status = 200) {
+  const result = response(value, status);
+  for (const [key, val] of Object.entries(cors)) result.headers.set(key, val);
+  return result;
+}
+
+async function isAdministrator(req: Request): Promise<boolean> {
+  const authorization = req.headers.get('Authorization');
+  if (!authorization?.startsWith('Bearer ')) return false;
+  const client = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    global: { headers: { Authorization: authorization } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: { user }, error } = await client.auth.getUser(authorization.slice(7));
+  if (error || !user) return false;
+  const access = await client.rpc('ss_get_account_access');
+  return !access.error && access.data?.user_id === user.id && access.data?.platform_admin_access === true;
+}
+
+// Await the FCM result so the admin sees failures separately from price updates.
+async function sendAlert(
   db: unknown,
   rates: Parameters<typeof notifyRatesUpdated>[1]['rows'],
   runId: number,
-): { state: 'queued' | 'not_configured'; task: Promise<void> | null } {
-  const raw = Deno.env.get('FIREBASE_SERVICE_ACCOUNT');
-
-  if (!raw) {
-    console.warn('Rate alert skipped: FIREBASE_SERVICE_ACCOUNT is not set');
-    return { state: 'not_configured', task: null };
-  }
-
-  const task = (async () => {
-    const outcome = await notifyRatesUpdated(
-      {
-        store: new SupabaseRateAlertStore(db as DbClient),
-        serviceAccount: parseServiceAccount(raw),
-      },
-      // force: notify at each scheduled refresh, even when the price did not move.
-      // (The unique sync_run_id still guarantees one alert per sync run.)
-      { rows: rates, syncRunId: runId, trigger: 'scheduled_sync', force: true },
+  mode: SyncMode,
+) {
+  try {
+    const raw = Deno.env.get('FIREBASE_SERVICE_ACCOUNT');
+    if (!raw) return { outcome: 'not_configured' };
+    const result = await notifyRatesUpdated(
+      { store: new SupabaseRateAlertStore(db as DbClient), serviceAccount: parseServiceAccount(raw) },
+      { rows: rates, syncRunId: runId, trigger: mode === 'scheduled' ? 'scheduled_sync' : 'manual', force: true },
     );
-    console.log('Rate alert', outcome);
-  })().catch((error) => {
-    console.error('Rate alert failed', error instanceof Error ? error.message : 'UNKNOWN');
-  });
-
-  const runtime = (globalThis as {
-    EdgeRuntime?: { waitUntil(promise: Promise<unknown>): void };
-  }).EdgeRuntime;
-
-  // Keeps the function instance alive until the pushes are sent, without delaying the sync response.
-  // Where the runtime has no waitUntil the caller awaits the task instead, otherwise the instance can be
-  // stopped right after the response and the notification is silently never sent.
-  if (runtime?.waitUntil) {
-    runtime.waitUntil(task);
-    return { state: 'queued', task: null };
+    console.log('Rate alert', runId, result.outcome);
+    return 'delivered' in result
+      ? { outcome: result.outcome, recipients: result.recipients, delivered: result.delivered }
+      : { outcome: result.outcome };
+  } catch {
+    console.error('Rate alert failed for sync', runId);
+    return { outcome: 'failed' };
   }
-
-  return { state: 'queued', task };
 }
 
 Deno.serve(async (req: Request) => {
@@ -68,24 +73,28 @@ Deno.serve(async (req: Request) => {
   // 1. HTTP method and authentication
   // --------------------------------------------------
 
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (req.method !== 'POST') {
     return jsonResponse({
       error: 'METHOD_NOT_ALLOWED',
     }, 405);
   }
 
-  const expected = Deno.env.get('NEBULA_SYNC_SECRET');
-
-  const supplied = req.headers.get('x-sync-secret') ?? '';
-
-  if (
-    !expected ||
-    !supplied ||
-    !(await secretsMatch(supplied, expected))
-  ) {
-    return jsonResponse({
-      error: 'UNAUTHORIZED',
-    }, 401);
+  const body = await req.json().catch(() => null);
+  const mode = body?.mode;
+  if (mode === 'manual') {
+    if (!await isAdministrator(req).catch(() => false)) {
+      return jsonResponse({ error: 'ADMIN_REQUIRED' }, 403);
+    }
+  } else {
+    const expected = Deno.env.get('NEBULA_SYNC_SECRET');
+    const supplied = req.headers.get('x-sync-secret');
+    if (!expected || !supplied || !await secretsMatch(supplied, expected)) {
+      return jsonResponse({ error: 'UNAUTHORIZED' }, 401);
+    }
+    if (mode !== 'test' && mode !== 'scheduled') {
+      return jsonResponse({ error: 'MODE_NOT_SUPPORTED' }, 400);
+    }
   }
 
   // --------------------------------------------------
@@ -134,34 +143,9 @@ Deno.serve(async (req: Request) => {
 
   let slotId: number | null = null;
 
-  let mode: SyncMode | null = null;
-
   let count = 0;
 
   try {
-
-    // ------------------------------------------------
-    // 3. Validate execution mode
-    // ------------------------------------------------
-
-    const body = asObject(
-      await req.json().catch(() => null),
-    );
-
-    const requestedMode = body['mode'];
-
-    if (
-      requestedMode !== 'test' &&
-      requestedMode !== 'scheduled'
-    ) {
-      return jsonResponse({
-        error: 'MODE_NOT_SUPPORTED',
-      }, 400);
-    }
-
-    mode = requestedMode;
-
-    // ------------------------------------------------
     // 4. Read provider configuration
     // ------------------------------------------------
 
@@ -207,7 +191,7 @@ Deno.serve(async (req: Request) => {
       }
 
       if (
-        config['automatic_refresh_enabled'] !== true
+        mode === 'scheduled' && config['automatic_refresh_enabled'] !== true
       ) {
         return jsonResponse({
           outcome: 'skipped',
@@ -232,6 +216,14 @@ Deno.serve(async (req: Request) => {
     // 5. Begin synchronization
     // ------------------------------------------------
 
+    // Leave the scheduled run its full provider cooldown.
+    if (mode === 'manual' && config['automatic_refresh_enabled'] === true) {
+      const now = Date.now();
+      const gap = Math.max(10, Number(config['minimum_provider_interval_minutes']) || 10);
+      if (rateSchedule(now).next - now <= (gap + 1) * 60000) {
+        return jsonResponse({ outcome: 'skipped', reason: 'scheduled_refresh_due' });
+      }
+    }
     let begin;
 
     if (mode === 'scheduled') {
@@ -344,7 +336,7 @@ Deno.serve(async (req: Request) => {
         );
       }
 
-    } else {
+    } else if (mode === 'test') {
 
       if (
         active['controlled_test_enabled'] !== true
@@ -398,11 +390,10 @@ Deno.serve(async (req: Request) => {
         `${base}/${metal}_price`,
       );
 
+      // Nebula defaults to a national benchmark and ignores city at that level.
+      endpoint.searchParams.set('level', 'retail');
       endpoint.searchParams.set('city', city!);
-
-      if (metal === 'gold') {
-        endpoint.searchParams.set('rate', 'live');
-      }
+      endpoint.searchParams.set('rate', 'live');
 
       count++;
 
@@ -481,14 +472,7 @@ Deno.serve(async (req: Request) => {
     // The database trigger automatically completes
     // the scheduled slot when the run succeeds.
 
-    // Notify customers only for real scheduled updates, never for the controlled test.
-    let rateAlert: string = 'not_applicable';
-    if (mode === 'scheduled') {
-      const alert = startRateAlert(db, rates, runId);
-      rateAlert = alert.state;
-      if (alert.task) await alert.task; // never rejects: errors are logged inside the task
-    }
-
+    const alert = await sendAlert(db, rates, runId, mode);
     return jsonResponse({
       outcome: 'success',
       mode,
@@ -496,7 +480,8 @@ Deno.serve(async (req: Request) => {
       slot_id: slotId,
       saved_rate_count: rates.length,
       request_count: count,
-      rate_alert: rateAlert,
+      rate_alert: alert.outcome,
+      notification: alert,
     });
 
   } catch (error) {

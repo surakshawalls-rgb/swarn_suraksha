@@ -1,0 +1,222 @@
+<dialog
+  #panel
+  aria-label="Calculator"
+  (keydown)="keyboard($event)"
+  (cancel)="$event.preventDefault();dismiss()"
+  (click)="outside($event)"
+>
+  <header
+    (pointerdown)="moveStart($event)"
+    (pointermove)="move($event)"
+    (pointerup)="moveEnd($event)"
+    (pointercancel)="drag=undefined"
+  >
+    <b>{{history?'History':'Calculator'}}</b>
+    <button
+      class="pin"
+      [attr.aria-pressed]="pinned"
+      (click)="pinned=!pinned"
+      aria-label="Keep open"
+      title="Keep open"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="m15 3 6 6-3 1-4 5-1 4-8-8 4-1 5-4ZM9 15l-6 6" />
+      </svg>
+    </button>
+    <button (click)="history=!history">{{history?'Back':'View history'}}</button>
+    <button class="closeCalc" aria-label="Minimise calculator" (click)="close()">×</button>
+  </header>
+  <div class="body" [class.standard]="!history && mode===0">
+    @if(history){
+
+    <input
+      type="search"
+      placeholder="Search notes or numbers"
+      aria-label="Search history"
+      [(ngModel)]="query"
+    />
+    @if(tape.entries.length){
+    <div class="row exports">
+      <button (click)="export('csv')">CSV</button><button (click)="export('json')">JSON</button
+      ><button class="danger" (click)="clear()">Clear history</button>
+    </div>
+    } @for(section of sections;track section.name){
+    <h3>{{section.name}}</h3>
+    @for(entry of section.items;track entry.id){
+    <article>
+      <small>{{entry.createdAt|date:'d MMM, h:mm a'}} {{entry.tool}}</small>
+      <button class="formula" (click)="recall(entry,true)" [disabled]="!!entry.tool">
+        {{entry.expression}}
+      </button>
+      <div class="row">
+        <button class="answer" (click)="recall(entry)">{{display(entry.result)}}</button>
+        <button
+          aria-label="Pin calculation"
+          [attr.aria-pressed]="entry.isPinned"
+          (click)="entry.isPinned=!entry.isPinned;tape.save()"
+        >
+          {{entry.isPinned?'★':'☆'}}
+        </button>
+        <button class="danger" (click)="remove(entry)">Delete</button>
+      </div>
+      <div class="note">
+        <input
+          aria-label="Note"
+          placeholder="Add a note"
+          maxlength="240"
+          [(ngModel)]="entry.note"
+          (ngModelChange)="tape.save()"
+        />
+        <button (click)="tape.save();toast(tape.failed?'Storage unavailable':'Saved')">Save note</button>
+      </div>
+    </article>
+    } }@empty{
+    <p>No calculations found</p>
+    }
+    <label class="pref"
+      ><input type="checkbox" [checked]="!access.hidden()" (change)="access.toggleHandle()" />Show edge
+      shortcut</label
+    >
+    }@else{
+    <nav>
+      @for(name of modes;track name;let i=$index){
+      <button [attr.aria-pressed]="mode===i" (click)="switchMode(i)">{{name}}</button>
+      }
+    </nav>
+    @if(mode===0){
+    <section>
+      @if(calc.done && calc.lastFormula; as last){
+      <button class="previous" (click)="calc.set(last)">{{last}} =</button>
+      }@else{
+      <input
+        #editor
+        inputmode="none"
+        autocomplete="off"
+        (beforeinput)="$event.preventDefault()"
+        (paste)="$event.preventDefault();calc.paste($event.clipboardData?.getData('text')||'')"
+        aria-label="Expression"
+        [value]="calc.expression"
+        (click)="cursor(editor)"
+        (keyup)="cursor(editor)"
+        (select)="cursor(editor)"
+      />
+      }
+      <output aria-live="polite" [class.long]="calc.error||calc.preview.length>12"
+        >{{calc.error||display(calc.preview)}}</output
+      >
+    </section>
+    <div class="pad">
+      @for(k of ['MC','MR','M+','M-'];track k){
+      <button class="memory" (click)="press(k)">
+        {{k}} @if(k==='MR'&&tape.memory!=='0'){<b> M</b>}
+      </button>
+      } @for(k of keys;track k){
+      <button [class.op]="!numeric(k)" (click)="press(k)">
+        {{k==='C'&&!calc.expression?'AC':symbols[k]||k}}
+      </button>
+      }
+      <button class="aux" (click)="paste()">Paste</button
+      ><button class="aux" (click)="copy()">Copy</button>
+      <button
+        class="aux save"
+        [disabled]="!calc.preview || (calc.saved && !tape.failed)"
+        (click)="calc.saveResult()"
+      >
+        {{calc.saved && !tape.failed?'Saved':'Save'}}
+      </button>
+      <button class="equals" (click)="press('=')">=</button>
+    </div>
+    }@else{
+    <select aria-label="Calculator type" [ngModel]="tool" (ngModelChange)="choose($event)">
+      @for(t of groups[mode-1];track t){
+      <option [value]="t">{{t}}</option>
+      }
+    </select>
+    <div class="inputs">
+      @if(fields[tool].includes('Rate per 10 g')){
+      <label
+        >Metal &amp; purity<select [(ngModel)]="purity" (ngModelChange)="rate()">
+          @for(p of ['24K','22K','20K','18K','14K','Silver'];track p){
+          <option [value]="p">{{p}}</option>
+          }
+        </select></label
+      >
+      } @if(options[tool]){
+      <label
+        >{{tool==='Metal value'?'Making charge':tool==='GST'?'Tax treatment':'Interest type'}}
+        <select [(ngModel)]="option">
+          @for(o of options[tool];track o){
+          <option [value]="o">{{o}}</option>
+          }
+        </select>
+      </label>
+      } @if(tool==='Weight conversion'){
+      <label
+        >From<select [(ngModel)]="from">
+          @for(u of units;track u){
+          <option [value]="u">{{u}}</option>
+          }
+        </select></label
+      >
+      <label
+        >To<select [(ngModel)]="to">
+          @for(u of units;track u){
+          <option [value]="u">{{u}}</option>
+          }
+        </select></label
+      >
+      } @if(tool==='Girvi interest'){
+      <label
+        >Rate period<select [(ngModel)]="monthly">
+          <option [ngValue]="true">Monthly</option>
+          <option [ngValue]="false">Annual</option>
+        </select></label
+      >
+      <label>Start date<input type="date" [(ngModel)]="start" /></label>
+      <label>End date<input type="date" [(ngModel)]="end" /></label>
+      } @for(field of fields[tool];track field){
+      <label
+        >{{field}}<input
+          inputmode="decimal"
+          autocomplete="off"
+          [(ngModel)]="values[field]"
+          (ngModelChange)="field==='Rate per 10 g' && (source='')"
+      /></label>
+      }
+    </div>
+    @if(fields[tool].includes('Rate per 10 g')){
+    <small>{{source||'Enter a rate before GST for the selected purity.'}}</small>
+    } @if(tool==='Girvi interest'){<small
+      >Estimate using a 30-day month or 365-day year. Payment is applied at the end.</small
+    >} @if(tool==='Metal value'){<small
+      >Wastage and percentage charges use the metal value. GST applies to the subtotal.</small
+    >} @if(estimate;as total){ @if(total.error){
+    <p role="alert">{{total.error}}</p>
+    } @if(total.lines.length){
+    <section>
+      @for(line of total.lines;track line.label){
+      <div class="line"><span>{{line.label}}</span><b>{{display(line.value)}}</b></div>
+      }
+    </section>
+    <div class="row">
+      <button (click)="copy()">Copy</button
+      ><button class="equals" (click)="save()">Save to history</button>
+    </div>
+    } } } @if(target && result){<button class="apply" (click)="apply()">
+      <span>Use result</span> · {{label}}</button
+    >} } @if(tape.failed){<small role="alert">Storage unavailable. Changes may not be saved.</small>}
+  </div>
+  @if(message()){
+  <aside role="status">
+    {{message()}} @if(removed&&message()==='Deleted'){<button (click)="undo()">Undo</button>}
+  </aside>
+  }
+</dialog>

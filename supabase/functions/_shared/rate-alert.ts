@@ -8,7 +8,7 @@ export interface RateRow {
   final_price_per_gram: number | null;
 }
 
-/** Prices in INR per gram, GST included (same as the rates screen). The notification shows 24K gold per gram and silver per 10 grams. */
+/** GST-inclusive INR per gram, converted to 10 grams for the alert. */
 export interface AlertRates {
   gold24k: number;
   gold22k: number;
@@ -98,11 +98,6 @@ function signedDelta(now: number, before: number | undefined): string {
   return diff === 0 ? '' : (diff / 100).toFixed(2);
 }
 
-function arrow(diffRupees: string): string {
-  if (diffRupees === '') return '';
-  return diffRupees.startsWith('-') ? ` \u25BC${formatInr(Math.abs(Number(diffRupees)))}` : ` \u25B2${formatInr(Number(diffRupees))}`;
-}
-
 export function buildRateAlert(
   rates: AlertRates,
   previous: AlertRates | null,
@@ -116,13 +111,27 @@ export function buildRateAlert(
   const dsi = signedDelta(rates.silver, previous?.silver);
   const dsi10 = signedDelta(silver10, previous ? silverPer10g(previous.silver) : undefined);
 
-  // Collapsed notification (what customers see first): the headline price + how it moved.
-  const title = `${options.titlePrefix ?? ''}24K Gold ${formatInr(rates.gold24k)}/g${arrow(d24)}`;
-  // Second line / expanded text: silver per 10 grams.
-  const body = [
-    `Silver ${formatInr(silver10)}/10g${arrow(dsi10)}`,
-    'Tap to see all of today\u2019s rates',
-  ].join('\n');
+  // Compare both gold quotes so a change in only one purity isn't presented
+  // as a move across the entire gold market.
+  const gold = Math.sign(Number(d24));
+  const otherGold = Math.sign(Number(d22));
+  const silver = Math.sign(Number(dsi10));
+  let headline = 'Latest rates per 10 g';
+  const body = 'Gold ' + formatInr(rates.gold24k * 10) + ' \u00b7 Silver ' + formatInr(silver10) + ' per 10 g';
+  if (previous) {
+    if (gold !== otherGold) {
+      headline = 'Gold rates have shifted';
+    } else if (!gold && !silver) {
+      headline = 'Gold and silver hold steady';
+    } else if (gold && silver && gold !== silver) {
+      headline = 'Gold and silver diverged';
+    } else if (gold && silver) {
+      headline = gold > 0 ? 'Gold and silver moved higher' : 'Gold and silver moved lower';
+    } else {
+      headline = 'One metal moved, one held steady';
+    }
+  }
+  const title = (options.titlePrefix ?? '') + headline;
 
   return {
     rates,

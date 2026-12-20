@@ -161,7 +161,7 @@ export class AuthService implements OnDestroy {
           : `Authentication did not complete: ${result.error}`);
       }
       const client = this.supabase.client;
-      if (!client || !result.code) throw new Error('Google sign-in did not return a valid response. Please try again.');
+      if (!client || !result.code) throw new Error('The sign-in link is invalid. Request a new link and try again.');
       const { data, error } = await client.auth.exchangeCodeForSession(result.code);
       if (error) throw error;
       this.sessionState.next(data.session);
@@ -194,13 +194,18 @@ export class AuthService implements OnDestroy {
     this.sessionState.next(data.session);
   }
 
-  async signUpWithPassword(email: string, password: string, fullName: string): Promise<{ user: User; session: Session | null }> {
+  get verificationRedirect(): string {
+    return Capacitor.isNativePlatform() ? NATIVE_OAUTH_REDIRECT
+      : new URL('/auth/callback', window.location.origin).toString();
+  }
+
+  async signUpWithPassword(email: string, password: string, fullName: string, mobile = ''): Promise<{ user: User; session: Session | null }> {
     const { data, error } = await this.requireClient().auth.signUp({
       email,
       password,
       options: {
-        data: fullName ? { full_name: fullName } : {},
-        emailRedirectTo: new URL('/auth/callback', window.location.origin).toString()
+        data: { full_name: fullName, ...(mobile ? { profile_mobile: mobile } : {}) },
+        emailRedirectTo: this.verificationRedirect
       }
     });
     if (error) throw error;

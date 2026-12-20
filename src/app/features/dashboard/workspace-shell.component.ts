@@ -18,7 +18,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
   template: `
     <div class="app-shell" [class.shell-hidden]="loading || !!errorMessage || !workspaces.length">
       <aside class="app-sidebar">
-        <a class="app-brand" routerLink="/dashboard"><img src="/swarna-coin.svg" class="sw-coin" alt="" width="40" height="40"><span><b>SwarnaSuraksha</b><small>JEWELLERY BUSINESS</small></span></a>
+        <a class="app-brand" routerLink="/"><img src="/swarna-coin.svg" class="sw-coin" alt="" width="40" height="40"><span><b>SwarnaSuraksha</b><small>JEWELLERY BUSINESS</small></span></a>
         <div class="account-strip">
           @if (activeWorkspace) { <svg class="shop-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
               <path d="M4 12v9h16v-9M2 9l3-6h14l3 6M2 9a3.33 3.33 0 0 0 6.67 0 3.33 3.33 0 0 0 6.66 0A3.33 3.33 0 0 0 22 9ZM9 21v-6h6v6"/>
@@ -70,7 +70,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
       </aside>
       <header class="mobile-top" [class.has-back]="showBack" *ngIf="activeWorkspace">
         <button type="button" class="mobile-back" *ngIf="showBack" (click)="goBack()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <a class="mobile-top-brand" routerLink="/dashboard"><img src="/swarna-coin.svg" class="sw-coin" alt="" width="32" height="32"><b>SwarnaSuraksha</b></a>
+        <a class="mobile-top-brand" routerLink="/"><img src="/swarna-coin.svg" class="sw-coin" alt="" width="32" height="32"><b>SwarnaSuraksha</b></a>
       </header>
       <div class="more-backdrop" *ngIf="moreOpen" (click)="moreOpen = false"></div>
       <section class="more-sheet" *ngIf="moreOpen" role="dialog" aria-label="More options" data-no-translate>

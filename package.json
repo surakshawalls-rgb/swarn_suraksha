@@ -7,7 +7,8 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "npm run test:unit",
-    "test:unit": "tsc -p tsconfig.domain-tests.json && node --test tests/domain/financial.test.cjs && tsc -p tsconfig.push-tests.json && node --test tests/domain/rate-push.test.cjs"
+    "test:unit": "tsc -p tsconfig.domain-tests.json && node --test tests/domain/financial.test.cjs tests/domain/activity.test.cjs && tsc -p tsconfig.push-tests.json && node --test tests/domain/rate-push.test.cjs && npm run test:calculator",
+    "test:calculator": "tsc --target es2022 --module commonjs --esModuleInterop --strict --skipLibCheck --outDir .test-build/calc src/app/calculator/engine.ts src/app/calculator/tools.ts src/app/calculator/result-field.ts && node --test tests/domain/calculator.test.cjs"
   },
   "dependencies": {
     "@angular/animations": "^21.0.0",
@@ -27,6 +28,7 @@
     "@capacitor/share": "^8.0.3",
     "@ionic/angular": "^8.7.0",
     "@supabase/supabase-js": "^2.57.0",
+    "decimal.js": "^10.6.0",
     "ionicons": "^7.4.0",
     "jspdf": "^4.2.1",
     "rxjs": "~7.8.0",

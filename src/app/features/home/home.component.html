@@ -1,0 +1,103 @@
+<main>
+ <nav>
+   <div class="wordmark"><img src="/swarna-coin.svg" alt="" width="42" height="42">SwarnaSuraksha</div>
+   @if(auth.session$ | async){<a routerLink="/account">Account</a>}
+   @else {<a routerLink="/login">Sign in</a><a class="gold signup" routerLink="/create-account">Sign up</a>}
+ </nav>
+ @if(shops[selected];as shop){
+   <div class="payment">
+     @if(shops.length>1){
+       <select aria-label="Select business for payments" (change)="selected=$any($event.target).selectedIndex">
+         @for(s of shops;track s.id){<option>{{s.name | titlecase}}</option>}
+       </select>
+     }@else{<strong>{{shop.name | titlecase}}</strong>}
+     <app-payment-profile [shop]="shop"/>
+   </div>
+ }
+ <section class="hero">
+   <div>
+     <small>SWARNASURAKSHA</small>
+     <h1>Discover rates.<br><em>Manage your shop.</em></h1>
+     <p>Gold &amp; silver prices, billing, Khata, Girvi and stock in one place.</p>
+     <div class="actions">
+       <button class="launch-calc" type="button" (click)="calculator.show()">
+        <svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+         <rect x="2" y="1" width="14" height="18" rx="2"/><path d="M5 5h8M5 9h2m1 0h2m1 0h2M5 12h2m1 0h2m1 0h2M5 15h2m1 0h5"/>
+        </svg>Calculator
+       </button>
+       <a class="gold" [routerLink]="business?'/dashboard':auth.user?'/account':'/personal'">{{business?'Open workspace':'View shop rates'}} →</a>
+       @if(!auth.user){<a routerLink="/create-account">Create account</a>}
+     </div>
+   </div>
+   <img src="/collection.svg" alt="Gold and silver coins and bars, a gold ring and a cut diamond">
+ </section>
+ <section class="spot">
+
+   <header>
+    <h2>International spot prices</h2>
+    <div class="ranges" role="group" aria-label="Price history">
+     @for(label of ranges;track label;let i=$index){
+      <button [attr.aria-pressed]="range===i" (click)="selectRange(i)">{{label}}</button>
+     }
+    </div>
+   </header>
+   @if(latest; as p){
+    <div class="ends status">
+     <span>{{delayed || !points.length?'Last available quote':'Latest quote'}} · {{p.time|date:'d MMM, h:mm:ss a':'+0530'}} IST</span>
+     <span>{{range?'Price history':delayed?'Retrying automatically':'Checking every 35 seconds'}}</span>
+    </div>
+    <div class="quotes">
+    @for(c of charts;track c.key){
+     <figure [class.ag]="c.key==='silver'">
+      <figcaption>{{c.key==='gold'?'Gold · 24K':'Silver'}}</figcaption>
+      <strong>₹{{p[c.key]*(c.key==='gold'?1:10)|number:'1.2-2':'en-IN'}} <small>/ {{c.key==='gold'?'g':'10 g'}}</small></strong>
+      @if(c.summary;as m){
+       <div class="movement" [class.up]="m.change>0" [class.down]="m.change<0">
+        {{m.change>0?'+':''}}{{m.change|number:'1.2-2':'en-IN'}} ({{m.percent|number:'1.2-2'}}%) vs {{range?ranges[range]:'today'}} open
+       </div>
+      }
+      @if(c.tip){
+       <div class="plot">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none" role="img" [attr.aria-label]="c.key+' price trend, '+ranges[range]">
+         <defs><linearGradient [id]="'spot-'+c.key" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+         <polygon [attr.points]="c.area" [attr.fill]="'url(#spot-'+c.key+')'"/>
+         <polyline [attr.points]="c.line" stroke="currentColor" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <i [style.left.%]="c.tip.x/4" [style.top.%]="c.tip.y/1.2"></i>
+       </div>
+       <div class="ends"><span>{{c.start|date:(range>1?'d MMM':range?'d MMM, HH:mm':'HH:mm:ss'):'+0530'}}</span>
+       <span>{{c.end|date:(range?'d MMM, HH:mm':'HH:mm:ss'):'+0530'}} IST</span></div>
+       @if(!c.summary){<div class="ends stats"><span>Sample low ₹{{c.low|number:'1.2-2':'en-IN'}}</span><span>Sample high ₹{{c.high|number:'1.2-2':'en-IN'}}</span></div>
+       }
+      }@else{<p>No quotes in this period.</p>}
+      @if(c.summary;as m){
+       <div class="ends stats"><b>{{range?ranges[range]:'Today'}} snapshot</b><time>{{m.time|date:'d MMM, h:mm a':'+0530'}} IST</time></div>
+       <dl>
+        @for(item of m.values;track item.name){
+         <div><dt>{{item.name}}</dt><dd>&#8377;{{item.price|number:'1.2-2':'en-IN'}}</dd></div>
+        }
+       </dl>
+       <div class="bounds" aria-hidden="true"><i [style.left.%]="m.position"></i></div>
+       <div class="ends"><span>Low</span><span>{{m.outside||'Latest price'}}</span><span>High</span></div>
+       <small>Indicative INR at {{m.fxDate|date:'d MMM':'UTC'}} exchange rate</small>
+      }
+     </figure>
+    }
+    </div>
+    @if(range){
+     <p>{{range>=2 && daily.length?'Daily averages converted to INR, hourly snapshots and the latest quote.':'Available hourly snapshots and recent quotes.'}}
+     </p>
+    }@else{<p>22K · ₹{{p.gold*0.9167|number:'1.2-2':'en-IN'}}/g &nbsp; · &nbsp; 18K · ₹{{p.gold*0.75|number:'1.2-2':'en-IN'}}/g</p>}
+    @if(!range){<small>Last 6 hours &middot; Hourly snapshots and live quotes</small>}
+    @if(historyOffline){<p>Shared history unavailable. Showing saved quotes.</p>}
+    <small>Gold-API · Indicative prices before Indian duties, GST and making charges.</small>
+   } @else {<p role="status">{{loading?'Checking spot prices…':'Spot prices are unavailable. We’ll retry automatically.'}}</p>}
+ </section>
+ <section class="explore">
+   <h2>Jewellery &amp; bullion</h2>
+   @for(item of guides;track item.name){
+     <details><summary>{{item.name}}</summary><p>{{item.note}}</p></details>
+   }
+ </section>
+ <app-developer-credit/>
+</main>

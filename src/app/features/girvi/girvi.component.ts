@@ -2,6 +2,7 @@ import { drawBusinessLetterhead } from '../../core/financial/business-letterhead
 import { MarketRateService } from '../../core/market/market-rate.service';
 import { BackService } from '../../core/navigation/back.service';
 import { restoreTo, revealPanel } from '../../core/ui/scroll-focus';
+import { activityTarget } from '../dashboard/activity-target';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -345,6 +346,7 @@ interface TopUp { id: string; amount: string; payment_method: PaymentMethod; top
   `]
 })
 export class GirviComponent implements OnInit, OnDestroy {
+  private readonly requestedRecord = activityTarget();
   workspace: BusinessWorkspace | null = null;
   customers: Customer[] = [];
   selectedCustomer: Customer | null = null;
@@ -408,17 +410,22 @@ export class GirviComponent implements OnInit, OnDestroy {
     return this.agreementPledge?this.balanceDate(this.agreementPledge):this.today();
   }
 
+  private loadVersion=0;
+  private detailVersion=0;
   ngOnInit(): void {
     this.subscription = this.service.activeWorkspace$.subscribe(workspace => {
+      this.loadVersion++;
+      this.detailVersion++;
       this.workspace = workspace;
       this.selected = null;
       this.pledges = [];
       if (workspace) void this.load();
     });
   }
-  ngOnDestroy(): void { this.unregisterBack?.(); this.unregisterPreviewBack?.(); this.subscription?.unsubscribe(); this.releaseAgreementPreview(); }
+  ngOnDestroy(): void { this.loadVersion++;this.detailVersion++;this.unregisterBack?.(); this.unregisterPreviewBack?.(); this.subscription?.unsubscribe(); this.releaseAgreementPreview(); }
 
   async load(): Promise<void> {
+    const version=++this.loadVersion;
     const workspace = this.workspace, client = this.service.client;
     if (!workspace || !client) return;
     this.error = '';
@@ -428,6 +435,7 @@ export class GirviComponent implements OnInit, OnDestroy {
         client.from('customers').select('id,full_name,phone,address').eq('business_id',workspace.id).eq('status','active').order('full_name'),
         client.from('ss_girvi').select('*').eq('business_id',workspace.id).order('created_at',{ascending:false}).limit(1000)
       ]);
+      if(version!==this.loadVersion)return;
       if (customers.error) throw new Error(customers.error.message);
       if (pledges.error) throw new Error(pledges.error.message);
       this.customers = (customers.data ?? []) as Customer[];
@@ -438,15 +446,26 @@ export class GirviComponent implements OnInit, OnDestroy {
       }
       if(this.draft.customerId)this.selectedCustomer=this.customers.find(customer=>customer.id===this.draft.customerId)??null;
       this.pledges = (pledges.data ?? []) as Pledge[];
+      const target=this.requestedRecord(workspace.id);
+      if(target && !this.pledges.some(p=>p.id===target)){
+        const extra=await client.from('ss_girvi').select('*').eq('business_id',workspace.id).eq('id',target).maybeSingle();
+        if(version!==this.loadVersion)return;
+        if(extra.error || !extra.data)this.error='This pledge is no longer available.';
+        else this.pledges.unshift(extra.data as Pledge);
+      }
       const items=await client.from('ss_girvi_items').select('id,girvi_id,item_number,description,condition_notes,metal,purity,weight_g,rate_per_gram,estimated_market_value')
         .eq('business_id',workspace.id).order('item_number');
+      if(version!==this.loadVersion)return;
       this.collateralByPledge.clear();
       if(items.error)this.detailError=`Collateral item details could not be loaded: ${items.error.message}`;
       else for(const row of (items.data??[]) as CollateralItem[]){
         this.collateralByPledge.set(row.girvi_id,[...(this.collateralByPledge.get(row.girvi_id)??[]),row]);
       }
       this.filterPledges();
+      const linked=this.pledges.find(p=>p.id===target);
+      if(linked && !this.selected)void this.open(linked);
     } catch (error) {
+      if(version!==this.loadVersion)return;
       this.error = error instanceof Error ? error.message : 'Could not load Girvi records.';
     } finally { this.cdr.markForCheck(); }
   }
@@ -577,6 +596,7 @@ export class GirviComponent implements OnInit, OnDestroy {
   }
 
   async open(pledge:Pledge):Promise<void> {
+    const version=++this.detailVersion;
     this.closeAgreementPreview();
     const firstOpen=this.selected?.id!==pledge.id;if(firstOpen){this.selectedOpenerId=pledge.id;}this.selected=pledge;if(firstOpen){revealPanel('.girvi-detail-panel');}this.paymentError='';this.topUpError='';this.agreementError='';this.agreementMessage='';this.detailError='';this.payments=[];this.topUps=[];
     const client=this.service.client,workspace=this.workspace;
@@ -590,6 +610,7 @@ export class GirviComponent implements OnInit, OnDestroy {
         client.from('ss_girvi_items').select('id,girvi_id,item_number,description,condition_notes,metal,purity,weight_g,rate_per_gram,estimated_market_value')
           .eq('business_id',workspace.id).eq('girvi_id',pledge.id).order('item_number')
       ]);
+      if(version!==this.detailVersion)return;
       if(payments.error)this.paymentError=`Payment history could not be loaded: ${payments.error.message}`;
       else this.payments=(payments.data??[]) as Payment[];
       if(topUps.error)this.topUpError=`Additional advance history could not be loaded: ${topUps.error.message}`;
@@ -597,10 +618,10 @@ export class GirviComponent implements OnInit, OnDestroy {
       if(items.error)this.detailError=`Collateral item details could not be loaded: ${items.error.message}`;
       else this.collateralByPledge.set(pledge.id,(items.data??[]) as CollateralItem[]);
     } catch(error) {
-      this.detailError=error instanceof Error?error.message:'Could not load Girvi pledge details.';
+      if(version===this.detailVersion)this.detailError=error instanceof Error?error.message:'Could not load Girvi pledge details.';
     } finally { this.cdr.markForCheck(); }
   }
-  closeDetails():void{const openerId=this.selected?this.selectedOpenerId:null;this.closeAgreementPreview();this.selected=null;if(openerId){this.selectedOpenerId=null;restoreTo('[data-pledge-id="'+openerId+'"]');}}
+  closeDetails():void{this.detailVersion++;const openerId=this.selected?this.selectedOpenerId:null;this.closeAgreementPreview();this.selected=null;if(openerId){this.selectedOpenerId=null;restoreTo('[data-pledge-id="'+openerId+'"]');}}
 
   async recordPayment(pledge:Pledge):Promise<void> {
     const client=this.service.client,workspace=this.workspace;

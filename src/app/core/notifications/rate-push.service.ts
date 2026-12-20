@@ -7,6 +7,7 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { BehaviorSubject } from 'rxjs';
 import { SupabaseService } from '../supabase/supabase.service';
 import { RateNotifier } from './rate-notifier';
+import type { AccountAccess } from '../auth/account-access.service';
 
 export type RatePushState = 'unsupported' | 'off' | 'on' | 'denied' | 'busy' | 'error';
 export interface RatePushStatus { state: RatePushState; message: string; }
@@ -31,6 +32,33 @@ export class RatePushService {
   readonly status$ = new BehaviorSubject<RatePushStatus>({ state: this.supported ? 'off' : 'unsupported', message: '' });
 
   private started = false;
+  private checkedReminder = '';
+  eligibleForReminder(a: AccountAccess) {
+    return this.supported && !a.platform_admin_access && !a.business_access &&
+      a.can_apply_for_business && !a.businesses.length &&
+      !a.applications.some(row => ['approved','pending'].includes(row.status));
+  }
+  remindersEnabled(id:string){return this.store('business-reminders:'+id)==='on';}
+  setReminders(id:string,on:boolean){this.save('business-reminders:'+id,on?'on':null);}
+
+  // Decide on an authenticated visit so a future reminder cannot outlive eligibility.
+  async maybeRemind(a:AccountAccess){
+    const id=a.user_id,key='business-reminder-last:'+id;
+    if (!this.eligibleForReminder(a) || !this.remindersEnabled(id) || this.checkedReminder===id) return;
+    this.checkedReminder=id;
+    if(Date.now()-Number(this.store(key))<7*86400000 || Math.random()>=0.25)return;
+    try{
+      if((await LocalNotifications.checkPermissions()).display!=='granted')return;
+      const session=await this.supabase.client?.auth.getSession();
+      if(session?.data.session?.user.id!==id || !this.remindersEnabled(id))return;
+      await LocalNotifications.schedule({notifications:[{
+        id:732401, title:'Run your shop with SwarnaSuraksha',
+        body:'Register your business to manage billing, stock, Khata and Girvi.',
+        smallIcon:'ic_stat_rate',extra:{url:'/account?register=1'}
+      }]});
+      this.save(key,String(Date.now()));
+    }catch{ /* Optional reminders must never interrupt account access. */ }
+  }
   private promptRunning = false;
   private pending: { resolve: (token: string) => void; reject: (e: Error) => void } | null = null;
 
@@ -134,15 +162,15 @@ export class RatePushService {
       let permission = await PushNotifications.checkPermissions();
       if (permission.receive !== 'granted') permission = await PushNotifications.requestPermissions();
       if (permission.receive !== 'granted') return this.blockedMessage;
-      const title = 'TEST \u00B7 24K Gold \u20B97,210.00/g \u25B2\u20B945.00';
-      const body = 'Silver \u20B91,030.00/10g \u25BC\u20B95.00\nSample prices. Tap to open the rates.';
+      const title = 'TEST - Latest rates per 10 g';
+      const body = 'Gold \u20b972,100.00 \u00b7 Silver \u20b91,030.00 per 10 g';
       try {
         const result = await RateNotifier.show({
           style: 'premium', title, body, gold24k: 7210, silver: 103, silver10: 1030,
           d24: 45, dsi: -0.5, dsi10: -5, updatedAtMs: Date.now(), url: '/personal', test: true,
         });
         return result.shown
-          ? 'Test notification shown with sample prices. Pull down the notification bar to see it. This checks this phone only, not the server.'
+          ? 'Test notification shown. Pull down the notification bar to see it. This checks this phone only, not the server.'
           : 'Android did not show the notification. Open Android Settings \u203A Apps \u203A SwarnaSuraksha \u203A Notifications and turn on "Gold & Silver rate alerts".';
       } catch {
         await this.showLocal(title, body, { url: '/personal' }); // older native build without the card renderer
@@ -232,6 +260,7 @@ export class RatePushService {
   /** Tapping an alert opens the public rates page. Only known in-app paths are accepted from the payload. */
   private open(data: unknown): void {
     const url = (data as { url?: unknown } | null)?.url;
+    if (url === '/account?register=1') { void this.router.navigateByUrl(url); return; }
     const target = typeof url === 'string' && /^\/(personal|dashboard)(\/|$)/.test(url) ? url : '/personal';
     void this.router.navigateByUrl(target);
   }

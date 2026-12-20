@@ -1,47 +1,30 @@
+import { FormsModule, NgForm } from '@angular/forms';
 import { DeveloperCreditComponent } from './developer-credit.component';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AccountAccessService } from '../../core/auth/account-access.service';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   standalone: true,
-  imports: [DeveloperCreditComponent, CommonModule, RouterLink],
-  styleUrls: ['./login-premium.scss'],
-  template: `
-    <main class="ss-login-page" data-no-translate>
-      <div class="ss-login-container">
-        <header class="ss-login-header">
-          <img class="sw-coin" src="/swarna-coin.svg" width="50" height="50" alt="">
-          <div class="ss-brand">SwarnaSuraksha</div>
-          <div class="ss-eyebrow">ACCOUNT SETUP</div>
-        </header>
-
-        <section class="ss-card" aria-labelledby="choice-title">
-          <h1 id="choice-title">Create your account</h1>
-          <p class="ss-subtitle">Continue with Google to create your SwarnaSuraksha account. You can apply for business access later.</p>
-
-          <div class="ss-alert error" role="alert" *ngIf="error">{{error}}</div>
-
-          <button type="button" class="ss-google" (click)="createWithGoogle()" [disabled]="busy">
-            <span class="ss-google-letter" aria-hidden="true">G</span>
-            <span>{{busy ? 'Please wait…' : 'Continue with Google'}}</span>
-          </button>
-          <p class="ss-hint">Use an existing Google account or create one through Google.</p>
-
-          <a class="ss-link strong ss-guest-rates" routerLink="/login">Already have an account? Sign in</a>
-        </section>
-        <app-developer-credit />
-      </div>
-    </main>
-  `
+  imports: [DeveloperCreditComponent, CommonModule, FormsModule, RouterLink],
+  styleUrls: ['./login-premium.scss', './signup.scss'],
+  templateUrl: './create-account.component.html'
 })
 export class CreateAccountComponent implements OnInit {
-  busy = false;
+  busy = '';
+  submitted = false;
+  fullName = '';
+  mobile = '';
+  email = typeof history.state?.email === 'string' ? history.state.email : '';
+  password = '';
+  repeat = '';
+  show = false;
   error = '';
 
   constructor(
+    private readonly cdr: ChangeDetectorRef,
     private readonly auth: AuthService,
     private readonly access: AccountAccessService,
     private readonly router: Router
@@ -57,19 +40,56 @@ export class CreateAccountComponent implements OnInit {
     }
   }
 
-  async createWithGoogle(): Promise<void> {
+
+  async submit(form: NgForm) {
     if (this.busy) return;
-    this.busy = true;
+    this.error = '';
+    const name = this.fullName.trim().replace(/\s+/g, ' ');
+    const mobile = this.mobile.replace(/[\s()-]/g, '').replace(/^\+91/, '');
+    if (!name) this.error = 'Enter your full name.';
+    else if (!this.email.trim() || form.controls['email']?.invalid) this.error = 'Enter a valid email address.';
+    else if (this.mobile.trim() && !/^[6-9][0-9]{9}$/.test(mobile)) this.error = 'Enter a valid 10-digit Indian mobile number or leave it blank.';
+    else if (this.password.length < 8 || !/[A-Z]/.test(this.password) || !/[a-z]/.test(this.password) ||
+             !/[0-9]/.test(this.password) || !/[^A-Za-z0-9\s]/.test(this.password)) this.error = 'Your password must meet all the requirements above.';
+    else if (this.password !== this.repeat) this.error = 'The passwords do not match.';
+    if (this.error) return;
+
+    this.busy = 'email';
+    this.email = this.email.trim();
+    try {
+      const result = await this.auth.signUpWithPassword(this.email, this.password, name, mobile);
+      this.password = this.repeat = '';
+      this.show = false;
+      if (result.session) await this.router.navigateByUrl('/auth/callback', { replaceUrl: true });
+      else this.submitted = true;
+    } catch (error) {
+      this.error = this.message(error);
+    } finally {
+      this.busy = '';
+      this.cdr.markForCheck();
+    }
+  }
+
+  async createWithGoogle() {
+    if (this.busy) return;
+    this.busy = 'google';
     this.error = '';
     try {
       await this.auth.signInWithGoogle();
     } catch (error) {
       this.error = this.message(error);
-      this.busy = false;
+    } finally {
+      this.busy = '';
+      this.cdr.markForCheck();
     }
   }
 
   private message(error: unknown): string {
-    return error instanceof Error ? error.message : 'Account creation failed.';
+    const e = error as { code?: string; status?: number };
+    if (e?.status === 429) return 'Too many attempts. Please wait a few minutes before trying again.';
+    if (e?.code === 'weak_password') return 'Choose a stronger password and try again.';
+    if (e?.code === 'user_already_exists' || e?.code === 'email_exists') return 'Try signing in or resetting your password.';
+    if (this.busy === 'google') return 'Google sign-in did not finish. Try again or sign up with email.';
+    return 'We could not complete signup. Check your details and connection, then try again.';
   }
 }

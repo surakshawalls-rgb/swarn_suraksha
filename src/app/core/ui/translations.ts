@@ -904,7 +904,8 @@ const TEXT_5: Record<string, [string, string]> = {
 };
 
 /** Every full-sentence / label text in the app. Value = [Hinglish, Hindi]. */
-export const TEXT: Record<string, [string, string]> = { ...TEXT_1, ...TEXT_2, ...TEXT_3, ...TEXT_4, ...TEXT_5 };
+import { calculatorText } from '../../calculator/text';
+export const TEXT: Record<string, [string, string]> = { ...calculatorText, ...TEXT_1, ...TEXT_2, ...TEXT_3, ...TEXT_4, ...TEXT_5 };
 
 /**
  * Sentences that contain changing values (numbers, names, amounts).

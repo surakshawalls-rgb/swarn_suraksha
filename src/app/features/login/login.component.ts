@@ -1,6 +1,6 @@
 import { DeveloperCreditComponent } from './developer-credit.component';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
@@ -164,7 +164,7 @@ template:`
   <div class="ss-login-container">
 
     <header class="ss-login-header">
-      <img class="sw-coin" src="/swarna-coin.svg" width="50" height="50" alt="">
+      <a routerLink="/" aria-label="Home"><img class="sw-coin" src="/swarna-coin.svg" width="50" height="50" alt=""></a>
       <div><div class="ss-brand">SwarnaSuraksha</div>
       <div class="ss-eyebrow">{{t('tagline')}}</div></div>
 
@@ -224,7 +224,7 @@ template:`
       </form>
 
       <div class="account-links" *ngIf="!adminMode">
-        <a class="ss-link" routerLink="/create-account">{{t('toRegister')}}</a>
+        <a class="ss-link" routerLink="/create-account" [state]="{email: email.trim()}">{{t('toRegister')}}</a>
         <button type="button" class="ss-link" (click)="resend()" [disabled]="busy || !loginForm.controls['email']?.valid">
           {{t('resend')}}
         </button>
@@ -251,11 +251,11 @@ export class LoginComponent implements OnInit {
  }
  email=''; password=''; busy=false; error=''; notice='';
  readonly langs:{code:AppLanguage;label:string}[]=[{code:'en',label:'English'},{code:'hinglish',label:'Hinglish'},{code:'hi',label:'हिन्दी'}];
- constructor(private auth:AuthService,private supabase:SupabaseService,private router:Router,private route:ActivatedRoute,private access:AccountAccessService,public ui:UiPrefsService){}
+ constructor(private cdr:ChangeDetectorRef,private auth:AuthService,private supabase:SupabaseService,private router:Router,private route:ActivatedRoute,private access:AccountAccessService,public ui:UiPrefsService){}
  t(key:string){return copyText(LOGIN_COPY,this.ui.language,key);}
- async ngOnInit(){this.adminMode=this.route.snapshot.queryParamMap.get("mode")==="admin";try{this.email=this.route.snapshot.queryParamMap.get('email')||'';this.error=this.route.snapshot.queryParamMap.get('error_description')||''; await this.auth.initialize();const user=this.auth.user;if(user)await this.router.navigateByUrl(await this.access.landingPath(user.id),{replaceUrl:true});}catch(e){this.error=this.message(e);}}
+ async ngOnInit(){this.adminMode=this.route.snapshot.queryParamMap.get("mode")==="admin";try{this.email=this.route.snapshot.queryParamMap.get('email')||history.state?.email||'';this.error=this.route.snapshot.queryParamMap.get('error_description')||''; await this.auth.initialize();const user=this.auth.user;if(user)await this.router.navigateByUrl(await this.access.landingPath(user.id),{replaceUrl:true});}catch(e){this.error=this.message(e);}}
  message(e:unknown){const authError=e as {code?:string;status?:number;message?:string};if(authError?.code==='over_email_send_rate_limit'||(authError?.status===429&&authError?.message?.toLowerCase().includes('email rate limit')))return this.t('rateLimit');return authError?.message||'Request failed';}
- async google(){this.busy=true;this.error='';try{await this.auth.signInWithGoogle();}catch(e){this.error=this.message(e);this.busy=false;}}
+ async google(){this.busy=true;this.error='';try{await this.auth.signInWithGoogle();}catch(e){this.error=this.message(e);this.busy=false;this.cdr.markForCheck();}}
  async submit() {
    if (this.busy || !this.email.trim() || !this.password) return;
    this.busy = true;
@@ -273,16 +273,17 @@ export class LoginComponent implements OnInit {
        }
        await this.router.navigateByUrl('/account', {replaceUrl:true});
      } else {
-       await this.router.navigateByUrl(await this.access.landingPath(user.id), {replaceUrl:true});
+       await this.router.navigateByUrl('/auth/callback', {replaceUrl:true});
      }
    } catch (e) {
      const code = (e as {code?:string})?.code;
      this.error = code === 'email_not_confirmed' ? this.t('confirmEmail')
-       : code === 'invalid_credentials' ? this.t('invalidLogin') : this.message(e);
+       : (code === 'invalid_credentials' || (e as Error)?.message === 'Invalid login credentials') ? this.t(this.adminMode ? 'invalidAdmin' : 'invalidLogin') : this.message(e);
    } finally {
      this.password = '';
      this.busy = false;
+     this.cdr.markForCheck();
    }
  }
- async resend(){if(this.busy||!this.email.trim())return;this.busy=true;this.error='';this.notice='';try{const client=this.supabase.client;if(!client)throw new Error('Supabase is not configured');const {error}=await client.auth.resend({type:'signup',email:this.email.trim(),options:{emailRedirectTo:new URL('/auth/callback',location.origin).toString()}});if(error)throw error;this.notice='Verification request submitted. Check your inbox and spam folder.';}catch(e){this.error=this.message(e);}finally{this.busy=false;}}
+ async resend(){if(this.busy||!this.email.trim())return;this.busy=true;this.error='';this.notice='';try{const client=this.supabase.client;if(!client)throw new Error('Supabase is not configured');const {error}=await client.auth.resend({type:'signup',email:this.email.trim(),options:{emailRedirectTo:this.auth.verificationRedirect}});if(error)throw error;this.notice='Verification request submitted. Check your inbox and spam folder.';}catch(e){this.error=this.message(e);}finally{this.busy=false;this.cdr.markForCheck();}}
 }

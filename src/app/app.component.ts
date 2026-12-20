@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CalculatorShell } from './calculator/shell';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { IonicModule } from '@ionic/angular';
@@ -12,8 +13,8 @@ import { BackService } from './core/navigation/back.service';
 @Component({
   selector: 'ss-root',
   standalone: true,
-  imports: [IonicModule],
-  template: '<ion-app><ion-router-outlet></ion-router-outlet></ion-app>'
+  imports: [IonicModule,CalculatorShell],
+  template: '<ion-app><ion-router-outlet></ion-router-outlet><ss-calculator/></ion-app>'
 })
 export class AppComponent {
   constructor(ui: UiPrefsService, validation: FieldValidationService, ratePush: RatePushService, auth: AuthService, back: BackService) {

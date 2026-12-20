@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, businessGuard, guestRatesGuard, startGuard } from './core/auth/auth.guard';
+import { authGuard, businessGuard, guestRatesGuard } from './core/auth/auth.guard';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { LoginComponent } from './features/login/login.component';
 import { AuthCallbackComponent } from './features/login/auth-callback.component';
@@ -11,7 +11,7 @@ import { GirviComponent } from './features/girvi/girvi.component';
 import { StockWorkspaceComponent } from './features/stock/stock-workspace.component';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', canActivate: [startGuard], children: [] },
+  { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent) },
   { path: 'account', pathMatch: 'full', canActivate: [authGuard], loadComponent: () => import('./features/login/account.component').then(m => m.AccountComponent) },
   { path: 'account/security', canActivate: [authGuard], loadComponent: () => import('./features/login/password-recovery.component').then(m => m.PasswordRecoveryComponent), data: { mode: 'change' } },
   { path: 'personal', canActivate: [guestRatesGuard], loadComponent: () => import('./features/login/personal.component').then(m => m.PersonalComponent) },

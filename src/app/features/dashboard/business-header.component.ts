@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges } from '@angular/core';
 import type { BusinessWorkspace } from './workspace.service';
+import { PaymentProfileComponent } from './payment-profile.component';
 
 @Component({
   selector: 'app-business-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, PaymentProfileComponent],
   template: `
       @if (workspace; as shop) {
         <header class="shop-header">
@@ -18,6 +19,7 @@ import type { BusinessWorkspace } from './workspace.service';
               <div class="shop-name" data-no-translate>{{shop.name | titlecase}}</div>
             </div>
           </div>
+          <app-payment-profile [shop]="shop" />
           @if (shop.ownerDetails?.length) {
             <button type="button" class="profile-button" aria-controls="owner-profile"
                     [attr.aria-expanded]="profileOpen" (click)="profileOpen = !profileOpen">
@@ -52,11 +54,12 @@ import type { BusinessWorkspace } from './workspace.service';
     @media (max-width: 760px) { :host { padding-top: 14px; } }
     @media print { :host { display: none; } }
     .shop-header {
+      flex-wrap: wrap;
       display: flex; align-items: center; gap: 12px; margin-bottom: 0;
       padding: 16px 20px; border: 1px solid #dec79a; border-radius: 16px;
       background: linear-gradient(110deg, #fff7e2, #fffefa 72%); color: #3a290e;
     }
-    .shop-identity { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+    .shop-identity { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 210px; }
     .shop-identity > div { min-width: 0; }
     .shop-mark { flex: none; width: 46px; height: 46px; padding: 10px; border-radius: 12px; background: #f6e2ae; color: #774d0b; }
     .shop-identity small { display: block; color: #795412; font: 700 11px/1.4 'DM Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }

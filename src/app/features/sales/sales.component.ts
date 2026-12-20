@@ -1,6 +1,8 @@
 import { MarketRateService } from '../../core/market/market-rate.service';
 import { renderReceiptPdf } from '../../core/financial/receipt-pdf';
 import { savePdf } from '../../core/files/pdf-export';
+import { revealPanel } from '../../core/ui/scroll-focus';
+import { activityTarget } from '../dashboard/activity-target';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -254,6 +256,7 @@ interface PendingCustomerPayment { key:string; customerId:string; amount:string;
   `
 })
 export class SalesComponent implements OnInit, OnDestroy {
+  private readonly requestedRecord = activityTarget();
   loading = true; saving = false; editing = false;
   errorMessage = ''; formError = ''; successMessage = '';
   customers: Customer[] = []; rates: Rate[] = []; sales: Sale[] = [];
@@ -309,6 +312,7 @@ export class SalesComponent implements OnInit, OnDestroy {
       this.pendingCustomerPayment=null;this.pendingCustomerExchange=null;this.customerPaymentError='';this.customerPaymentAmount='';this.customerPaymentReference='';
       this.outstandingExchangeEnabled=false;this.outstandingExchanges=[];
       this.customers=[];this.rates=[];this.sales=[];this.linesBySale.clear();this.paymentsBySale.clear();this.returnsBySale.clear();this.exchangesBySale.clear();this.customerBalances.clear();
+      this.billHistoryRequest++;this.billHistory=[];this.detailsSaleId=null;this.openBillId=null;
       this.receiptSale=null;this.receiptReturn=null;this.returnTarget=null;this.pendingReturn=null;this.pending=null;this.editing=false;this.requestId++;
       if (workspace) void this.load(); else { this.loading = false; this.errorMessage = 'Select a workspace.'; this.cdr.markForCheck(); }
     });
@@ -329,7 +333,18 @@ export class SalesComponent implements OnInit, OnDestroy {
       if (customerResult.error) throw new Error(`${customerResult.error.code ?? 'Supabase'}: ${customerResult.error.message}`);
       if (rateResult.error) throw new Error(`${rateResult.error.code ?? 'Supabase'}: ${rateResult.error.message}`);
       if (saleResult.error) throw new Error(`${saleResult.error.code ?? 'Supabase'}: ${saleResult.error.message}`);
-      const sales = (saleResult.data ?? []) as unknown as Sale[]; const ids = sales.map(s => s.id);
+      if (requestId !== this.requestId) return;
+      const target = this.requestedRecord(workspace.id);
+      const sales = (saleResult.data ?? []) as unknown as Sale[];
+      if (target && !sales.some(row => row.id === target)) {
+        const extra = await client.from('ss_sales' as any)
+          .select('id,customer_id,invoice_number,subtotal,taxable_subtotal,gst_percent,gst_amount,paid_total,created_at')
+          .eq('business_id',workspace.id).eq('id',target).maybeSingle();
+        if (requestId !== this.requestId) return;
+        if (extra.error || !extra.data) this.errorMessage='This bill is no longer available.';
+        else sales.unshift(extra.data as unknown as Sale);
+      }
+      const ids = sales.map(s => s.id);
       const linesController = new AbortController(); const paymentsController = new AbortController(); const returnsController = new AbortController(); const exchangesController = new AbortController(); const postingsController = new AbortController();
       const [lineResult,paymentResult,returnResult,exchangeResult,postingResult] = ids.length ? await Promise.all([
         this.withTimeout(client.from('ss_sale_lines' as any).select('id,sale_id,item_description,metal,purity,gross_weight_g,net_weight_g,unit_rate_per_gram,making_charge,making_charge_percent,line_total,gst_amount').eq('business_id',workspace.id).in('sale_id',ids).abortSignal(linesController.signal),'Loading bill items',()=>linesController.abort()),
@@ -353,6 +368,13 @@ export class SalesComponent implements OnInit, OnDestroy {
       this.paymentsBySale = this.group((paymentResult.data ?? []) as unknown as SalePayment[]);
       this.returnsBySale = this.group((returnResult.data ?? []) as unknown as SaleReturn[]);
       this.exchangesBySale = this.group((exchangeResult.data ?? []) as unknown as SaleExchange[]);
+      const linked = this.sales.find(row => row.id === target);
+      if (linked) {
+        this.billSearch = '';
+        this.openBillId = linked.id;
+        void this.toggleBillDetails(linked);
+        revealPanel('.bill-row.bill-open');
+      }
     } catch (error) { if (requestId === this.requestId) this.errorMessage = error instanceof Error ? error.message : 'Could not load sales.'; }
     finally { if (requestId === this.requestId) { this.loading = false; this.cdr.markForCheck(); } }
   }

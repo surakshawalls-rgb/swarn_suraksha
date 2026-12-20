@@ -250,13 +250,19 @@ export function normalizeNebula(value: unknown, metal: MetalCode, city: string):
   if (metadata['validation_passed'] !== true) throw new MarketRateError('VALIDATION_FAILED');
   const details = metadata['source_details'] == null ? null : asObject(metadata['source_details']);
   const engine = details?.['engine'] == null ? null : asObject(details['engine']);
-  if (metal === 'gold' && (!engine || engine['stale'] !== false || engine['rate_type'] !== 'live')) throw new MarketRateError('VALIDATION_FAILED');
+  // Current responses identify the quote at the top level. Older responses
+  // used source_details.engine. Never accept a benchmark as a city quote.
+  const retail = root['level'] === 'retail' && root['rate'] === 'live';
+  if (!retail && (root['level'] != null || root['rate'] != null)) throw new MarketRateError('INVALID_RATE_TYPE');
+  if (engine?.['rate_type'] != null && engine['rate_type'] !== 'live') throw new MarketRateError('INVALID_RATE_TYPE');
+  if (!retail && metal === 'gold' && (!engine || engine['stale'] !== false || engine['rate_type'] !== 'live')) throw new MarketRateError('VALIDATION_FAILED');
+  if (metadata['gst_included'] === false) throw new MarketRateError('VALIDATION_FAILED');
   if (engine?.['stale'] !== undefined && engine['stale'] !== false) throw new MarketRateError('STALE_MARKET_DATA');
   const ms = metadata['last_verified_against_market'];
   const iso = metadata['last_verified_against_market_iso'];
   if (ms != null && (typeof ms !== 'number' || !Number.isFinite(ms))) throw new MarketRateError('INVALID_RESPONSE');
   if (iso != null && (typeof iso !== 'string' || !/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(iso))) throw new MarketRateError('INVALID_RESPONSE');
-  const timestamp = validateMarketTimestamp(ms ?? iso);
+  const timestamp = validateMarketTimestamp(ms ?? iso ?? (retail ? root['timestamp'] : null));
   if (ms != null && iso != null && Math.abs(timestamp.getTime() - validateMarketTimestamp(iso).getTime()) > 1000) throw new MarketRateError('VALIDATION_FAILED');
   if (root['date'] !== getIndianMarketDate(timestamp)) throw new MarketRateError('VALIDATION_FAILED');
   const prices = asObject(root['prices']);

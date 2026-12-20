@@ -1,0 +1,51 @@
+<main class="ss-login-page signup" data-no-translate>
+  <div class="ss-login-container">
+    <nav aria-label="Account navigation">
+      <a routerLink="/login" [state]="{email: email.trim()}">← Back to sign in</a>
+      <a routerLink="/personal">Market rates</a>
+    </nav>
+    <section class="ss-card" aria-labelledby="signup-title">
+      <div class="brand"><img class="sw-coin" src="/swarna-coin.svg" width="40" height="40" alt="">SwarnaSuraksha</div>
+      @if (submitted) {
+        <div role="status">
+          <h1 id="signup-title">Check your email</h1>
+          <p>Open the verification link sent to <strong>{{email}}</strong> on this device to finish setting up your profile.</p>
+          <p>If you already have an account, sign in instead. Check your spam folder or request a new link on the sign-in page.</p>
+        </div>
+        <a class="ss-primary" routerLink="/login" [state]="{email: email}">Go to sign in</a>
+        <button class="ss-link" (click)="submitted=false">Use a different email</button>
+      } @else {
+        <h1 id="signup-title">Create your account</h1>
+        <p>Set up your personal profile. You can apply for business access after signing in.</p>
+        <button type="button" class="ss-google" (click)="createWithGoogle()" [disabled]="!!busy">
+          <svg viewBox="0 0 48 48" class="ss-google-icon" aria-hidden="true">
+          <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
+          <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.6l-6.6-5c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/>
+          <path fill="#FBBC05" d="M12.6 27.9a12 12 0 0 1 0-7.8v-5.2H5.8a20 20 0 0 0 0 18.2z"/>
+          <path fill="#EA4335" d="M24 11.7c3 0 5.6 1 7.7 3l5.8-5.8A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 14.9l6.8 5.2C14.2 15.3 18.7 11.7 24 11.7z"/>
+        </svg>
+          {{busy==='google' ? 'Opening Google…' : 'Continue with Google'}}
+        </button>
+        <div class="ss-divider">or sign up with email</div>
+        <form class="ss-form" #form="ngForm" (ngSubmit)="submit(form)" novalidate>
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="name" name="name" [(ngModel)]="fullName" required maxlength="100">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email" required email maxlength="254">
+          <label for="mobile">Mobile number <span>(optional)</span></label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="tel-national" placeholder="10-digit Indian mobile number" [(ngModel)]="mobile">
+          <label for="password">Password</label>
+          <input id="password" name="password" autocomplete="new-password" [type]="show ? 'text' : 'password'" [(ngModel)]="password" required aria-describedby="rules">
+          <small id="rules">Use at least 8 characters with uppercase and lowercase letters, a number and a symbol.</small>
+          <label for="repeat">Confirm password</label>
+          <input id="repeat" name="repeat" autocomplete="new-password" [type]="show ? 'text' : 'password'" [(ngModel)]="repeat" required>
+          <label class="show"><input type="checkbox" name="show" [(ngModel)]="show"> Show passwords</label>
+          <div class="ss-alert error" role="alert" *ngIf="error">{{error}}</div>
+          <button class="ss-primary" type="submit" [disabled]="!!busy">{{busy==='email' ? 'Creating account…' : 'Create account'}}</button>
+        </form>
+        <p class="signin">Already have an account? <a routerLink="/login" [state]="{email: email.trim()}">Sign in</a></p>
+      }
+    </section>
+    <app-developer-credit />
+  </div>
+</main>

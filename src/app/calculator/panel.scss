@@ -1,0 +1,489 @@
+dialog {
+  --paper: #fffdf8;
+  --ink: #30281e;
+  --soft: #f4eee3;
+  --key: #fff;
+  --accent: #744608;
+  --tint: #ffefc9;
+  --line: #e8dcca;
+  position: fixed;
+  inset: min(3dvh, 24px) 18px auto auto;
+  margin: 0;
+  width: min(388px, 100vw);
+  max-width: 100vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px/1.4 'DM Sans',
+    sans-serif;
+  border-radius: 22px;
+  box-shadow: 0 16px 70px #27160238;
+  z-index: 10000;
+  overflow: hidden;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: rise 0.2s ease-out;
+}
+:host-context(html[data-ss-theme='dark']) dialog {
+  --paper: #202522;
+  --ink: #fff5e4;
+  --soft: #323833;
+  --key: #292e2a;
+  --accent: #ffd783;
+  --tint: #4d3c22;
+  --line: #48483d;
+}
+dialog::backdrop {
+  background: #15150f66;
+}
+header,
+.row,
+nav,
+.line,
+aside,
+.pref {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+header {
+  flex: none;
+  padding: 6px 12px;
+  background: linear-gradient(115deg, #122b23, #264634);
+  color: #ffebbd;
+  touch-action: none;
+  cursor: move;
+}
+header b {
+  margin-right: auto;
+  font:
+    700 21px Georgia,
+    serif;
+}
+.body {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 10px 14px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--key);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 8px;
+  min-height: 42px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #bc8d34;
+  outline-offset: -2px;
+}
+button:active {
+  filter: brightness(0.9);
+}
+header button,
+aside button {
+  background: transparent;
+  color: inherit;
+  border-color: #ffebbd55;
+}
+.closeCalc {
+  font-size: 22px;
+  width: 42px;
+  border: none;
+  padding: 0;
+}
+nav,
+.row {
+  margin: 0 0 10px;
+}
+nav {
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 13px;
+}
+nav button,
+.row button {
+  flex: 1;
+  font-size: 13px;
+}
+nav button {
+  background: none;
+  border: 0;
+  padding: 4px;
+}
+button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--key);
+  box-shadow: 0 1px 6px #361c0014;
+}
+section,
+article {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 9px;
+}
+section {
+  background: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+input,
+select {
+  width: 100%;
+  font-size: 16px;
+}
+section input {
+  min-height: 27px;
+  padding: 0;
+  text-align: right;
+  color: var(--accent);
+  border: none;
+  background: none;
+  cursor: text;
+  caret-color: currentColor;
+}
+output {
+  display: block;
+  text-align: right;
+  font-size: 30px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+output.long {
+  font-size: 19px;
+}
+.pad,
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.pad button {
+  padding: 3px;
+  font-size: 20px;
+  min-height: 0;
+  height: clamp(32px, calc((94dvh - 258px) / 8), 53px);
+  line-height: 1.1;
+}
+.pad .op,
+.apply {
+  background: var(--tint);
+  color: var(--accent);
+}
+.pad .memory,
+.pad .aux {
+  font-size: 14px;
+  color: var(--accent);
+  border: none;
+  background: var(--soft);
+}
+.pad .memory {
+  height: clamp(32px, 5.4dvh, 42px);
+}
+.equals {
+  grid-column: auto;
+  background: #185440;
+  color: white;
+  border: none;
+}
+.apply {
+  width: 100%;
+  margin-top: 10px;
+}
+.pref {
+  margin: 18px 0 6px;
+  font-size: 13px;
+}
+.pref input {
+  width: 18px;
+  min-height: 20px;
+  accent-color: var(--accent);
+}
+.inputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+}
+.inputs label {
+  min-width: 0;
+  font-size: 13px;
+}
+.inputs input,
+.inputs select {
+  display: block;
+  margin-top: 4px;
+}
+small {
+  display: block;
+  margin-bottom: 7px;
+}
+.line {
+  justify-content: space-between;
+  padding: 5px;
+  overflow-wrap: anywhere;
+}
+.line:last-child,
+.row .answer {
+  color: var(--accent);
+  font-size: 17px;
+}
+.row .answer {
+  flex: 1 1 45%;
+  overflow-wrap: anywhere;
+}
+.formula {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+aside {
+  padding: 8px 15px;
+  background: #214337;
+  color: white;
+  justify-content: space-between;
+}
+.previous {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 27px;
+  text-align: right;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+}
+.pin {
+  width: 42px;
+}
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+}
+@media (max-width: 720px) {
+  dialog {
+    width: 100%;
+    max-height: calc(96dvh - env(safe-area-inset-top));
+    inset: auto 0 0 !important;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header {
+    padding: 11px 12px 5px;
+  }
+  .pin {
+    display: none;
+  }
+  header:before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 45%;
+    width: 10%;
+    height: 3px;
+    background: #fff8;
+    border-radius: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
+@media print {
+  dialog[open] {
+    display: none;
+  }
+}
+
+.pad .save,
+.note button {
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid var(--line);
+}
+.pad button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.pad .equals {
+  font-size: 25px;
+}
+.pad button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px #b48236;
+}
+nav button[aria-pressed='true'] {
+  background: #21513f;
+  color: white;
+}
+.standard section {
+  padding: 7px 12px;
+}
+.standard output {
+  line-height: 1.2;
+}
+.exports {
+  margin: 10px 0 16px;
+}
+.exports .danger {
+  flex: 1.6;
+}
+article .row button:not(.answer) {
+  flex: 0 0 auto;
+  min-width: 42px;
+}
+article .row .answer {
+  text-align: left;
+}
+article .formula {
+  padding: 4px 0;
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+article small {
+  margin: 0;
+  color: var(--accent);
+}
+.note {
+  display: flex;
+  gap: 6px;
+}
+.note button {
+  white-space: nowrap;
+  flex: none;
+  font-size: 13px;
+}
+.note input {
+  flex: 1;
+  min-width: 0;
+}
+@media (min-height: 701px) and (max-width: 720px) {
+  .pad button:not(.memory) {
+    height: clamp(44px, 6dvh, 52px);
+  }
+}
+.danger {
+  color: #a12d28;
+  background: #fff4ef;
+  border-color: #ebc4bc;
+}
+h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 15px 0 8px;
+}
+@media (max-height: 700px) {
+  header {
+    padding: 4px 10px;
+  }
+  header button,
+  nav button {
+    min-height: 34px;
+    padding-block: 3px;
+  }
+  header b {
+    font-size: 18px;
+  }
+  .body {
+    padding: 7px 10px;
+  }
+  nav,
+  .standard section {
+    margin-bottom: 6px;
+  }
+  .standard section {
+    padding: 4px 10px;
+  }
+  .standard input,
+  .standard .previous {
+    min-height: 20px;
+    font-size: 14px;
+  }
+  .standard output {
+    font-size: 24px;
+  }
+  .standard output.long {
+    font-size: 16px;
+  }
+  .pad {
+    gap: 4px;
+  }
+  .pad button {
+    height: clamp(31px, calc((94dvh - 202px - env(safe-area-inset-bottom)) / 8), 48px);
+    font-size: 18px;
+  }
+  .pad .memory,
+  .pad .aux {
+    font-size: 13px;
+  }
+  .pad .equals {
+    font-size: 22px;
+  }
+  .standard .apply {
+    min-height: 34px;
+    padding: 4px;
+    margin-top: 5px;
+  }
+  .standard:has(.apply) .pad button {
+    height: clamp(30px, calc((94dvh - 244px) / 8), 44px);
+  }
+}
+@media (max-height: 700px) and (max-width: 720px) {
+  header {
+    padding-top: 10px;
+  }
+}
+@media (max-height: 475px) and (min-width: 540px) {
+  dialog:has(.standard) {
+    width: min(630px, 100vw);
+  }
+  .body.standard {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 8px;
+    align-content: start;
+  }
+  .standard nav {
+    grid-column: 1;
+    display: grid;
+    margin: 0;
+  }
+  .standard section {
+    grid-column: 1;
+  }
+  .standard .pad {
+    grid-column: 2;
+    grid-row: 1/5;
+  }
+  .standard .pad button,
+  .standard:has(.apply) .pad button {
+    height: clamp(28px, calc((94dvh - 100px) / 8), 42px);
+  }
+  .standard .apply {
+    grid-column: 1;
+  }
+}

@@ -3,6 +3,7 @@ node_modules/
 dist/
 .angular/
 .test-build/
+.test-build-push/
 out-tsc/
 coverage/
 supabase/.temp/

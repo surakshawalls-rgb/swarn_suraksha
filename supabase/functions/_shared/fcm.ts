@@ -153,14 +153,14 @@ export async function fetchAccessToken(account: ServiceAccount, fetchFn: FetchFn
 // Message
 // ---------------------------------------------------------------------------------------------
 
-/** App versions 1.1.0 and newer contain the native rate-card renderer. Anything older (or unknown) gets the classic notification. */
+/** Earlier renderers print prices and purity directly onto the bitmap. Use a text preview until 1.5. */
 export function isRichClient(appVersion: string | null | undefined): boolean {
   if (typeof appVersion !== 'string') return false;
   const match = /^(\d+)(?:\.(\d+))?(?:\.(\d+))?$/.exec(appVersion.trim());
   if (!match) return false;
   const major = Number(match[1]);
   const minor = Number(match[2] ?? 0);
-  return major > 1 || (major === 1 && minor >= 1);
+  return major > 1 || (major === 1 && minor >= 5);
 }
 
 /**
@@ -176,7 +176,7 @@ export function buildFcmMessage(token: string, alert: RateAlert, client: FcmClie
     message: {
       token,
       notification: { title: alert.title, body: alert.body },
-      data: { ...alert.data },
+      data: { type: "rate_preview", url: alert.data.url, test: alert.data.test },
       android: {
         priority: 'HIGH',
         ttl: ALERT_TTL,

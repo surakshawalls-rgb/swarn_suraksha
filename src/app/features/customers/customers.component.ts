@@ -1,3 +1,4 @@
+import { activityTarget } from '../dashboard/activity-target';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -96,6 +97,7 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
   `
 })
 export class CustomersComponent implements OnInit, OnDestroy {
+  private readonly requestedRecord = activityTarget();
   loading = true;
   saving = false;
   editing = false;
@@ -190,6 +192,20 @@ export class CustomersComponent implements OnInit, OnDestroy {
       if (result.error) throw new Error(`${result.error.code ?? 'Supabase'}: ${result.error.message}`);
       if(requestId!==this.loadRequestId)return;
       this.customers = (result.data ?? []) as Customer[];
+      const businessId = this.workspace.id;
+      const target = this.requestedRecord(businessId);
+      if (target) {
+        let customer = this.customers.find(row => row.id === target);
+        if (!customer) {
+          const extra = await client.from('customers')
+            .select('id, customer_code, full_name, phone, email, address, notes, status, created_at')
+            .eq('business_id',businessId).eq('id',target).maybeSingle();
+          if (requestId !== this.loadRequestId) return;
+          if (!extra.error && extra.data) customer = extra.data as Customer;
+        }
+        if (customer) void this.openStatement(customer);
+        else this.errorMessage='This customer is no longer available.';
+      }
     } catch (error) {
       if(requestId===this.loadRequestId)this.errorMessage = error instanceof Error ? error.message : 'Could not load customer records.';
     } finally {

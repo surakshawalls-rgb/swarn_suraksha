@@ -34,9 +34,11 @@ export class WorkspaceService {
     if (this.profilesReady.has(user.id)) return user;
     const metadata = user.user_metadata ?? {};
     const displayName = (metadata['full_name'] ?? metadata['name']) as string | undefined;
+    const mobile = metadata['profile_mobile'];
     const profile = await this.runRequest('Saving your user profile', signal => client.from('user_profiles').upsert({
         user_id: user.id,
-        ...(displayName ? { display_name: displayName } : {})
+        ...(displayName ? { display_name: displayName } : {}),
+        ...(typeof mobile === 'string' && /^[6-9][0-9]{9}$/.test(mobile) ? { mobile_number: mobile } : {})
       }, { onConflict: 'user_id' }).abortSignal(signal));
     if (profile.error) throw this.describe('Saving your user profile', profile.error);
     this.profilesReady.add(user.id);
