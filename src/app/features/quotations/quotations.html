@@ -1,0 +1,92 @@
+<header class="quote-head">
+ <div><small>SALES &nbsp; / &nbsp; ESTIMATES</small><h1>Quotation</h1></div>
+ <div class="ticker">
+  <div><small>24K GOLD · GST INCLUDED</small>
+   <strong>{{gold?money(inclusive(gold,q.gst)):'—'}} <span>/ g</span></strong>
+   <span>{{fetching?'Checking rates…':gold && updated?('Updated '+(updated|date:'d MMM, h:mm a':'+0530')+' IST'):'Market rate unavailable'}}</span>
+  </div>
+  <button aria-label="Refresh market rates" title="Refresh market rates" [disabled]="busy||fetching" (click)="fetchRates(true)">
+   <svg viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11A8 8 0 0 0 5 8m-1 5a8 8 0 0 0 15 3"/></svg>
+  </button>
+ </div>
+</header>
+@if(rateStatus){<p class="notice" role="status">{{rateStatus}}</p>}
+@if(message){<p class="notice" role="status">{{message}}</p>}
+@if(business){
+ @let summary=totals;
+ <fieldset [disabled]="busy" class="layout">
+  <div class="entry">
+   <section>
+    <h2>{{previous?'Revise estimate':'Estimate details'}}</h2>
+    <div class="fields">
+     <label>Customer<input placeholder="Walk-in" [(ngModel)]="q.customer"></label>
+     <label>Valid through (IST)<input type="date" [(ngModel)]="q.valid" [min]="today()"></label>
+    </div>
+   </section>
+   <section>
+    <div class="between"><h2>Items <span>{{q.lines.length}}</span></h2><button class="light" (click)="addItem()" [disabled]="q.lines.length>=100">+ Add item</button></div>
+    @for(l of q.lines;track l;let i=$index){
+     <div class="item">
+      <div class="between"><small>ITEM {{i+1}}</small>@if(q.lines.length>1){<button class="text" (click)="q.lines.splice(i,1)">Remove</button>}</div>
+      <div class="fields item-fields">
+       <label class="description">Description<input placeholder="e.g. Wedding ring" [(ngModel)]="l.description"></label>
+       <label>Metal<select [(ngModel)]="l.metal" (ngModelChange)="changeMetal(l)"><option value="gold">Gold</option><option value="silver">Silver</option></select></label>
+       <label>Purity
+         @if(l.metal==='gold'){
+          <select [(ngModel)]="l.purity" (ngModelChange)="changePurity(l)">
+           @for(k of ['24K','22K','20K','18K','16K'];track k){<option>{{k}}</option>}
+           @if(!['24K','22K','20K','18K','16K'].includes(l.purity)){<option>{{l.purity}}</option>}
+          </select>
+         }@else{<input [(ngModel)]="l.purity">}
+       </label>
+       <label>Net weight (g)<input inputmode="decimal" placeholder="0.0000" [(ngModel)]="l.grams"></label>
+       <label class="unit">₹ per gram incl. {{q.gst}}% GST
+        <input inputmode="decimal" placeholder="0.00" [ngModel]="price(l)" (ngModelChange)="typePrice(l,$event)">
+       </label>
+       @if(l.metal==='gold'){<label>Making (%)<input inputmode="decimal" [(ngModel)]="l.making"></label>}
+      </div>
+      <div class="between line-note">
+       <span>{{source(l)}} @if(gold && source(l)!=='Market rate'){<button class="text" (click)="useRate(l)">Use market rate</button>}</span>
+       @if(summary){<b>{{money(summary.lines[i])}} before GST</b>}
+      </div>
+     </div>
+    }
+    <label>Terms <span>Optional</span><textarea rows="2" placeholder="Add conditions for the customer" [(ngModel)]="q.terms"></textarea></label>
+   </section>
+  </div>
+  <aside>
+    <h2>Estimate summary</h2>
+    <div class="between"><span>Items &amp; making</span><b>{{summary?money(summary.net):'—'}}</b></div>
+    <div class="between"><span>GST ({{q.gst}}%)</span><b>{{summary?money(summary.tax):'—'}}</b></div>
+    <div class="total"><small>TOTAL INCLUDING GST</small><strong>{{summary?money(summary.total):'₹ —'}}</strong></div>
+    <p>{{!summary?'Complete the item details to see the total.':!q.valid||q.valid < today()?'Choose a valid expiry date.':'GST is included once in the total.'}}</p>
+    <button class="primary" [disabled]="!summary||!q.valid||q.valid < today()" (click)="finalize()">Finalize estimate</button>
+    <button (click)="save()">Save draft on device</button>
+    <p>Stock and Khata stay unchanged until you post an invoice.</p>
+  </aside>
+ </fieldset>
+ <section class="history">
+  <div class="between"><h2>Recent estimates</h2><button (click)="refresh()">Refresh</button></div>
+  @for(s of rows;track s.id){
+   <article>
+    <div class="between">
+     <div><small>E-{{s.number}}</small><h3>{{details(s).customer||'Walk-in'}}</h3></div>
+     <div class="amount"><b>{{money(s.total)}}</b><span>{{s.sale_id?'Converted':details(s).valid < today()?'Expired':s.accepted_at?'Accepted':'Finalized'}}</span></div>
+    </div>
+    <p>Valid through {{details(s).valid|date:'d MMM y'}}</p>
+    @for(item of details(s).lines;track $index){
+     <div class="summary-line">{{item.description}} · {{item.grams}} g × {{money(inclusive(item.rate,details(s).gst))}}/g incl. GST · {{item.making}}% making</div>
+    }
+    @if(s.accepted_at&&!s.sale_id&&details(s).valid>=today()){<p>Open New invoice and load estimate {{s.number}} to convert it.</p>}
+    <div class="actions">
+     <button [disabled]="busy" (click)="copy(s,true)">Revise</button>
+     <button [disabled]="busy" (click)="copy(s,false)">Duplicate</button>
+     <button class="light" [disabled]="busy" (click)="pdf(s)">Export PDF</button>
+     @if(!s.accepted_at && details(s).valid>=today()){<button class="primary" [disabled]="busy" (click)="accept(s)">Record acceptance</button>}
+    </div>
+   </article>
+  }@empty{<p>No estimates to display.</p>}
+ </section>
+}
+
+

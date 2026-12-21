@@ -1,0 +1,157 @@
+<section aria-label="Calendar">
+  <header>
+    <button aria-label="Previous month" (click)="move(-1)" [disabled]="dates[0] === '1900-01-01'">‹</button>
+    <strong aria-live="polite">{{ label }}</strong>
+    <button aria-label="Next month" (click)="move(1)" [disabled]="dates[0] === '2100-12-01'">›</button>
+    <button (click)="go(today)">Today</button>
+  </header>
+  <div class="settings">
+    <label
+      ><input type="checkbox" role="switch" [(ngModel)]="extra" (ngModelChange)="preferences()" /> पंचांग और
+      त्योहार</label
+    >
+    @if (extra) {
+      <select aria-label="Panchang city" [(ngModel)]="city" (ngModelChange)="preferences()">
+        @for (c of cityNames; track c) {
+          <option>{{ c }}</option>
+        }
+      </select>
+    }
+    <input
+      type="date"
+      min="1900-01-01"
+      max="2100-12-31"
+      aria-label="Jump to date"
+      [ngModel]="day"
+      (ngModelChange)="go($event)"
+    />
+  </div>
+  <div class="grid">
+    @for (w of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; track w) {
+      <b>{{ w }}</b>
+    }
+    @for (d of dates; track d) {
+      @let a = data[d];
+      <button
+        class="date"
+        [style.grid-column-start]="$first ? offset : null"
+        [class.selected]="d === day"
+        [attr.aria-current]="d === today ? 'date' : null"
+        [attr.aria-pressed]="d === day"
+        [attr.aria-label]="
+          d +
+          ' · ' +
+          events[d].length +
+          ' events ' +
+          (a?.festivals?.[0]?.name || '') +
+          (a?.panchak ? ' पंचक' : '')
+        "
+        (click)="open(d)"
+      >
+        <span>{{ +d.slice(8) }}</span>
+        @if (events[d].length) {
+          <span class="event-title">{{ events[d][0].note.content.title || "Event" }}</span>
+        }
+        @if (extra) {
+          <small>{{ a?.festivals?.[0]?.name || a?.short || " " }}</small>
+        }
+        <div class="marks">
+          @if (events[d].length) {
+            <i class="event">●{{ events[d].length }}</i>
+          }
+          @if (a?.festivals?.length) {
+            <i class="fest">◆</i>
+          }
+          @if (a?.panchak) {
+            <i class="panch">पं</i>
+          }
+        </div>
+      </button>
+    }
+  </div>
+  <footer>
+    <span><i class="event">●</i> Events</span>
+    @if (extra) {
+      <span><i class="fest">◆</i> त्योहार / अवकाश</span><span><i class="panch">पं</i> पंचक</span>
+    }
+  </footer>
+  @if (loading) {
+    <small role="status">Calculating Panchang…</small>
+  }
+  @if (error) {
+    <button (click)="load()">Retry Panchang</button>
+  }
+  @if (extra && data[day]; as a) {
+    @for (f of a.festivals; track $index) {
+      <button class="chip" (click)="open(day)">{{ f.name }}</button>
+    }
+  }
+  <button class="details" (click)="open(day)">{{ longDate }} <span>Details ›</span></button>
+</section>
+<dialog [class.expanded]="extra" #detail aria-labelledby="date-title">
+  <header>
+    <strong id="date-title">{{ longDate }}</strong><button aria-label="Close" (click)="detail.close()">
+      ×
+    </button>
+  </header>
+  <div class="dialog-body"><div class="day-events"><div class="caption">AGENDA · IST</div><h3>{{ scope }} events</h3>
+  @for (e of events[day]; track e.note.id) {
+    @let c = e.note.content;
+    <article>
+      <strong>{{ c.schedule?.time || "All day" }} · {{ c.title || "Event" }}</strong>
+      <small>{{ c.schedule?.state }} {{ e.pending ? " · Pending sync" : "" }}</small>
+      @for (b of c.blocks; track $index) {
+        <p>{{ b.kind === "check" ? (b.checked ? "☑ " : "☐ ") : "" }}{{ b.text }}</p>
+      }
+    </article>
+  } @empty {
+    <p>{{ ready ? "No events for this date." : "Events unavailable or still loading." }}</p>
+  }
+  <button class="chip" [disabled]="!ready" (click)="add()">+ Add event</button>
+  <label class="toggle"
+    ><input type="checkbox" role="switch" [(ngModel)]="extra" (ngModelChange)="preferences()" /> पंचांग और
+    त्योहार</label
+  >
+  @if (extra) {
+    @if (data[day]; as a) {
+      <h3>त्योहार और अवकाश</h3>
+      @for (f of a.festivals; track $index) {
+        <article>
+          <strong>{{ f.name }}</strong>
+          <p>{{ f.info }}</p>
+        </article>
+      } @empty {
+        <p>कोई सूचीबद्ध पर्व नहीं</p>
+      }
+      <div class="panchak-info"><h3>पंचक</h3>
+      @if (a.panchak; as p) {
+        <p>आरंभ {{ p.from }} · समाप्ति {{ p.to }} IST</p>
+      } @else {
+        <p>इस दिन पंचक नहीं है।</p>
+      }
+      </div>
+    } }
+    </div>
+    @if(extra){ @if(data[day];as a){ <div class="day-almanac">
+       <div class="caption">{{city}} · IST</div>
+       <h3>हिन्दी पंचांग</h3>
+      <small>सूर्योदय से अगली सुबह तक · अनुमानित समय IST · लाहिड़ी</small>
+      <dl>
+        @for (row of a.rows; track row[0]) {
+          <dt>{{ row[0] }}</dt>
+          <dd>{{ row[1] }}</dd>
+        }
+      </dl>
+      <small>पर्व और अवकाश क्षेत्र के अनुसार बदल सकते हैं।</small>
+      @if (source) {
+        <a [href]="source" target="_blank" rel="noopener noreferrer">केंद्र सरकार अवकाश सूची · दिल्ली</a>
+      }
+    </div>} @else if (error) {
+      <button (click)="load()">Retry Panchang</button>
+    } @else {
+      <p role="status">Calculating Panchang…</p>
+    }
+  }
+</div></dialog>
+
+

@@ -1,3 +1,4 @@
+import { workspaceTools } from '../../core/workspace-flags';
 import { BusinessHeaderComponent } from './business-header.component';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
@@ -66,6 +67,12 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
           <a routerLink="/dashboard/customers" routerLinkActive="selected"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19v-1.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V19M16 5.5a3 3 0 0 1 0 5.8M17 13h.5a3 3 0 0 1 3 3V19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Customers &amp; Khata</span></a>
           <a routerLink="/dashboard/girvi" routerLinkActive="selected"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg><span>Girvi</span></a>
           <a routerLink="/dashboard/stock" routerLinkActive="selected"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5ZM4 8.5V17l8 4 8-4V8.5M12 13v8M8 6.2l8 4.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Stock</span></a>
+        @for (tool of tools; track tool.path) {
+          <a [routerLink]="tool.path" [queryParams]="{business:activeWorkspace?.id}" routerLinkActive="selected">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path [attr.d]="tool.icon"/></svg>
+            <span>{{tool.label}}</span>
+          </a>
+        }
         <a class="manage-account" routerLink="/account">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/>
@@ -94,6 +101,12 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
           </select>
         </label>
         <a class="more-item" routerLink="/dashboard/stock" (click)="moreOpen = false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5ZM4 8.5V17l8 4 8-4V8.5M12 13v8M8 6.2l8 4.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Stock</span></a>
+        @for (tool of tools; track tool.path) {
+          <a class="more-item" [routerLink]="tool.path" [queryParams]="{business:activeWorkspace?.id}" (click)="moreOpen = false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path [attr.d]="tool.icon"/></svg>
+            {{tool.label}}
+          </a>
+        }
         <a class="more-item manage-account" routerLink="/account" (click)="moreOpen = false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/>
@@ -228,6 +241,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
   `]
 })
 export class WorkspaceShellComponent implements OnInit, OnDestroy {
+  readonly tools = workspaceTools;
   loading = true;
   busy = false;
   errorMessage = '';

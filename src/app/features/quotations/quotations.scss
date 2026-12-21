@@ -1,0 +1,58 @@
+:host{display:block;container-type:inline-size;max-width:1280px;margin:auto;padding:clamp(12px,2.4vw,32px);--sheet:#fff;--ink:#1b372d;--hint:#52695f;--border:#dce6df;--wash:#f1f6f2;--brass:#916728;color:var(--ink);font:14px/1.5 'DM Sans',sans-serif}
+:host-context([data-ss-theme=dark]){--sheet:#192c26;--ink:#f4f5e9;--hint:#b4c8be;--border:#365045;--wash:#233c32;--brass:#f0ce86;color-scheme:dark}
+*{min-width:0;box-sizing:border-box}
+h1,h2,h3,p{margin:0;color:inherit;overflow-wrap:anywhere}
+h1,h2{font:600 23px/1.3 'Playfair Display',Georgia,serif}
+h1{font-size:clamp(27px,4cqw,38px);color:#fff9e8}h3{font-size:18px}
+h2 span,.amount span{display:inline-block;font:600 12px 'DM Sans',sans-serif;padding:5px 9px;background:var(--wash);border-radius:15px;vertical-align:middle}
+small{font-size:11px;letter-spacing:1.35px;font-weight:700;color:var(--brass)}
+.quote-head,.between,.actions,.ticker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.quote-head,.between{justify-content:space-between}
+.quote-head{border-radius:20px;padding:clamp(20px,3cqw,32px);background:radial-gradient(circle at 85% 125%,#39785a,transparent 48%),#163a2e;color:white}
+.quote-head small{color:#f4d289}
+.ticker{gap:20px}
+.ticker span{font-size:12px;color:#e2efe5;font-weight:400}
+.ticker strong,.total strong{display:block;font-size:clamp(23px,3cqw,29px);line-height:1.3;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.ticker button{background:#ffffff16;border-color:#ffffff47;padding:10px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:20px;vertical-align:middle}
+.layout,.entry,.fields{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.layout{margin:18px 0;border:0;padding:0;align-items:start}
+section,aside{background:var(--sheet);border:1px solid var(--border);box-shadow:0 4px 16px #152d2408;border-radius:18px;padding:clamp(16px,2cqw,26px)}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.item,article{border-top:1px solid var(--border);margin-top:16px;padding:16px 0}
+.item-fields{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.description,.unit{grid-column:span 2}
+label{display:block;font-weight:600;font-size:13px}
+label span{font-weight:400;color:var(--hint)}
+input,button,select,textarea{font:inherit;font-size:14px;color:inherit;background:var(--sheet);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-height:44px;max-width:100%}
+label input,label select,label textarea{display:block;width:100%;font-weight:400;margin-top:6px;box-shadow:none!important}
+textarea{resize:vertical}
+button{cursor:pointer;font-size:13px;font-weight:600}
+button:hover:not(:disabled){filter:brightness(.94)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #c79d4f;outline-offset:2px}
+button.primary{background:#19523d;border-color:transparent;color:white}
+button.light,.notice{background:var(--wash)}
+button.text{color:var(--brass);border:0;min-height:34px;padding:4px 8px}
+p,.line-note{font-size:13px;color:var(--hint);margin:12px 0}
+.line-note{margin-bottom:0}
+.notice{padding:10px 15px;border-radius:12px}
+aside{border-top:3px solid #c19b51}
+aside h2{margin-bottom:20px}
+aside .between{margin:10px 0}
+.total{background:var(--wash);padding:15px;border-radius:12px;margin:18px 0}
+aside button{width:100%;margin-top:8px}
+.amount{text-align:right}
+.amount b{display:block;font-size:19px;margin-bottom:3px}
+.summary-line{overflow-wrap:anywhere}
+.actions{margin-top:16px;gap:8px}
+article:last-child{padding-bottom:0}
+@container(min-width:930px){.layout{grid-template-columns:minmax(0,1fr) minmax(305px,30%)}aside{position:sticky;top:18px}}
+@container(max-width:650px){
+ .item-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .unit{grid-column:1/-1}
+ .item-fields label:last-child:not(.unit){grid-area:3/2}
+ .ticker{width:100%;border-top:1px solid #ffffff33;padding-top:12px;justify-content:space-between}
+ .fields{gap:10px}
+}
+@container(max-width:440px){.fields:not(.item-fields){grid-template-columns:1fr}h2{font-size:20px}.actions button{flex:1 1 44%}}

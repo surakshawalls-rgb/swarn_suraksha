@@ -1,3 +1,4 @@
+import { workspaceFlags } from './core/workspace-flags';
 import { Routes } from '@angular/router';
 import { authGuard, businessGuard, guestRatesGuard } from './core/auth/auth.guard';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
@@ -28,6 +29,10 @@ export const routes: Routes = [
     canActivate: [businessGuard],
     canActivateChild: [businessGuard],
     children: [
+      { path: 'assistant', canMatch: [() => workspaceFlags.assistant], loadComponent: () => import('./features/assistant/assistant.component').then(m => m.AssistantComponent) },
+      { path: 'quotations', canMatch: [() => workspaceFlags.quotations], loadComponent: () => import('./features/quotations/quotations.component').then(m => m.QuotationsComponent) },
+      { path: 'calendar', data:{calendar:true}, canMatch: [() => workspaceFlags.calendar], loadComponent: () => import('./features/diary/diary.component').then(m => m.DiaryComponent) },
+      { path: 'diary', canMatch: [() => workspaceFlags.diary], loadComponent: () => import('./features/diary/diary.component').then(m => m.DiaryComponent) },
       { path: '', pathMatch: 'full', component: DashboardComponent },
       { path: 'customers', component: CustomersComponent },
       { path: 'sales', component: SalesComponent },

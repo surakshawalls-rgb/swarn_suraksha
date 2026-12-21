@@ -6,9 +6,14 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 type PaymentProfile = { business_id:string; qr:string; upi:string; beneficiary:string; bank:string; account_no:string; ifsc:string };
+type DiaryRow = {id:string; author_id:string; business_id:string|null; content:Json; version:number; mutation:string; updated_at:string};
 export interface Database {
   public: {
     Tables: {
+      ss_festival_calendar: { Row:{observed_on:string;festival_key:string;name_hi:string;category:'holiday'|'observance'|'festival';details:string;source:string;reference_city:string;time_zone:string}; Insert:never; Update:never; Relationships:[] };
+      ss_estimates: { Row:{id:string;business_id:string;author_id:string;number:number;previous:string|null;shop:string;details:Json;total:string|number;created_at:string;accepted_at:string|null;accepted_by:string|null;sale_id:string|null;converted_by:string|null;converted_at:string|null}; Insert:never; Update:never; Relationships:[] };
+      ss_diary_audio: { Row:{id:string; note_id:string; uploader:string; path:string; ready:boolean; created_at:string}; Insert:never; Update:never; Relationships:[] };
+      ss_diary: { Row:DiaryRow; Insert:never; Update:never; Relationships:[] };
       ss_payment_profiles: { Row:PaymentProfile; Insert:PaymentProfile; Update:Partial<PaymentProfile>; Relationships:[] };
       ss_business_applications: {
         Row: { id: string; business_name: string; status: string; rejection_reason: string | null; created_at: string };
@@ -181,6 +186,14 @@ export interface Database {
     };
     Views: Record<string, never>;
     Functions: {
+      is_business_member: {Args:{target_business_id:string};Returns:boolean};
+      ss_convert_estimate: {Args:Database['public']['Functions']['ss_post_sale_with_exchange']['Args'] & {p_estimate:string};Returns:string};
+      ss_finalize_estimate: {Args:{p_id:string;p_business:string;p_previous:string|null;p_details:Json;p_expected:string};Returns:string};
+      ss_accept_estimate: {Args:{p_id:string;p_business:string};Returns:undefined};
+      ss_follow_up: { Args:{p_business:string;p_customer:string;p_due:string|null}; Returns:undefined };
+      ss_follow_up_agenda: { Args:{p_business:string;p_through:string}; Returns:{customer_id:string;customer_name:string;due:string;balance:string}[] };
+      ss_audio_action: { Args:{p_note:string;p_id:string;p_action:string;p_ext:string}; Returns:string };
+      ss_save_diary: { Args:{p_id:string; p_business:string|null; p_content:Json; p_version:number; p_mutation:string; p_actor:string}; Returns:DiaryRow };
       ss_get_account_access: { Args: Record<string, never>; Returns: Json };
       ss_get_authentication_status: { Args: Record<string, never>; Returns: Json };
       ss_complete_legacy_password_migration: { Args: { p_business_id: string }; Returns: Json };

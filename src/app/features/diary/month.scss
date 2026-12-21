@@ -1,0 +1,371 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  color: var(--text);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+section,
+dialog {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  color: inherit;
+  padding: clamp(12px, 3.3cqw, 24px);
+  box-shadow: var(--lift);
+}
+header,
+.settings,
+footer,
+.marks,
+label,
+.details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header strong {
+  flex: 1;
+  text-align: center;
+  font:
+    600 clamp(17px, 4cqw, 25px)/1.25 "Playfair Display",
+    Georgia,
+    serif;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  min-height: 40px;
+  padding: 5px 10px;
+  cursor: pointer;
+  max-width: 100%;
+}
+button,
+select {
+  font-size: 13px;
+  font-weight: 600;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #c09b58;
+  outline-offset: 1px;
+}
+button:disabled {
+  opacity: 0.5;
+}
+header button[aria-label] {
+  font-size: 24px;
+  width: 40px;
+  line-height: 1;
+}
+header button:last-child:not([aria-label]) {
+  background: var(--tint);
+  border-color: transparent;
+}
+.settings {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 18px 0 12px;
+  font-size: 13px;
+}
+label {
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  padding: 0;
+  min-height: 22px;
+  width: 38px;
+  border: 0;
+  background: #84948b;
+  border-radius: 15px;
+  flex: none;
+}
+input[type="checkbox"]:before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform 0.18s;
+}
+input[type="checkbox"]:checked {
+  background: #267253;
+}
+input[type="checkbox"]:checked:before {
+  transform: translateX(16px);
+}
+.settings input[type="date"],
+select {
+  background: var(--wash);
+  font-size: 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.grid b {
+  color: var(--sub);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.grid b:first-child {
+  color: #bb644f;
+}
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  border: 1px solid transparent;
+  min-height: clamp(50px, 10.5cqw, 78px);
+  background: var(--wash);
+  font-size: 15px;
+  padding: 8px 1px 5px;
+  transition: background 0.14s;
+}
+.date[aria-current] {
+  border-color: #bc933f;
+  box-shadow: inset 0 0 0 1px #bc933f;
+}
+.date:hover {
+  background: var(--tint);
+}
+.date.selected {
+  background: linear-gradient(140deg, #285c46, #143928);
+  color: #fff;
+  box-shadow: 0 3px 9px #163e2936;
+}
+.date.selected[aria-current] {
+  border-color: #c9a048;
+}
+.date small,
+.event-title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 100%;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
+}
+.date small {
+  color: var(--sub);
+}
+.selected small {
+  color: #fff7e1;
+}
+.event-title {
+  font-size: 11px;
+}
+.marks {
+  gap: 4px;
+  min-height: 12px;
+  line-height: 12px;
+  font-size: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+i {
+  font-style: normal;
+  font-weight: 700;
+}
+.event {
+  color: #329364;
+}
+.fest {
+  color: #c4922d;
+}
+.panch {
+  color: #bd648d;
+}
+.selected i {
+  color: #ffe094;
+}
+footer {
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  margin: 15px 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.details {
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 14px 0 0;
+  margin-top: 8px;
+  text-align: left;
+}
+.details span {
+  flex: none;
+  color: var(--ochre);
+}
+.chip {
+  background: var(--tint);
+  border: none;
+  margin: 3px 5px 3px 0;
+  padding: 6px 12px;
+}
+dialog {
+  width: min(92vw, 480px);
+  max-height: 86dvh;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  padding: 0 20px 22px;
+  box-shadow: 0 22px 60px #071f1a44;
+}
+dialog::backdrop {
+  background: #071f1ab0;
+  backdrop-filter: blur(3px);
+}
+dialog header {
+  background: linear-gradient(122deg, #133329, #285942);
+  color: #fff6df;
+  margin: 0 -20px 18px;
+  padding: 18px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+dialog header strong {
+  text-align: left;
+  font:
+    600 18px/1.5 "DM Sans",
+    sans-serif;
+}
+dialog header button {
+  background: #ffffff12;
+  border: 1px solid #ffffff38;
+}
+dialog h3 {
+  font:
+    700 16px/1.5 "DM Sans",
+    sans-serif;
+  margin: 18px 0 6px;
+  color: inherit;
+}
+dialog article {
+  background: var(--wash);
+  border-left: 3px solid #be9453;
+  border-radius: 4px 12px 12px 4px;
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+dialog small,
+dialog p {
+  display: block;
+  margin: 5px 0;
+  color: var(--sub);
+  white-space: pre-wrap;
+}
+.toggle {
+  border-block: 1px solid var(--edge);
+  margin: 16px 0;
+  padding: 14px 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+}
+dt,
+dd {
+  border-bottom: 1px solid var(--edge);
+  padding: 9px 0;
+  margin: 0;
+}
+dt {
+  color: var(--sub);
+}
+dd {
+  text-align: right;
+  font-weight: 600;
+}
+dialog a {
+  display: block;
+  margin-top: 12px;
+  color: var(--ochre);
+}
+@container (max-width:520px) {
+  .event-title {
+    display: none;
+  }
+  .grid {
+    gap: 2px;
+  }
+  .date {
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  .date small {
+    font-size: 11px;
+  }
+  header {
+    gap: 4px;
+  }
+  header button[aria-label] {
+    width: 34px;
+  }
+  .settings {
+    gap: 6px;
+    margin: 12px 0 5px;
+  }
+  .settings label {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .settings input[type="date"] {
+    width: 123px;
+    padding: 4px;
+    font-size: 12px;
+  }
+  .settings select {
+    order: 3;
+    width: 100%;
+  }
+  .marks {
+    gap: 1px;
+  }
+}
+@container (max-width:460px) {
+  .date small {
+    display: none;
+  }
+  .date {
+    min-height: 48px;
+  }
+  .grid b {
+    font-size: 10px;
+  }
+}
+@container (max-width:310px) {
+  .settings input[type="date"] {
+    width: 100%;
+  }
+}

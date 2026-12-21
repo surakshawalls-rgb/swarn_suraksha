@@ -1,0 +1,365 @@
+<header class="mast">
+  <svg class="filigree" viewBox="-110 -110 220 220" aria-hidden="true">
+    <circle r="99" />
+    <circle r="94" />
+    <circle r="65" />
+    <circle r="24" />
+    @for (i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; track i) {
+      <g [attr.transform]="'rotate(' + i * 22.5 + ')'">
+        <path d="M0 -90Q-30 -52 0 -12Q30 -52 0 -90ZM0 -82V-24" />
+        <circle cy="-104" r="2" />
+      </g>
+    }
+  </svg>
+  <div>
+    <span class="kicker">{{ calendar ? "Schedule" : "Notebook" }} · {{ todayDate | date: "d MMM" }}</span>
+    <h1>{{ calendar ? "Calendar" : "Smart Diary" }}</h1>
+  </div>
+  @if (!draft) {
+    <button class="add" [disabled]="!ready || busy" (click)="edit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      {{ calendar ? "New event" : "New note" }}
+    </button>
+  }
+</header>
+<div class="scope-bar">
+  <div class="scope" role="group" aria-label="Workspace">
+    <button [disabled]="busy || !!draft" [attr.aria-pressed]="!shared" (click)="scope(false)">
+      Personal
+    </button>
+    @if (business) {
+      <button
+        [disabled]="busy || !!draft"
+        [attr.aria-pressed]="shared"
+        [title]="business.name"
+        (click)="scope(true)"
+      >
+        {{ business.name }}
+      </button>
+    }
+  </div>
+  <button class="sync" aria-label="Sync now" [disabled]="busy || !!draft" (click)="sync()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 5v6h-6M4 19v-6h6M20 11A8 8 0 0 0 5 8m-1 5a8 8 0 0 0 15 3" />
+    </svg>
+    {{ busy ? "Syncing" : status === "Synced" ? "Synced" : "Sync" }}
+  </button>
+</div>
+@if (status && status !== "Synced" && status !== "Syncing…") {
+  <p class="notice" role="status">{{ status }}</p>
+}
+<div [class.planner]="calendar">
+  @if (calendar) {
+    <ss-month
+      [(day)]="day"
+      [entries]="entries"
+      [scope]="shared ? business?.name || 'Business' : 'Personal'"
+      [ready]="ready && !busy && !draft"
+      (createEvent)="edit()"
+    />
+  }
+  <div class="diary-panel">
+    @if (calendar && !draft) {
+      <div class="agenda">
+        <div class="day">
+          <small>{{ day | date: "MMM" }}</small>{{ day | date: "dd" }}
+        </div>
+        <div>
+          <span class="kicker">Agenda · IST</span>
+          <h2>{{ day | date: "EEEE" }}</h2>
+        </div>
+        <button
+          class="agenda-search"
+          aria-label="Search and filter events"
+          [attr.aria-expanded]="showFilters"
+          (click)="showFilters = !showFilters; query = ''; kind = ''"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 6 6" />
+          </svg>
+        </button>
+      </div>
+    }
+    @if (draft; as n) {
+      <section #editor class="composer">
+        <div class="composer-head">
+          <div>
+            <span class="kicker">{{ shared ? business?.name : "Personal" }}</span>
+            <h2>{{ n.version ? "Edit" : "New" }} {{ calendar ? "event" : "note" }}</h2>
+          </div>
+          <div class="actions">
+            <button (click)="draft = undefined" [disabled]="busy">Cancel</button>
+            <button
+              class="primary"
+              [disabled]="!ready || busy || !!(n.content.schedule && !n.content.schedule.day)"
+              (click)="save(n)"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+        <div class="editor-layout">
+          <div class="paper">
+            <input
+              class="subject"
+              aria-label="Title"
+              [placeholder]="calendar ? 'Event title' : 'Note title'"
+              [(ngModel)]="n.content.title"
+            />
+            @for (b of n.content.blocks; track $index; let i = $index) {
+              <div class="row paragraph">
+                <select aria-label="Paragraph style" [(ngModel)]="b.kind">
+                  @for (k of kinds; track k) {
+                    <option [value]="k">{{ k === "check" ? "Checklist" : (k | titlecase) }}</option>
+                  }
+                </select>
+                @if (b.kind === "check") {
+                  <input type="checkbox" aria-label="Done" [(ngModel)]="b.checked" />
+                }
+                <button
+                  aria-label="Move up"
+                  [disabled]="i === 0"
+                  (click)="n.content.blocks.splice(i - 1, 0, n.content.blocks.splice(i, 1)[0])"
+                >
+                  ↑
+                </button>
+                <button (click)="n.content.blocks.splice(i, 1)" class="remove">Remove</button>
+              </div>
+              <textarea
+                placeholder="Start writing…"
+                aria-label="Note text"
+                rows="3"
+                [(ngModel)]="b.text"
+              ></textarea>
+              @if (b.kind === "link") {
+                <input placeholder="https://" aria-label="Web address" [(ngModel)]="b.url" />
+              }
+            }
+            <div class="row">
+              <button (click)="n.content.blocks.push(block())">+ Paragraph</button>
+              <button (click)="n.content.blocks.push(block('check'))">+ Task</button>
+            </div>
+          </div>
+          <aside class="properties">
+            <h3>{{ calendar ? "Event" : "Note" }} details</h3>
+            <div class="markers">
+              <label><input type="checkbox" [(ngModel)]="n.content.pinned" /> Pin to top</label>
+              <label>Colour <input type="color" aria-label="Colour" [(ngModel)]="n.content.color" /></label>
+            </div>
+            <label
+              >Folder<select [(ngModel)]="n.content.folder">
+                <option value="notes">{{ calendar ? "Events" : "Notes" }}</option>
+                <option value="archive">Archive</option>
+                <option value="trash">Trash</option>
+              </select></label
+            >
+            <label>Tags<input placeholder="Add tags" [(ngModel)]="n.content.tags" /></label>
+            @if (flags.calendar) {
+              @if (n.content.schedule; as s) {
+                <div class="schedule">
+                  <label>Date<input type="date" [(ngModel)]="s.day" /></label>
+                  <label>Time (IST)<input type="time" [(ngModel)]="s.time" /></label>
+                  <label
+                    >Repeat<select [(ngModel)]="s.repeat">
+                      @for (r of ["none", "daily", "weekly", "monthly", "yearly"]; track r) {
+                        <option [value]="r">{{ r === "none" ? "No repeat" : (r | titlecase) }}</option>
+                      }
+                    </select></label
+                  >
+                  <label
+                    >Status<select [(ngModel)]="s.state">
+                      <option value="scheduled">Scheduled</option>
+                      <option value="completed">Completed</option>
+                      <option value="cancelled">Cancelled</option>
+                    </select></label
+                  >
+                </div>
+                <p>
+                  Leave time blank for an all-day event.
+                  @if (s.repeat !== "none") {
+                    Changes apply to the entire series.
+                  }
+                </p>
+                <button (click)="n.content.schedule = undefined">Remove date</button>
+              } @else {
+                <button class="attach" (click)="schedule(n)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M9 15h6m-3-3v6" /></svg
+                  >Add to calendar
+                </button>
+              }
+            }
+          </aside>
+        </div>
+      </section>
+    } @else if (ready) {
+      <div class="tools">
+        <div class="folders" role="group" aria-label="Folders">
+          @for (f of ["notes", "archive", "trash"]; track f) {
+            <button [attr.aria-pressed]="folder === f" (click)="folder = f">
+              {{ f === "notes" ? (calendar ? "Events" : "Notes") : (f | titlecase) }}
+            </button>
+          }
+        </div>
+        <div class="filters" [hidden]="calendar && !showFilters">
+          <label class="search"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input
+              type="search"
+              aria-label="Search"
+              [placeholder]="calendar ? 'Search events' : 'Search notes or tags'"
+              [(ngModel)]="query"
+          /></label>
+          <select aria-label="Filter content" [(ngModel)]="kind">
+            <option value="">All types</option>
+            @for (k of kinds; track k) {
+              <option [value]="k">{{ k === "check" ? "Checklist" : (k | titlecase) }}</option>
+            }
+          </select>
+          <button
+            class="icon"
+            [title]="sortTitle ? 'Sort by date' : 'Sort by title'"
+            [attr.aria-label]="sortTitle ? 'Sort by date' : 'Sort by title'"
+            (click)="sortTitle = !sortTitle"
+          >
+            @if (sortTitle) {
+              A–Z
+            } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h12M3 11h8M3 17h4M17 9v11m-4-4 4 4 4-4" />
+              </svg>
+            }
+          </button>
+          <button
+            class="icon"
+            [title]="grid ? 'List view' : 'Grid view'"
+            [attr.aria-label]="grid ? 'List view' : 'Grid view'"
+            (click)="grid = !grid"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                [attr.d]="
+                  grid
+                    ? 'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11'
+                    : 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
+                "
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="cards" [class.grid]="grid">
+        @for (e of visible; track e.note.id) {
+          @let n = e.note;
+          <article [style.--accent]="n.content.color">
+            <div class="meta">
+              @if (n.content.pinned) {
+                <span class="pin">★ Pinned</span>
+              }
+              @if (flags.calendar && n.content.schedule; as s) {
+                <span class="when"
+                  >{{ calendar ? "" : (s.day | date: "d MMM") }} {{ s.time || "All day" }} ·
+                  {{ overdue(s) ? "Overdue" : (s.state | titlecase) }}</span
+                >
+              } @else {
+                <span>{{ n.updated_at | date: "d MMM y · h:mm a" }}</span>
+              }
+            </div>
+            <h3>{{ n.content.title || (calendar ? "Untitled event" : "Untitled note") }}</h3>
+            <div class="writing">
+              @for (b of n.content.blocks; track $index) {
+                <div
+                  [class.bold]="b.kind === 'bold'"
+                  [class.italic]="b.kind === 'italic'"
+                  [class.heading]="b.kind === 'heading'"
+                  [class.underline]="b.kind === 'underline'"
+                >
+                  {{
+                    b.kind === "check"
+                      ? b.checked
+                        ? "☑ "
+                        : "☐ "
+                      : b.kind === "bullet"
+                        ? "• "
+                        : b.kind === "number"
+                          ? $index + 1 + ". "
+                          : ""
+                  }}
+                  @if (b.kind === "link" && b.url.startsWith("https://")) {
+                    <a [href]="b.url" target="_blank" rel="noopener noreferrer">{{ b.text }}</a>
+                  } @else {
+                    {{ b.text }}
+                  }
+                </div>
+              }
+            </div>
+            @if (n.content.tags) {
+              <p class="tags">{{ n.content.tags }}</p>
+            }
+            <footer>
+              @if (flags.audio && !e.pending && n.content.folder !== "trash") {
+                <ss-diary-audio [note]="n" [editable]="canEdit(n)" />
+              }
+              @if (conflicts.get(n.id); as server) {
+                <h3>Conflict · Server copy</h3>
+                <p>{{ server.content.title }} · {{ server.content.tags }}</p>
+                @for (b of server.content.blocks; track $index) {
+                  <p>{{ b.text }}</p>
+                }
+                <button [disabled]="busy" (click)="useServer(n, server)">Keep server copy</button>
+                <button [disabled]="busy" (click)="save({ ...n, version: server.version }, n.mutation)">
+                  Replace server copy with mine
+                </button>
+              } @else if (e.pending) {
+                <small>Pending sync</small>
+              } @else if (canEdit(n)) {
+                <button class="pencil" [disabled]="busy" (click)="edit(n)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m4 16 12-12 4 4-12 12H4zM14 6l4 4" /></svg
+                  >Edit / move
+                </button>
+              }
+            </footer>
+          </article>
+        } @empty {
+          <div class="empty">
+            <svg viewBox="0 0 88 76" aria-hidden="true">
+              <circle cx="44" cy="38" r="34" fill="currentColor" opacity=".07" stroke="none" />
+              @if (calendar) {
+                <path d="M24 21h40v38H24zM24 32h40M34 16v10m20-10v10M34 43h4m7 0h4m-15 8h4m7 0h4" />
+              } @else {
+                <path d="M26 16h34v45H26zM32 16v45M39 28h14m-14 7h11m-11 7h7M22 26h7m-7 12h7m-7 12h7" />
+              }
+              <path stroke="#bb8e3f" d="M69 7v12m-6-6h12M14 52v8m-4-4h8" />
+            </svg>
+            <h3>
+              {{
+                query || kind
+                  ? "No matching results"
+                  : folder !== "notes"
+                    ? "This folder is empty"
+                    : calendar
+                      ? "No events on this day"
+                      : "Your diary is empty"
+              }}
+            </h3>
+            @if (query || kind) {
+              <button (click)="query = ''; kind = ''">Clear filters</button>
+            } @else if (folder === "notes") {
+              <button [disabled]="busy" (click)="edit()">
+                {{ calendar ? "+ Add an event" : "+ Create your first note" }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+    @if (calendar && flags.collections && shared && business && ready && !draft) {
+      <ss-follow-up [business]="business.id" [through]="day" />
+    }
+  </div>
+</div>

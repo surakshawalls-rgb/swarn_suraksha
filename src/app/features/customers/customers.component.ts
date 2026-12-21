@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
+import { FollowUpComponent } from '../diary/follow-up.component';
+import { workspaceFlags } from '../../core/workspace-flags';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { formatInr } from '../../core/financial/decimal';
@@ -27,7 +29,7 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule, RouterLink],
+  imports: [CommonModule, FormsModule, IonicModule, RouterLink, FollowUpComponent],
   template: `
     <section class="content customers-page register-view">
       <header class="workspace-heading">
@@ -56,6 +58,9 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
       </section>
 
       <section class="panel customer-editor statement-panel" *ngIf="statementCustomer">
+        @if (flags.collections && workspace && statementTotals && !statementLoading && !statementError) {
+          <ss-follow-up [business]="workspace.id" [customer]="statementCustomer.id" />
+        }
         <div class="statement-heading"><div class="statement-customer"><span class="statement-avatar">{{statementCustomer.full_name.slice(0,1) | uppercase}}</span><div><p class="eyebrow">CUSTOMER KHATA</p><h2>{{statementCustomer.full_name}}</h2><p>{{statementCustomer.phone || 'No mobile number'}} · Customer #{{statementCustomer.customer_code}}</p></div></div><div class="statement-actions"><button class="text-btn" type="button" (click)="printStatement()" [disabled]="statementLoading || !statementTotals">Print</button><button class="text-btn" type="button" (click)="exportStatement()" [disabled]="statementLoading || !statementTotals">Export CSV</button><button class="text-btn" type="button" (click)="closeStatement()">Back to customers</button></div></div>
         <p class="statement-intro">Chronological account activity. A positive balance is due from the customer; a negative balance is their available credit. Dates are shown in India Standard Time.</p>
         <div class="status-card" *ngIf="statementLoading"><span class="spinner"></span><div><b>Loading statement</b><p>Reading customer invoices, payments, returns, and refunds.</p></div></div>
@@ -97,6 +102,7 @@ interface StatementPage extends CustomerLedgerPageAmounts { rows:CustomerLedgerE
   `
 })
 export class CustomersComponent implements OnInit, OnDestroy {
+  readonly flags=workspaceFlags;
   private readonly requestedRecord = activityTarget();
   loading = true;
   saving = false;

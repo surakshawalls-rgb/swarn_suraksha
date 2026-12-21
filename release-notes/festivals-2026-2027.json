@@ -1,0 +1,4638 @@
+{
+  "reference_city": "New Delhi",
+  "time_zone": "Asia/Kolkata",
+  "records": [
+    {
+      "observed_on": "2026-01-01",
+      "festival_key": "new_year",
+      "name_hi": "नव वर्ष · New Year",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-01-01",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-03",
+      "festival_key": "ali",
+      "name_hi": "हज़रत अली जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-01-06",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-10",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-12",
+      "festival_key": "youth_day",
+      "name_hi": "राष्ट्रीय युवा दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-01-13",
+      "festival_key": "lohri",
+      "name_hi": "लोहड़ी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Saphala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Saphala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Saphala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "makar_sankranti",
+      "name_hi": "मकर संक्रांति",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "pongal",
+      "name_hi": "पोंगल",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "uttarayan",
+      "name_hi": "उत्तरायण",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "magh_bihu",
+      "name_hi": "माघ बिहू",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-14",
+      "festival_key": "ayyappa_makara_jyothi",
+      "name_hi": "अय्यप्पा मकर ज्योति",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-16",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-16",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhrigu Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-17",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-22",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-23",
+      "festival_key": "vasant_panchami",
+      "name_hi": "वसंत पंचमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-24",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-26",
+      "festival_key": "republic",
+      "name_hi": "गणतंत्र दिवस",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-01-27",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-29",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Jaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-29",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Jaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-29",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Jaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-30",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhrigu Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-01-31",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-01",
+      "festival_key": "ravidas",
+      "name_hi": "गुरु रविदास जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-02-01",
+      "festival_key": "ravi_pushya",
+      "name_hi": "रवि पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-05",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-12",
+      "festival_key": "dayanand",
+      "name_hi": "स्वामी दयानंद जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-02-13",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Shattila Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-13",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Shattila Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-13",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Shattila Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-13",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Kumbha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-14",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-15",
+      "festival_key": "maha_shivaratri",
+      "name_hi": "महाशिवरात्रि",
+      "category": "festival",
+      "details": "शिव पूजन और रात्रि जागरण",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-19",
+      "festival_key": "shivaji",
+      "name_hi": "छत्रपति शिवाजी जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-02-21",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-23",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-27",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Amalaki Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-27",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Amalaki Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-02-27",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Amalaki Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-01",
+      "festival_key": "ravi_pushya",
+      "name_hi": "रवि पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-01",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-03",
+      "festival_key": "chandra_grahan",
+      "name_hi": "चंद्र ग्रहण",
+      "category": "festival",
+      "details": "Total lunar eclipse: 100% obscuration, not visible from location.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-03",
+      "festival_key": "holika_dahan",
+      "name_hi": "होलिका दहन",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-03",
+      "festival_key": "phagli",
+      "name_hi": "फागली",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-04",
+      "festival_key": "holi",
+      "name_hi": "होली",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-03-06",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-08",
+      "festival_key": "women",
+      "name_hi": "अंतरराष्ट्रीय महिला दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-03-15",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Vijaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-15",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Vijaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-15",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Vijaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Meena",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-16",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-17",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-19",
+      "festival_key": "ugadi",
+      "name_hi": "उगादी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-19",
+      "festival_key": "gudi_padwa",
+      "name_hi": "गुड़ी पड़वा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-21",
+      "festival_key": "eid_fitr",
+      "name_hi": "ईद-उल-फ़ित्र",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-03-21",
+      "festival_key": "gangaur",
+      "name_hi": "गणगौर",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-22",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-23",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-26",
+      "festival_key": "rama_navami",
+      "name_hi": "राम नवमी",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-03-29",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Kamada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-29",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Kamada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-29",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Kamada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-30",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-03-31",
+      "festival_key": "mahavir",
+      "name_hi": "महावीर जयंती",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-04-02",
+      "festival_key": "hanuman_jayanti",
+      "name_hi": "हनुमान जयंती",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-02",
+      "festival_key": "karaga",
+      "name_hi": "करगा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-03",
+      "festival_key": "good_friday",
+      "name_hi": "गुड फ्राइडे",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-04-05",
+      "festival_key": "easter",
+      "name_hi": "ईस्टर",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-04-05",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-13",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Papamochani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-13",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Papamochani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-13",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Papamochani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-14",
+      "festival_key": "ambedkar",
+      "name_hi": "अम्बेडकर जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-04-14",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-14",
+      "festival_key": "puthandu",
+      "name_hi": "तमिल नव वर्ष",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-14",
+      "festival_key": "bohag_bihu",
+      "name_hi": "बोहाग बिहू",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-14",
+      "festival_key": "baisakhi",
+      "name_hi": "बैसाखी",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-15",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-15",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Saumya Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-15",
+      "festival_key": "vishu",
+      "name_hi": "विशु",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-15",
+      "festival_key": "pohela_boishakh",
+      "name_hi": "बंगाली नव वर्ष",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-19",
+      "festival_key": "akshaya_tritiya",
+      "name_hi": "अक्षय तृतीया",
+      "category": "festival",
+      "details": "वैशाख शुक्ल तृतीया",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-19",
+      "festival_key": "parashurama_jayanti",
+      "name_hi": "परशुराम जयंती",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-19",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-20",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-27",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Mohini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-27",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Mohini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-27",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Mohini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-04-28",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhauma Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-01",
+      "festival_key": "labour",
+      "name_hi": "श्रमिक दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-05-01",
+      "festival_key": "buddha",
+      "name_hi": "बुद्ध पूर्णिमा",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-05-05",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-09",
+      "festival_key": "tagore",
+      "name_hi": "रवीन्द्रनाथ टैगोर जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-05-13",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Varuthini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-13",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Varuthini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-13",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Varuthini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-14",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-15",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Vrishabha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-16",
+      "festival_key": "vat_savitri_amavasya",
+      "name_hi": "वट सावित्री अमावस्या",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-16",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-20",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-21",
+      "festival_key": "guru_pushya",
+      "name_hi": "गुरु पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-27",
+      "festival_key": "bakrid",
+      "name_hi": "बकरीद",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-05-27",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Padmini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-27",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Padmini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-27",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Padmini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-05-28",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-03",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-11",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Parama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-11",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Parama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-11",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Parama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-12",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhrigu Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-13",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-13",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Mithuna",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-18",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-18",
+      "festival_key": "guru_pushya",
+      "name_hi": "गुरु पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-21",
+      "festival_key": "yoga_day",
+      "name_hi": "अंतरराष्ट्रीय योग दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-06-25",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Nirjala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-25",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Nirjala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-25",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Nirjala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-26",
+      "festival_key": "muharram",
+      "name_hi": "मुहर्रम",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-06-27",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-06-29",
+      "festival_key": "vat_savitri_purnima",
+      "name_hi": "वट सावित्री पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-03",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-10",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Apara Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-10",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Apara Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-10",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-11",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Apara Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-12",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-12",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-16",
+      "festival_key": "jagannath_rath_yatra",
+      "name_hi": "जगन्नाथ रथ यात्रा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-16",
+      "festival_key": "raja_pahili",
+      "name_hi": "पहिली रज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-17",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-17",
+      "festival_key": "dakshinayana",
+      "name_hi": "दक्षिणायन",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-17",
+      "festival_key": "raja_sankranti",
+      "name_hi": "रज संक्रांति",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-17",
+      "festival_key": "harela",
+      "name_hi": "हरेला",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-18",
+      "festival_key": "raja_basi",
+      "name_hi": "बासी रज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-19",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-25",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Devshayani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-25",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Devshayani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-25",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Devshayani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-26",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-26",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-07-29",
+      "festival_key": "guru_purnima",
+      "name_hi": "गुरु पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-02",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-02",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-03",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-04",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-07",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-09",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-09",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Yogini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-09",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Yogini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-09",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Yogini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-10",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-10",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-11",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-11",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-15",
+      "festival_key": "independence",
+      "name_hi": "स्वतंत्रता दिवस",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-08-15",
+      "festival_key": "navroz",
+      "name_hi": "पारसी नव वर्ष",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-08-15",
+      "festival_key": "hariyali_teej",
+      "name_hi": "हरियाली तीज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-16",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-17",
+      "festival_key": "nag_panchami",
+      "name_hi": "नाग पंचमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-17",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Simha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-17",
+      "festival_key": "singh_sankranti",
+      "name_hi": "सिंह संक्रांति",
+      "category": "festival",
+      "details": "Simha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-18",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-23",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Putrada (Pavitra) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-23",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Vriddha Dwadashi: Smarta fast observed today; Vaishnava fast next day (Dwadashi).",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-24",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-24",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Vriddha Dwadashi: Vaishnava fast observed today; the Smarta fast was yesterday.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-25",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-25",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhauma Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-26",
+      "festival_key": "milad",
+      "name_hi": "ईद-ए-मिलाद",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-08-26",
+      "festival_key": "onam",
+      "name_hi": "ओणम",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-26",
+      "festival_key": "rig_upakarma",
+      "name_hi": "ऋग्वेद उपाकर्म",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-28",
+      "festival_key": "chandra_grahan",
+      "name_hi": "चंद्र ग्रहण",
+      "category": "festival",
+      "details": "Partial lunar eclipse: 96% obscuration, not visible from location.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-28",
+      "festival_key": "raksha_bandhan",
+      "name_hi": "रक्षा बंधन",
+      "category": "festival",
+      "details": "श्रावण पूर्णिमा पर राखी का पर्व",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-28",
+      "festival_key": "yajur_upakarma",
+      "name_hi": "यजुर्वेद उपाकर्म",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-28",
+      "festival_key": "varamahalakshmi",
+      "name_hi": "वरलक्ष्मी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-31",
+      "festival_key": "kajari_teej",
+      "name_hi": "कजरी तीज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-08-31",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-03",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-04",
+      "festival_key": "krishna_janmashtami",
+      "name_hi": "कृष्ण जन्माष्टमी",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-09-05",
+      "festival_key": "teachers",
+      "name_hi": "शिक्षक दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-09-07",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Kamika Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-07",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Kamika Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-07",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Kamika Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-08",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhauma Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-09",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-12",
+      "festival_key": "sama_upakarma",
+      "name_hi": "सामवेद उपाकर्म",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-14",
+      "festival_key": "ganesh_chaturthi",
+      "name_hi": "गणेश चतुर्थी",
+      "category": "festival",
+      "details": "गणेश उत्सव का आरंभ",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-14",
+      "festival_key": "hartalika_teej",
+      "name_hi": "हरतालिका तीज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Kanya",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-17",
+      "festival_key": "sair",
+      "name_hi": "सैर उत्सव",
+      "category": "festival",
+      "details": "Kanya",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-22",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Parivartini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-22",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Parivartini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-22",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Parivartini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-24",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-25",
+      "festival_key": "anant_chaturdashi",
+      "name_hi": "अनंत चतुर्दशी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-29",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-09-30",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-02",
+      "festival_key": "gandhi",
+      "name_hi": "गांधी जयंती",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-10-06",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Aja Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-06",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Aja Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-06",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Aja Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-08",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-08",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-10",
+      "festival_key": "mahalaya_amavasya",
+      "name_hi": "महालय अमावस्या",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-10",
+      "festival_key": "bathukamma_start",
+      "name_hi": "बथुकम्मा आरंभ",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-11",
+      "festival_key": "navaratri",
+      "name_hi": "नवरात्रि आरंभ",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-14",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-18",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Tula",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-18",
+      "festival_key": "kati_bihu",
+      "name_hi": "काति बिहू",
+      "category": "festival",
+      "details": "Tula",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-19",
+      "festival_key": "durga_ashtami",
+      "name_hi": "दुर्गा अष्टमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-19",
+      "festival_key": "maha_navami",
+      "name_hi": "महानवमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-19",
+      "festival_key": "bathukamma_saddula",
+      "name_hi": "सद्दुला बथुकम्मा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-20",
+      "festival_key": "dussehra",
+      "name_hi": "दशहरा",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-10-22",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Pashankusha Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-22",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Pashankusha Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-22",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Pashankusha Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-23",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhrigu Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-26",
+      "festival_key": "valmiki",
+      "name_hi": "महर्षि वाल्मीकि जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-10-26",
+      "festival_key": "sharad_purnima",
+      "name_hi": "शरद पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-27",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-29",
+      "festival_key": "karva_chauth",
+      "name_hi": "करवा चौथ",
+      "category": "festival",
+      "details": "चंद्रोदय पर अर्घ्य और व्रत",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-29",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-10-31",
+      "festival_key": "unity",
+      "name_hi": "राष्ट्रीय एकता दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-11-01",
+      "festival_key": "ravi_pushya",
+      "name_hi": "रवि पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-02",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-05",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Indira Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-05",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Indira Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-05",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Indira Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-06",
+      "festival_key": "dhanteras",
+      "name_hi": "धनतेरस",
+      "category": "festival",
+      "details": "धन्वंतरि जयंती और धन त्रयोदशी",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-06",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhrigu Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-07",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-08",
+      "festival_key": "diwali",
+      "name_hi": "दीपावली",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-11-08",
+      "festival_key": "narak_chaturdashi",
+      "name_hi": "नरक चतुर्दशी",
+      "category": "festival",
+      "details": "Purnimanta: Kartika Krishna Paksha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-09",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-10",
+      "festival_key": "govardhan_puja",
+      "name_hi": "गोवर्धन पूजा",
+      "category": "festival",
+      "details": "अन्नकूट उत्सव",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-11",
+      "festival_key": "bhai_dooj",
+      "name_hi": "भाई दूज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-13",
+      "festival_key": "chhath_nahay_khay",
+      "name_hi": "छठ नहाय खाय",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-13",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-14",
+      "festival_key": "children",
+      "name_hi": "बाल दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-11-14",
+      "festival_key": "chhath_kharna",
+      "name_hi": "छठ खरना",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-15",
+      "festival_key": "chhath_sandhya_arghya",
+      "name_hi": "छठ संध्या अर्घ्य",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-16",
+      "festival_key": "chhath_usha_arghya",
+      "name_hi": "छठ उषा अर्घ्य",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-16",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Vrischika",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-20",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Prabodhini (Devutthana) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-20",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Prabodhini (Devutthana) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-21",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Prabodhini (Devutthana) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-22",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-23",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-24",
+      "festival_key": "nanak",
+      "name_hi": "गुरु नानक जयंती",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-11-24",
+      "festival_key": "teg",
+      "name_hi": "गुरु तेग बहादुर शहीदी दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-11-24",
+      "festival_key": "kartika_purnima",
+      "name_hi": "कार्तिक पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-24",
+      "festival_key": "karthigai_deepam",
+      "name_hi": "कार्तिगई दीपम",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-27",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-11-29",
+      "festival_key": "ravi_pushya",
+      "name_hi": "रवि पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-04",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Rama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-04",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Rama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-04",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Rama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-06",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-07",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-13",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-16",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Dhanus",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-20",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Mokshada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-20",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Mokshada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-20",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Mokshada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-21",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-21",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-23",
+      "festival_key": "ali",
+      "name_hi": "हज़रत अली जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-12-24",
+      "festival_key": "christmas_eve",
+      "name_hi": "क्रिसमस की पूर्व संध्या",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2026-12-25",
+      "festival_key": "christmas",
+      "name_hi": "क्रिसमस · Christmas",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://ctb.rajbhasha.gov.in/pdf/holiday_list_2026.pdf"
+    },
+    {
+      "observed_on": "2026-12-26",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2026-12-31",
+      "festival_key": "year_end",
+      "name_hi": "नव वर्ष की पूर्व संध्या",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-01-01",
+      "festival_key": "new_year",
+      "name_hi": "नव वर्ष · New Year",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-01-03",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Utpanna Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-03",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Utpanna Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-03",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Utpanna Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-05",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-05",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhauma Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-11",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-12",
+      "festival_key": "youth_day",
+      "name_hi": "राष्ट्रीय युवा दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-01-14",
+      "festival_key": "lohri",
+      "name_hi": "लोहड़ी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "gobind",
+      "name_hi": "गुरु गोबिंद सिंह जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "makar_sankranti",
+      "name_hi": "मकर संक्रांति",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "pongal",
+      "name_hi": "पोंगल",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "uttarayan",
+      "name_hi": "उत्तरायण",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "magh_bihu",
+      "name_hi": "माघ बिहू",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-15",
+      "festival_key": "ayyappa_makara_jyothi",
+      "name_hi": "अय्यप्पा मकर ज्योति",
+      "category": "festival",
+      "details": "Makara",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-18",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Pausha Putrada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-18",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Pausha Putrada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-18",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-19",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Pausha Putrada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-20",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Saumya Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-23",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-25",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-01-26",
+      "festival_key": "republic",
+      "name_hi": "गणतंत्र दिवस",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-01-30",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-02",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Saphala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-02",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Saphala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-02",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Saphala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-03",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Saumya Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-04",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-06",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-10",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-11",
+      "festival_key": "vasant_panchami",
+      "name_hi": "वसंत पंचमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-13",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-13",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Kumbha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-14",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-17",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Jaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-17",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Jaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-17",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Jaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-18",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-19",
+      "festival_key": "shivaji",
+      "name_hi": "छत्रपति शिवाजी जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-02-20",
+      "festival_key": "ravidas",
+      "name_hi": "गुरु रविदास जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-02-20",
+      "festival_key": "chandra_grahan",
+      "name_hi": "चंद्र ग्रहण",
+      "category": "festival",
+      "details": "Penumbral lunar eclipse: 0% obscuration, visible from location.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-20",
+      "festival_key": "magha_shanivar",
+      "name_hi": "माघ शनिवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-02-24",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-02",
+      "festival_key": "dayanand",
+      "name_hi": "स्वामी दयानंद जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-03-04",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Shattila Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-04",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Shattila Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-04",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Shattila Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-05",
+      "festival_key": "jamat",
+      "name_hi": "जमात-उल-विदा",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-03-05",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhrigu Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-06",
+      "festival_key": "maha_shivaratri",
+      "name_hi": "महाशिवरात्रि",
+      "category": "festival",
+      "details": "शिव पूजन और रात्रि जागरण",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-08",
+      "festival_key": "women",
+      "name_hi": "अंतरराष्ट्रीय महिला दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-03-10",
+      "festival_key": "eid_fitr",
+      "name_hi": "ईद-उल-फ़ित्र",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-03-12",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-13",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Meena",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-18",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Amalaki Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-18",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Amalaki Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-18",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Amalaki Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-18",
+      "festival_key": "guru_pushya",
+      "name_hi": "गुरु पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-20",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-22",
+      "festival_key": "holika_dahan",
+      "name_hi": "होलिका दहन",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-22",
+      "festival_key": "phagli",
+      "name_hi": "फागली",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-23",
+      "festival_key": "holi",
+      "name_hi": "होली",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-03-25",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-03-26",
+      "festival_key": "good_friday",
+      "name_hi": "गुड फ्राइडे",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-03-28",
+      "festival_key": "easter",
+      "name_hi": "ईस्टर",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-04-02",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Vijaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-02",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Vijaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-02",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Vijaya Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-04",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-05",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-07",
+      "festival_key": "ugadi",
+      "name_hi": "उगादी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-07",
+      "festival_key": "gudi_padwa",
+      "name_hi": "गुड़ी पड़वा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-09",
+      "festival_key": "gangaur",
+      "name_hi": "गणगौर",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-09",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-10",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-14",
+      "festival_key": "ambedkar",
+      "name_hi": "अम्बेडकर जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-04-14",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-14",
+      "festival_key": "puthandu",
+      "name_hi": "तमिल नव वर्ष",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-14",
+      "festival_key": "bohag_bihu",
+      "name_hi": "बोहाग बिहू",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-14",
+      "festival_key": "baisakhi",
+      "name_hi": "बैसाखी",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-15",
+      "festival_key": "rama_navami",
+      "name_hi": "राम नवमी",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-04-15",
+      "festival_key": "guru_pushya",
+      "name_hi": "गुरु पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-15",
+      "festival_key": "vishu",
+      "name_hi": "विशु",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-15",
+      "festival_key": "pohela_boishakh",
+      "name_hi": "बंगाली नव वर्ष",
+      "category": "festival",
+      "details": "Mesha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-17",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Kamada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-17",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Kamada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-17",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Kamada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-18",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-19",
+      "festival_key": "mahavir",
+      "name_hi": "महावीर जयंती",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-04-20",
+      "festival_key": "hanuman_jayanti",
+      "name_hi": "हनुमान जयंती",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-20",
+      "festival_key": "karaga",
+      "name_hi": "करगा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-04-24",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-01",
+      "festival_key": "labour",
+      "name_hi": "श्रमिक दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-05-02",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Papamochani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-02",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Papamochani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-02",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Papamochani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-03",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-04",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-07",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-08",
+      "festival_key": "parashurama_jayanti",
+      "name_hi": "परशुराम जयंती",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-09",
+      "festival_key": "tagore",
+      "name_hi": "रवीन्द्रनाथ टैगोर जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-05-09",
+      "festival_key": "akshaya_tritiya",
+      "name_hi": "अक्षय तृतीया",
+      "category": "festival",
+      "details": "वैशाख शुक्ल तृतीया",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-09",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Vrishabha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-16",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Mohini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-16",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Mohini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-16",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Mohini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-17",
+      "festival_key": "bakrid",
+      "name_hi": "बकरीद",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-05-17",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-05-20",
+      "festival_key": "buddha",
+      "name_hi": "बुद्ध पूर्णिमा",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-05-23",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-01",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Varuthini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-01",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Varuthini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-01",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Varuthini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-02",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Saumya Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-03",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-03",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-04",
+      "festival_key": "vat_savitri_amavasya",
+      "name_hi": "वट सावित्री अमावस्या",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-08",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-14",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Nirjala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-14",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Nirjala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-14",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Nirjala Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-15",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Mithuna",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-16",
+      "festival_key": "muharram",
+      "name_hi": "मुहर्रम",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-06-16",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Saumya Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-18",
+      "festival_key": "vat_savitri_purnima",
+      "name_hi": "वट सावित्री पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-21",
+      "festival_key": "yoga_day",
+      "name_hi": "अंतरराष्ट्रीय योग दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-06-22",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-30",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Apara Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-30",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Apara Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-06-30",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Apara Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-01",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-01",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-02",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-05",
+      "festival_key": "jagannath_rath_yatra",
+      "name_hi": "जगन्नाथ रथ यात्रा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-07",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-11",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-14",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Devshayani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-14",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Devshayani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-14",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Devshayani Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-15",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-16",
+      "festival_key": "raja_pahili",
+      "name_hi": "पहिली रज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-17",
+      "festival_key": "dakshinayana",
+      "name_hi": "दक्षिणायन",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-17",
+      "festival_key": "raja_sankranti",
+      "name_hi": "रज संक्रांति",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-17",
+      "festival_key": "harela",
+      "name_hi": "हरेला",
+      "category": "festival",
+      "details": "Karka",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-18",
+      "festival_key": "chandra_grahan",
+      "name_hi": "चंद्र ग्रहण",
+      "category": "festival",
+      "details": "Penumbral lunar eclipse: 0% obscuration, visible from location.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-18",
+      "festival_key": "guru_purnima",
+      "name_hi": "गुरु पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-18",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-18",
+      "festival_key": "raja_basi",
+      "name_hi": "बासी रज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-19",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-20",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-22",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-25",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-26",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-27",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-28",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-29",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Yogini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-29",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Yogini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-30",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Yogini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-31",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-07-31",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-01",
+      "festival_key": "bonalu",
+      "name_hi": "बोनालु",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-02",
+      "festival_key": "surya_grahan",
+      "name_hi": "सूर्य ग्रहण",
+      "category": "festival",
+      "details": "Partial solar eclipse: 8% obscuration, visible from location.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-02",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-03",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-04",
+      "festival_key": "hariyali_teej",
+      "name_hi": "हरियाली तीज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-05",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-06",
+      "festival_key": "nag_panchami",
+      "name_hi": "नाग पंचमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-09",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-10",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-12",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Putrada (Pavitra) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-12",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Putrada (Pavitra) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-12",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Putrada (Pavitra) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-13",
+      "festival_key": "varamahalakshmi",
+      "name_hi": "वरलक्ष्मी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-14",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-15",
+      "festival_key": "independence",
+      "name_hi": "स्वतंत्रता दिवस",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-08-15",
+      "festival_key": "milad",
+      "name_hi": "ईद-ए-मिलाद",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली · चाँद के अनुसार बदल सकता है",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-08-15",
+      "festival_key": "navroz",
+      "name_hi": "पारसी नव वर्ष",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-08-16",
+      "festival_key": "shravan_somvar",
+      "name_hi": "श्रावण सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-16",
+      "festival_key": "rig_upakarma",
+      "name_hi": "ऋग्वेद उपाकर्म",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-17",
+      "festival_key": "chandra_grahan",
+      "name_hi": "चंद्र ग्रहण",
+      "category": "festival",
+      "details": "Penumbral lunar eclipse: 0% obscuration, not visible from location.",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-17",
+      "festival_key": "raksha_bandhan",
+      "name_hi": "रक्षा बंधन",
+      "category": "festival",
+      "details": "श्रावण पूर्णिमा पर राखी का पर्व",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-17",
+      "festival_key": "yajur_upakarma",
+      "name_hi": "यजुर्वेद उपाकर्म",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-17",
+      "festival_key": "mangala_gauri",
+      "name_hi": "मंगला गौरी व्रत",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Simha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-17",
+      "festival_key": "singh_sankranti",
+      "name_hi": "सिंह संक्रांति",
+      "category": "festival",
+      "details": "Simha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-20",
+      "festival_key": "kajari_teej",
+      "name_hi": "कजरी तीज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-20",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-24",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-25",
+      "festival_key": "krishna_janmashtami",
+      "name_hi": "कृष्ण जन्माष्टमी",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-08-28",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Kamika Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-28",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Kamika Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-28",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Kamika Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-29",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Ravi Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-08-30",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-03",
+      "festival_key": "sama_upakarma",
+      "name_hi": "सामवेद उपाकर्म",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-03",
+      "festival_key": "hartalika_teej",
+      "name_hi": "हरतालिका तीज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-04",
+      "festival_key": "ganesh_chaturthi",
+      "name_hi": "गणेश चतुर्थी",
+      "category": "festival",
+      "details": "गणेश उत्सव का आरंभ",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-05",
+      "festival_key": "teachers",
+      "name_hi": "शिक्षक दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-09-11",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Parivartini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-11",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Parivartini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-11",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Parivartini Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-12",
+      "festival_key": "onam",
+      "name_hi": "ओणम",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-13",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-14",
+      "festival_key": "anant_chaturdashi",
+      "name_hi": "अनंत चतुर्दशी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Kanya",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-17",
+      "festival_key": "sair",
+      "name_hi": "सैर उत्सव",
+      "category": "festival",
+      "details": "Kanya",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-19",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-20",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-26",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Aja Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-26",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Aja Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-26",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Aja Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-26",
+      "festival_key": "ravi_pushya",
+      "name_hi": "रवि पुष्य योग",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-27",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Som Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-28",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-30",
+      "festival_key": "navaratri",
+      "name_hi": "नवरात्रि आरंभ",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-30",
+      "festival_key": "mahalaya_amavasya",
+      "name_hi": "महालय अमावस्या",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-09-30",
+      "festival_key": "bathukamma_start",
+      "name_hi": "बथुकम्मा आरंभ",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-02",
+      "festival_key": "gandhi",
+      "name_hi": "गांधी जयंती",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-10-03",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-07",
+      "festival_key": "durga_ashtami",
+      "name_hi": "दुर्गा अष्टमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-07",
+      "festival_key": "bathukamma_saddula",
+      "name_hi": "सद्दुला बथुकम्मा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-08",
+      "festival_key": "maha_navami",
+      "name_hi": "महानवमी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-09",
+      "festival_key": "dussehra",
+      "name_hi": "दशहरा",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-10-11",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Pashankusha Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-11",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Pashankusha Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-11",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Pashankusha Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-12",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Bhauma Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-15",
+      "festival_key": "valmiki",
+      "name_hi": "महर्षि वाल्मीकि जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-10-15",
+      "festival_key": "sharad_purnima",
+      "name_hi": "शरद पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-18",
+      "festival_key": "karva_chauth",
+      "name_hi": "करवा चौथ",
+      "category": "festival",
+      "details": "चंद्रोदय पर अर्घ्य और व्रत",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-18",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-18",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-18",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-18",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Tula",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-18",
+      "festival_key": "kati_bihu",
+      "name_hi": "काति बिहू",
+      "category": "festival",
+      "details": "Tula",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-25",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-25",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Indira Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-25",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Dashami-viddha: Smarta fast observed today; Vaishnava fast next day (Dwadashi).",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-26",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Dashami-viddha Ekadashi: Vaishnava fast observed today (Dwadashi).",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-27",
+      "festival_key": "dhanteras",
+      "name_hi": "धनतेरस",
+      "category": "festival",
+      "details": "धन्वंतरि जयंती और धन त्रयोदशी",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-27",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-27",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Saumya Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-28",
+      "festival_key": "narak_chaturdashi",
+      "name_hi": "नरक चतुर्दशी",
+      "category": "festival",
+      "details": "Purnimanta: Kartika Krishna Paksha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-29",
+      "festival_key": "diwali",
+      "name_hi": "दीपावली",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-10-30",
+      "festival_key": "govardhan_puja",
+      "name_hi": "गोवर्धन पूजा",
+      "category": "festival",
+      "details": "अन्नकूट उत्सव",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-10-31",
+      "festival_key": "unity",
+      "name_hi": "राष्ट्रीय एकता दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-10-31",
+      "festival_key": "bhai_dooj",
+      "name_hi": "भाई दूज",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-01",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-02",
+      "festival_key": "chhath_nahay_khay",
+      "name_hi": "छठ नहाय खाय",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-02",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-03",
+      "festival_key": "chhath_kharna",
+      "name_hi": "छठ खरना",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-04",
+      "festival_key": "chhath_sandhya_arghya",
+      "name_hi": "छठ संध्या अर्घ्य",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-05",
+      "festival_key": "chhath_usha_arghya",
+      "name_hi": "छठ उषा अर्घ्य",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-08",
+      "festival_key": "kartik_somvar",
+      "name_hi": "कार्तिक सोमवार",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-10",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Prabodhini (Devutthana) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-10",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Prabodhini (Devutthana) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-10",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Prabodhini (Devutthana) Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-11",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-14",
+      "festival_key": "children",
+      "name_hi": "बाल दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-11-14",
+      "festival_key": "nanak",
+      "name_hi": "गुरु नानक जयंती",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-11-14",
+      "festival_key": "kartika_purnima",
+      "name_hi": "कार्तिक पूर्णिमा",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-14",
+      "festival_key": "masik_karthigai",
+      "name_hi": "मासिक कार्तिगई",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-17",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-17",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Vrischika",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-24",
+      "festival_key": "teg",
+      "name_hi": "गुरु तेग बहादुर शहीदी दिवस",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-11-24",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Rama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-24",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Rama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-24",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Rama Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-25",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Guru Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-11-26",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-02",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-09",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Mokshada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-09",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Mokshada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-09",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Mokshada Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-11",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-12",
+      "festival_key": "ali",
+      "name_hi": "हज़रत अली जयंती",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-12-12",
+      "festival_key": "karthigai_deepam",
+      "name_hi": "कार्तिगई दीपम",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-16",
+      "festival_key": "sankashti_chaturthi",
+      "name_hi": "संकष्टी चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-16",
+      "festival_key": "sankranti",
+      "name_hi": "संक्रांति",
+      "category": "festival",
+      "details": "Dhanus",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-23",
+      "festival_key": "vaishnava_ekadashi",
+      "name_hi": "वैष्णव एकादशी",
+      "category": "festival",
+      "details": "Utpanna Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-23",
+      "festival_key": "smarta_ekadashi",
+      "name_hi": "स्मार्त एकादशी",
+      "category": "festival",
+      "details": "Utpanna Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-23",
+      "festival_key": "ekadashi",
+      "name_hi": "एकादशी",
+      "category": "festival",
+      "details": "Utpanna Ekadashi",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-24",
+      "festival_key": "christmas_eve",
+      "name_hi": "क्रिसमस की पूर्व संध्या",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-12-25",
+      "festival_key": "christmas",
+      "name_hi": "क्रिसमस · Christmas",
+      "category": "holiday",
+      "details": "केंद्र सरकार अवकाश · दिल्ली",
+      "source": "https://cdnbbsr.s3waas.gov.in/s3kv05c620bb840f3c37721275743f5e1a/uploads/2026/12/2026120276.pdf"
+    },
+    {
+      "observed_on": "2027-12-25",
+      "festival_key": "masik_shivaratri",
+      "name_hi": "मासिक शिवरात्रि",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-25",
+      "festival_key": "pradosha",
+      "name_hi": "प्रदोष व्रत",
+      "category": "festival",
+      "details": "Shani Pradosha",
+      "source": "panchang-ts@5.4.0"
+    },
+    {
+      "observed_on": "2027-12-31",
+      "festival_key": "year_end",
+      "name_hi": "नव वर्ष की पूर्व संध्या",
+      "category": "observance",
+      "details": "विशेष दिवस",
+      "source": "calendar-v1"
+    },
+    {
+      "observed_on": "2027-12-31",
+      "festival_key": "vinayaka_chaturthi",
+      "name_hi": "विनायक चतुर्थी",
+      "category": "festival",
+      "details": "स्थानीय पंचांग",
+      "source": "panchang-ts@5.4.0"
+    }
+  ]
+}

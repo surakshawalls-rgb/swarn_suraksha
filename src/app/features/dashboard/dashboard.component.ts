@@ -1,3 +1,4 @@
+import { workspaceTools } from '../../core/workspace-flags';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -52,6 +53,21 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
         </div>
       </section>
 
+      @if (tools.length) {
+        <section class="home-section" aria-labelledby="workspace-tools-title">
+          <div class="home-section-head"><h2 id="workspace-tools-title" class="home-section-title">Workspace tools</h2></div>
+          <div class="home-action-grid">
+            @for (tool of tools; track tool.path) {
+              <a [routerLink]="tool.path" [queryParams]="{business:workspace?.id}" class="home-action">
+                <span class="home-action-icon" [ngClass]="$even ? 'icon-gold' : 'icon-green'" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path [attr.d]="tool.icon"/></svg>
+                </span>
+                <span class="home-action-copy"><b>{{tool.label}}</b><small>{{tool.hint}}</small></span>
+              </a>
+            }
+          </div>
+        </section>
+      }
       <section class="home-section" aria-labelledby="home-activity-title">
         <div class="home-section-head">
           <h2 id="home-activity-title" class="home-section-title">Recent activity</h2>
@@ -191,6 +207,7 @@ import { BusinessWorkspace, WorkspaceService } from './workspace.service';
   `]
 })
 export class DashboardComponent implements OnInit, OnDestroy {
+  readonly tools = workspaceTools;
   workspace: BusinessWorkspace | null = null;
   recentBills: Array<{id:string;customer_id:string|null;invoice_number:number;subtotal:string;created_at:string}> = [];
   recentGirvi: Array<{id:string;customer_id:string;girvi_number:number;metal:string;principal_amount:string;girvi_date:string}> = [];

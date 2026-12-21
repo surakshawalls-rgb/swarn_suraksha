@@ -1,3 +1,5 @@
+import { workspaceFlags } from '../../core/workspace-flags';
+import type { Estimate } from '../quotations/estimate';
 import { MarketRateService } from '../../core/market/market-rate.service';
 import { renderReceiptPdf } from '../../core/financial/receipt-pdf';
 import { savePdf } from '../../core/files/pdf-export';
@@ -57,6 +59,15 @@ interface PendingCustomerPayment { key:string; customerId:string; amount:string;
       <div class="config-banner" *ngIf="workspace?.role === 'staff'" role="status"><span class="banner-icon">i</span><div><b>Sale posting is restricted</b><p>Only owners and administrators can post bills until a business staff permission policy is configured.</p></div></div>
 
       <section class="panel customer-editor" *ngIf="editing && !pending && canPost">
+        @if(flags.quotations){
+          @if(estimateId){
+            <p>Estimate E-{{estimateNumber}} · {{estimateCustomer}} · Verify the customer and payment before posting.</p>
+            <button class="text-btn" type="button" [disabled]="saving" (click)="clearEstimate()">Discard estimate items</button>
+          }@else{
+            <label>Accepted estimate number<input inputmode="numeric" [(ngModel)]="estimateNumber" [ngModelOptions]="{standalone:true}"></label>
+            <button class="text-btn" type="button" [disabled]="saving||loading" (click)="loadEstimate()">Load estimate</button>
+          }
+        }
         <div class="panel-head"><div><h2>New invoice</h2><p>Confirm the metal rate and record the payment received.</p></div><button class="text-btn" type="button" (click)="editing = false">Cancel</button></div>
         <p class="duplicate-warning" role="note">Nebula Metals rates are indicative, excluding GST. Older market rates are not automatically applied. Verify or edit each rate before posting; the confirmed rate and selected GST are saved with the invoice.</p>
         <form class="customer-form purchase-form" (ngSubmit)="post()">
@@ -256,6 +267,35 @@ interface PendingCustomerPayment { key:string; customerId:string; amount:string;
   `
 })
 export class SalesComponent implements OnInit, OnDestroy {
+  readonly flags=workspaceFlags;
+  estimateId='';
+  estimateNumber='';
+  estimateCustomer='';
+  clearEstimate(){
+    if(this.estimateId)this.lines=[this.emptyLine()];
+    this.estimateId=this.estimateNumber=this.estimateCustomer='';
+  }
+  async loadEstimate(){
+    const client=this.workspaceService.client,workspace=this.workspace;
+    if(!client||!workspace||this.saving||!this.canPost||!/^\d+$/.test(this.estimateNumber))return;
+    if(!confirm('Replace current invoice items, customer, payments and exchange entries with a new draft?'))return;
+    this.saving=true;
+    try{
+      const {data,error}=await client.from('ss_estimates').select('*').eq('business_id',workspace.id)
+        .eq('number',Number(this.estimateNumber)).single();
+      if(this.workspace!==workspace||!this.editing)return;
+      if(error||!data?.accepted_at||data.sale_id)throw Error();
+      const q=data.details as Estimate;
+      if(q.lines.some(l=>l.metal==='gold'&&!this.purities('gold').includes(l.purity)))throw Error();
+      this.lines=q.lines.map(l=>({...this.emptyLine(),metal:l.metal as Metal,item_description:l.description,
+        purity:l.metal==='gold'?l.purity:'',net_weight_g:l.grams,rate_per_gram:l.rate,
+        making_charge_percent:l.making,rate_source_label:'Estimate E-'+data.number}));
+      this.estimateId=data.id;this.estimateNumber=String(data.number);this.estimateCustomer=q.customer;
+      this.gstPercent=q.gst;this.payments=[];this.clearCustomerSelection();
+      this.exchanges=[];this.exchangeEnabled=false;this.excessAction='none';this.formError='';
+    }catch{this.formError='Check the estimate number, acceptance, conversion status and gold purity.';}
+    finally{this.saving=false;this.cdr.markForCheck();}
+  }
   private readonly requestedRecord = activityTarget();
   loading = true; saving = false; editing = false;
   errorMessage = ''; formError = ''; successMessage = '';
@@ -303,6 +343,7 @@ export class SalesComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.subscription = this.workspaceService.activeWorkspace$.subscribe(workspace => {
       if (workspace && workspace.id === this.workspace?.id && workspace.role === this.workspace?.role) return;
+      this.clearEstimate();
       this.workspace = workspace;
       this.cancelCustomerSearch();
       this.customerSearchResults=[];this.customerSearchLoading=false;this.customerSearchError='';
@@ -910,10 +951,14 @@ export class SalesComponent implements OnInit, OnDestroy {
     }
     this.saving=true;this.formError='';let timedOut=false;let definitiveError=false;const controller=new AbortController();
     try{
-      const request=client.rpc('ss_post_sale_with_exchange',{p_business_id:this.workspace.id,p_customer_id:this.pending.customerId,p_idempotency_key:this.pending.key,p_lines:this.pending.lines,p_exchanges:this.pending.exchanges,p_payments:this.pending.payments,p_excess_action:this.pending.excessAction,p_excess_refund_method:this.pending.excessAction==='refund'?this.pending.excessRefundMethod:null}).abortSignal(controller.signal);
+      const args={p_business_id:this.workspace.id,p_customer_id:this.pending.customerId,p_idempotency_key:this.pending.key,p_lines:this.pending.lines,p_exchanges:this.pending.exchanges,p_payments:this.pending.payments,p_excess_action:this.pending.excessAction,p_excess_refund_method:this.pending.excessAction==='refund'?this.pending.excessRefundMethod:null};
+      const request=(this.estimateId
+        ?client.rpc('ss_convert_estimate',{...args,p_estimate:this.estimateId})
+        :client.rpc('ss_post_sale_with_exchange',args)).abortSignal(controller.signal);
       const result=await this.withTimeout(request,'Posting sale',()=>{timedOut=true;controller.abort();});
       if(result.error){definitiveError=true;throw new Error(`${result.error.code??'Supabase'}: ${result.error.message}`);}
       if(!result.data)throw new Error('The database did not confirm the invoice ID. Retry safely.');
+      this.clearEstimate();
       const invoice=result.data;this.pending=null;this.editing=false;this.customerId='';this.customerSearch='';this.lines=[this.emptyLine()];this.payments=[];this.gstPercent='3';this.exchanges=[];this.exchangeEnabled=false;this.excessAction='none';this.successMessage=`Invoice ${invoice} and its exchange/payment records were posted atomically.`;await this.load();
     }catch(error){this.formError=error instanceof Error?error.message:'Could not post the sale.';if(definitiveError)this.pending=null;}
     finally{this.saving=false;this.cdr.markForCheck();}
